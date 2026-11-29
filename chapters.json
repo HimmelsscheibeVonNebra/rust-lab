@@ -1,0 +1,107 @@
+[
+  {
+    "id": "w01",
+    "week": 1,
+    "nav": {
+      "en": "W1 Tools",
+      "ko": "1주 도구"
+    },
+    "title": {
+      "en": "Getting Started: Tools and a First Program",
+      "ko": "Rust 시작하기: 도구와 첫 프로그램"
+    },
+    "classes": [
+      "w01"
+    ]
+  },
+  {
+    "id": "w02",
+    "week": 2,
+    "nav": {
+      "en": "W2 Basics",
+      "ko": "2주 기본 문법"
+    },
+    "title": {
+      "en": "Variables, Types, Functions, Control Flow",
+      "ko": "변수, 타입, 함수, 제어 흐름"
+    },
+    "classes": [
+      "w02"
+    ]
+  },
+  {
+    "id": "w03",
+    "week": 3,
+    "nav": {
+      "en": "W3 Ownership",
+      "ko": "3주 소유권"
+    },
+    "title": {
+      "en": "Ownership",
+      "ko": "소유권"
+    },
+    "classes": [
+      "w03"
+    ]
+  },
+  {
+    "id": "w04",
+    "week": 4,
+    "nav": {
+      "en": "W4 Borrowing",
+      "ko": "4주 대여"
+    },
+    "title": {
+      "en": "References, Borrowing, Slices",
+      "ko": "참조자, 대여, 슬라이스"
+    },
+    "classes": [
+      "w04"
+    ]
+  },
+  {
+    "id": "w05",
+    "week": 5,
+    "nav": {
+      "en": "W5 Structs",
+      "ko": "5주 구조체"
+    },
+    "title": {
+      "en": "Structs, Enums, Pattern Matching",
+      "ko": "구조체, 열거형, 패턴 매칭"
+    },
+    "classes": [
+      "w05"
+    ]
+  },
+  {
+    "id": "w06",
+    "week": 6,
+    "nav": {
+      "en": "W6 Modules",
+      "ko": "6주 모듈"
+    },
+    "title": {
+      "en": "Modules and Collections",
+      "ko": "모듈과 컬렉션"
+    },
+    "classes": [
+      "w06"
+    ]
+  },
+  {
+    "id": "w07",
+    "week": 7,
+    "nav": {
+      "en": "W7 Errors",
+      "ko": "7주 오류 처리"
+    },
+    "title": {
+      "en": "Error Handling",
+      "ko": "오류 처리"
+    },
+    "classes": [
+      "w07"
+    ]
+  }
+]

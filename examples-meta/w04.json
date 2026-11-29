@@ -1,0 +1,86 @@
+{
+  "class": "w04",
+  "title": "4주차 Session 2 · 빌려 쓰기",
+  "summary": "지난주의 '넘겼다가 돌려받기'를 참조자로 바꾸고, 명령 줄을 슬라이스로 나눕니다.",
+  "examples": [
+    {
+      "name": "s1_borrow_read",
+      "source": "w04/src/bin/s1_borrow_read.rs",
+      "dir": "w04",
+      "summary": "2.1 빌려서 읽기 — &T는 소유권을 가져가지 않고, 동시에 여러 개 있을 수 있습니다.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s1_borrow_read"
+        }
+      ],
+      "expect": [
+        "22 bytes",
+        "2 lines"
+      ]
+    },
+    {
+      "name": "s2_borrow_mut",
+      "source": "w04/src/bin/s2_borrow_mut.rs",
+      "dir": "w04",
+      "also": [
+        "w04/errors/e0502_push_while_borrowed.rs"
+      ],
+      "summary": "2.2 빌려서 고치기 — &mut T는 한 번에 하나만, 그리고 읽기 대여와 겹칠 수 없습니다.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s2_borrow_mut"
+        },
+        {
+          "cmd": "rustc errors/e0502_push_while_borrowed.rs",
+          "note": "원소의 참조자를 쥔 채 push하면: error[E0502] cannot borrow `history` as mutable because it is also borrowed as immutable"
+        }
+      ],
+      "expect": [
+        "first = set name Alice",
+        "E0502"
+      ]
+    },
+    {
+      "name": "s3_return_ref",
+      "source": "w04/src/bin/s3_return_ref.rs",
+      "dir": "w04",
+      "also": [
+        "w04/errors/e0106_dangle.rs"
+      ],
+      "summary": "2.3 참조자를 반환할 때 — 입력에서 빌린 것은 돌려줄 수 있고, 지역 변수의 참조자는 돌려줄 수 없습니다.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s3_return_ref"
+        },
+        {
+          "cmd": "rustc errors/e0106_dangle.rs",
+          "note": "지역 변수의 참조자를 반환하면: error[E0106] missing lifetime specifier — 빌려 올 곳이 없다는 설명이 붙습니다"
+        }
+      ],
+      "expect": [
+        "longest = set name Alice",
+        "E0106"
+      ]
+    },
+    {
+      "name": "s4_slices",
+      "source": "w04/src/bin/s4_slices.rs",
+      "dir": "w04",
+      "summary": "2.4 줄 나누기: 슬라이스 — &str은 문자열의 일부를 복사 없이 가리킵니다. 바이트 수와 글자 수는 다릅니다.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s4_slices"
+        },
+        {
+          "cmd": "cargo run -q --bin s4_slices boundary",
+          "note": "글자 중간(1바이트째)에서 자르면 실행 중 패닉: byte index 1 is not a char boundary"
+        }
+      ],
+      "expect": [
+        "[set] [이름] [홍길동]",
+        "9 bytes, 3 chars",
+        "is not a char boundary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<h2>이론과 실습의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 구조체 정의와 생성</td><td>2.1 <code>Entry</code>와 <code>Store</code></td><td><a href="s1_entry_store.html">s1_entry_store</a></td></tr>
+<tr><td>1.2 메서드와 연관 함수</td><td>2.2 <code>set</code>과 <code>len</code></td><td><a href="s2_set_len.html">s2_set_len</a></td></tr>
+<tr><td>1.3 열거형과 <code>Option&lt;T&gt;</code></td><td>2.3 <code>get</code>과 <code>del</code>: Option</td><td><a href="s3_get_del.html">s3_get_del</a></td></tr>
+<tr><td>1.4 <code>match</code>, <code>if let</code>, <code>let else</code></td><td>2.4 <code>Command</code>와 <code>match</code></td><td><a href="s4_command.html">s4_command</a></td></tr>
+</tbody>
+</table>
+<p>교재: TRPL 5장, 6장.</p>
+<h2>메서드의 첫 매개변수</h2>
+<table>
+<thead><tr><th>형태</th><th>뜻</th><th>예</th></tr></thead>
+<tbody>
+<tr><td><code>&amp;self</code></td><td>빌려서 읽는다</td><td><code>len</code>, <code>get</code></td></tr>
+<tr><td><code>&amp;mut self</code></td><td>빌려서 고친다</td><td><code>set</code>, <code>remove</code></td></tr>
+<tr><td><code>self</code></td><td>소유권을 가져간다</td><td>변환 (<code>into_...</code>)</td></tr>
+<tr><td>없음</td><td>연관 함수</td><td><code>Store::new()</code></td></tr>
+</tbody>
+</table>
+<p>4주차의 대여 규칙이 그대로 적용됩니다. <code>get</code>이 돌려주는 <code>Option&lt;&amp;str&gt;</code>은 저장소 안의 값을 빌린 것이므로, 그 참조자를 쓰는 동안에는 <code>set</code>을 부를 수 없습니다.</p>
+<h2>null 대신 Option</h2>
+<p><code>get</code>이 값을 못 찾았을 때 돌려줄 것이 필요합니다. Rust에는 null이 없고, "없을 수 있음"을 타입 <code>Option&lt;T&gt;</code>로 씁니다. 꺼내는 방법:</p>
+<ul>
+  <li><code>match</code>: 두 경우를 모두 다룬다</li>
+  <li><code>if let Some(v) = ...</code>: 한 경우만</li>
+  <li><code>let Some(v) = ... else { return ... };</code>: 없으면 빠져나간다</li>
+  <li><code>unwrap_or(기본값)</code>: 기본값을 준다</li>
+  <li><code>unwrap()</code>: 없으면 패닉 — 7주차에서 없앱니다</li>
+</ul>
+<h2>열거형으로 명령 표현하기</h2>
+<p>2주차의 <code>if name == "help" { ... } else if ...</code>는 문자열을 잘못 쳐도 컴파일됩니다. <code>Command</code> 열거형으로 바꾸면 (1) 파싱과 실행이 분리되고 (2) <code>match</code>가 빠진 variant를 E0004로 알려 줍니다. 명령을 하나 추가하면 고쳐야 할 곳을 컴파일러가 전부 짚어 줍니다.</p>

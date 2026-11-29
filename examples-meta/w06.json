@@ -1,0 +1,102 @@
+{
+  "class": "w06",
+  "title": "6주차 Session 2 · 라이브러리와 모듈, HashMap",
+  "summary": "한 파일이던 minikv를 라이브러리 크레이트와 모듈로 나누고, 저장소를 HashMap으로 바꿉니다.",
+  "examples": [
+    {
+      "name": "s1_lib_main",
+      "source": "w06/src/main.rs",
+      "dir": "w06",
+      "also": [
+        "w06/src/lib.rs",
+        "w06/Cargo.toml"
+      ],
+      "summary": "2.1 라이브러리로 옮기기 — 본체는 src/lib.rs(라이브러리 크레이트), src/main.rs는 그것을 쓰는 얇은 바이너리.",
+      "steps": [
+        {
+          "cmd": "cargo build",
+          "note": "라이브러리 minikv와 바이너리 둘(minikv, strlen)을 빌드합니다"
+        },
+        {
+          "cmd": "printf 'set name Alice\\nget name\\nkeys\\nquit\\n' | cargo run -q",
+          "note": "main.rs는 use minikv::{parse, Command, Store}로 라이브러리를 씁니다"
+        }
+      ],
+      "expect": [
+        "minikv 0.6.0",
+        "Alice",
+        "1 entries"
+      ],
+      "slow": true
+    },
+    {
+      "name": "s2_modules",
+      "source": "w06/src/store.rs",
+      "dir": "w06",
+      "also": [
+        "w06/src/command.rs",
+        "w06/errors/e0603_private.rs"
+      ],
+      "summary": "2.2 파일로 나누기 — mod store; 는 src/store.rs를 찾습니다. 밖에서 쓸 것에만 pub을 붙입니다.",
+      "steps": [
+        {
+          "cmd": "ls src src/bin",
+          "note": "lib.rs의 `pub mod store;` ↔ src/store.rs, `pub mod command;` ↔ src/command.rs"
+        },
+        {
+          "cmd": "cargo check"
+        },
+        {
+          "cmd": "rustc errors/e0603_private.rs",
+          "note": "pub 없는 타입을 모듈 밖에서 쓰면: error[E0603] struct `Store` is private"
+        }
+      ],
+      "expect": [
+        "store.rs",
+        "E0603"
+      ]
+    },
+    {
+      "name": "s3_strlen",
+      "source": "w06/src/bin/strlen.rs",
+      "dir": "w06",
+      "summary": "2.3 strlen: 바이트와 글자 — String은 UTF-8 바이트열입니다. len()은 바이트 수, chars().count()가 글자 수.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin strlen",
+          "note": "'홍길동'은 9바이트 3글자, 🦀는 4바이트 1글자"
+        },
+        {
+          "cmd": "printf 'set 이름 홍길동\\nstrlen 이름\\n' | cargo run -q",
+          "note": "minikv의 strlen 명령은 글자 수를 돌려줍니다: 3"
+        }
+      ],
+      "expect": [
+        "bytes=9  chars=3",
+        "성: 홍",
+        "SET|이름|홍길동"
+      ]
+    },
+    {
+      "name": "s4_hashmap",
+      "source": "w06/src/store.rs",
+      "dir": "w06",
+      "summary": "2.4 HashMap으로 교체 — 필드가 비공개라 Store의 속을 바꿔도 main.rs는 그대로입니다. 단위 테스트가 동작을 확인합니다.",
+      "steps": [
+        {
+          "cmd": "cargo test",
+          "note": "store.rs와 command.rs 끝의 #[cfg(test)] mod tests: 6개 통과"
+        },
+        {
+          "cmd": "printf 'set b 2\\nset a 1\\nset c 3\\nkeys\\n' | cargo run -q",
+          "note": "HashMap의 순회 순서는 정해져 있지 않아 keys()가 정렬해서 돌려줍니다: a b c"
+        }
+      ],
+      "expect": [
+        "6 passed",
+        "a b c"
+      ],
+      "slow": true
+    }
+  ]
+}

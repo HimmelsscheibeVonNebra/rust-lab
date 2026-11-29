@@ -1,0 +1,72 @@
+{
+  "class": "w03",
+  "title": "3주차 Session 2 · 소유권을 눈으로 보기",
+  "summary": "String의 버퍼가 옮겨 다니는 것, 값이 버려지는 순간, 이동과 복사를 직접 출력해 확인합니다.",
+  "examples": [
+    {
+      "name": "s1_string",
+      "source": "w03/src/bin/s1_string.rs",
+      "dir": "w03",
+      "summary": "2.1 String 들여다보기 — 스택의 (포인터, 길이, 용량)과 힙의 버퍼.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s1_string",
+          "note": "용량이 바뀔 때마다 한 줄: 용량은 두 배씩 늘고, 버퍼 주소(ptr)가 바뀌기도 합니다"
+        }
+      ],
+      "expect": [
+        "buffer moved",
+        "12 bytes"
+      ]
+    },
+    {
+      "name": "s2_drop",
+      "source": "w03/src/bin/s2_drop.rs",
+      "dir": "w03",
+      "summary": "2.2 값이 사라지는 순간 — 스코프가 끝나면 선언의 반대 순서로 drop됩니다.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s2_drop",
+          "note": "출력 순서를 먼저 예상해 보세요: drop c → end of block → drop b → drop a → end of main → drop outer"
+        }
+      ],
+      "expect": [
+        "drop c\nend of block\ndrop b\ndrop a\nend of main\ndrop outer"
+      ]
+    },
+    {
+      "name": "s3_history",
+      "source": "w03/src/bin/s3_history.rs",
+      "dir": "w03",
+      "also": [
+        "w03/errors/e0382_push.rs"
+      ],
+      "summary": "2.3 history: 이동과 복사 — push는 소유권을 가져갑니다. clone은 복제, 정수는 Copy.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s3_history"
+        },
+        {
+          "cmd": "rustc errors/e0382_push.rs",
+          "note": "push한 뒤에 line을 쓰면: error[E0382] borrow of moved value"
+        }
+      ],
+      "expect": [
+        "still usable: set name Alice",
+        "E0382"
+      ]
+    },
+    {
+      "name": "s4_give_back",
+      "source": "w03/src/bin/s4_give_back.rs",
+      "dir": "w03",
+      "summary": "2.4 넘겼다가 돌려받기 — 소유권을 받은 함수가 반환값으로 돌려줍니다. 번거롭다는 것을 느끼는 것이 목표입니다 (다음 주: 참조자).",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s4_give_back"
+        }
+      ],
+      "expect": "= 22 bytes"
+    }
+  ]
+}

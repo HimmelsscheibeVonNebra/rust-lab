@@ -1,0 +1,5 @@
+# The image only needs the lab code (to pre-download its crates).
+*
+!pc
+!docker
+**/target

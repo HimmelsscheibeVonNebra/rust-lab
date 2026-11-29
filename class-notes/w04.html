@@ -1,0 +1,34 @@
+<h2>이론과 실습의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 참조자와 대여 <code>&amp;T</code></td><td>2.1 빌려서 읽기</td><td><a href="s1_borrow_read.html">s1_borrow_read</a></td></tr>
+<tr><td>1.2 가변 참조자 <code>&amp;mut T</code>와 대여 규칙</td><td>2.2 빌려서 고치기</td><td><a href="s2_borrow_mut.html">s2_borrow_mut</a></td></tr>
+<tr><td>1.3 댕글링 참조자</td><td>2.3 참조자를 반환할 때</td><td><a href="s3_return_ref.html">s3_return_ref</a></td></tr>
+<tr><td>1.4 슬라이스 <code>&amp;str</code>, <code>&amp;[T]</code></td><td>2.4 줄 나누기: 슬라이스</td><td><a href="s4_slices.html">s4_slices</a></td></tr>
+</tbody>
+</table>
+<p>교재: TRPL 4.2, 4.3.</p>
+<h2>대여 규칙</h2>
+<ul>
+  <li>어느 시점에든 <strong>`&amp;mut T` 하나</strong> 또는 <strong>`&amp;T` 여러 개</strong> 중 한쪽만 가능합니다.</li>
+  <li>참조자는 가리키는 값보다 오래 살 수 없습니다.</li>
+</ul>
+<p>대여는 참조자를 <strong>마지막으로 쓴 곳</strong>에서 끝납니다(스코프 끝이 아닙니다). 2.2에서 <code>println!</code>과 <code>record</code>의 순서를 바꾸면 E0502가 나는 이유입니다.</p>
+<h2>왜 막는가</h2>
+<p><code>Vec::push</code>는 용량이 모자라면 버퍼를 새로 잡고 옮깁니다(3주차 2.1에서 본 그대로). 그때 원소를 가리키던 참조자는 해제된 메모리를 가리키게 됩니다. C++에서는 실행 중에 드러나는 이 버그를 Rust는 컴파일 시점에 E0502로 막습니다.</p>
+<h2>매개변수 타입 고르기</h2>
+<table>
+<thead><tr><th>하려는 일</th><th>타입</th></tr></thead>
+<tbody>
+<tr><td>읽기만</td><td><code>&amp;str</code>, <code>&amp;[T]</code> (<code>&amp;String</code>, <code>&amp;Vec&lt;T&gt;</code>보다 넓게 받습니다)</td></tr>
+<tr><td>고치기</td><td><code>&amp;mut String</code>, <code>&amp;mut Vec&lt;T&gt;</code></td></tr>
+<tr><td>가져가서 보관</td><td><code>String</code>, <code>Vec&lt;T&gt;</code></td></tr>
+</tbody>
+</table>
+<h2>슬라이스</h2>
+<ul>
+  <li><code>&amp;line[a..b]</code>는 복사 없이 원본의 일부를 가리킵니다 (포인터 + 길이).</li>
+  <li>인덱스는 <strong>바이트</strong> 단위이고 글자 경계에서만 자를 수 있습니다. 한글 한 글자는 3바이트입니다.</li>
+  <li>실전에서는 <code>split_whitespace</code>, <code>split_once</code>, <code>find</code>처럼 경계를 알아서 찾아 주는 메서드를 씁니다.</li>
+</ul>

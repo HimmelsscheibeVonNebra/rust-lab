@@ -1,0 +1,96 @@
+{
+  "class": "w02",
+  "title": "2주차 Session 2 · minikv의 첫 명령 루프",
+  "summary": "학기 프로젝트 minikv를 시작합니다. 배너와 카운터에서 출발해 add·repeat 명령을 가진 명령 루프까지 만듭니다.",
+  "examples": [
+    {
+      "name": "s1_banner",
+      "source": "w02/src/bin/s1_banner.rs",
+      "dir": "w02",
+      "also": [
+        "w02/errors/e0384_mut.rs"
+      ],
+      "summary": "2.1 배너와 카운터 — let, mut, const, shadowing.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s1_banner",
+          "note": "이 주차의 예제는 한 패키지(w02)의 src/bin/ 아래에 있습니다. --bin으로 하나를 골라 실행합니다"
+        },
+        {
+          "cmd": "rustc errors/e0384_mut.rs",
+          "note": "mut를 빼면: error[E0384] cannot assign twice to immutable variable"
+        }
+      ],
+      "expect": [
+        "minikv 0.2.0",
+        "[help] 2 commands",
+        "E0384"
+      ]
+    },
+    {
+      "name": "s2_add",
+      "source": "w02/src/bin/s2_add.rs",
+      "dir": "w02",
+      "summary": "2.2 add 명령과 정수 오버플로 — 정수 타입의 범위, checked_add와 wrapping_add, 디버그와 릴리스 빌드의 차이.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s2_add",
+          "note": "디버그 빌드: 마지막 줄의 u8 덧셈(255 + 1)에서 패닉 — attempt to add with overflow"
+        },
+        {
+          "cmd": "cargo run --release --bin s2_add",
+          "note": "릴리스 빌드: 같은 코드가 패닉 없이 0을 출력합니다. 그래서 넘칠 수 있는 계산은 checked_/wrapping_ 메서드로 뜻을 밝혀 씁니다"
+        }
+      ],
+      "expect": [
+        "= overflow",
+        "attempt to add with overflow",
+        "u8: 0"
+      ],
+      "slow": true
+    },
+    {
+      "name": "s3_functions",
+      "source": "w02/src/bin/s3_functions.rs",
+      "dir": "w02",
+      "also": [
+        "w02/errors/e0308_semicolon.rs"
+      ],
+      "summary": "2.3 함수로 나누기 — 매개변수와 반환 타입, 문장(statement)과 식(expression).",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s3_functions"
+        },
+        {
+          "cmd": "rustc errors/e0308_semicolon.rs",
+          "note": "반환할 식 끝에 세미콜론을 붙이면: error[E0308] mismatched types — help가 세미콜론을 지우라고 알려 줍니다"
+        }
+      ],
+      "expect": [
+        "add(2, 40) = 42 (positive)",
+        "E0308"
+      ]
+    },
+    {
+      "name": "s4_repl",
+      "source": "w02/src/bin/s4_repl.rs",
+      "dir": "w02",
+      "summary": "2.4 명령 루프 완성 — loop / break / continue, for, if·else if.",
+      "steps": [
+        {
+          "cmd": "printf 'help\\nadd 2 40\\nrepeat 3 hi\\nfly\\nquit\\n' | cargo run -q --bin s4_repl",
+          "note": "다섯 줄을 입력한 것과 같습니다"
+        },
+        {
+          "cmd": "cargo run --bin s4_repl",
+          "note": "직접 입력해 보세요: add 9223372036854775807 1 / add one 2 (패닉: 7주차에 고칩니다) / quit",
+          "manual": true
+        }
+      ],
+      "expect": [
+        "unknown command: fly",
+        "5 commands"
+      ]
+    }
+  ]
+}

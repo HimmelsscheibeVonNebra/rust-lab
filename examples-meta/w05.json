@@ -1,0 +1,83 @@
+{
+  "class": "w05",
+  "title": "5주차 Session 2 · Store와 Command",
+  "summary": "키-값 저장소를 구조체로, 명령을 열거형으로 만들고 match로 빠짐없이 처리합니다.",
+  "examples": [
+    {
+      "name": "s1_entry_store",
+      "source": "w05/src/bin/s1_entry_store.rs",
+      "dir": "w05",
+      "summary": "2.1 Entry와 Store — 구조체 정의와 생성, 필드 접근, #[derive(Debug)].",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s1_entry_store",
+          "note": "{:?}는 한 줄, {:#?}는 여러 줄로 출력합니다"
+        }
+      ],
+      "expect": [
+        "name = Alice",
+        "Entry {"
+      ]
+    },
+    {
+      "name": "s2_set_len",
+      "source": "w05/src/bin/s2_set_len.rs",
+      "dir": "w05",
+      "summary": "2.2 set과 len — impl 블록, 연관 함수 new, &self와 &mut self.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s2_set_len",
+          "note": "같은 키로 두 번 set하면 덮어씁니다: 2 entries"
+        }
+      ],
+      "expect": "2 entries"
+    },
+    {
+      "name": "s3_get_del",
+      "source": "w05/src/bin/s3_get_del.rs",
+      "dir": "w05",
+      "summary": "2.3 get과 del: Option — 없을 수도 있는 값을 타입으로 표현하고 match / if let / unwrap_or로 꺼냅니다.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin s3_get_del"
+        }
+      ],
+      "expect": [
+        "name = Alice",
+        "lang = (nil)",
+        "lang = unknown",
+        "del name -> Some(\"Alice\")",
+        "del name -> None"
+      ]
+    },
+    {
+      "name": "s4_command",
+      "source": "w05/src/bin/s4_command.rs",
+      "dir": "w05",
+      "also": [
+        "w05/errors/e0004_match.rs"
+      ],
+      "summary": "2.4 Command와 match — 문자열 비교의 나열을 열거형으로 바꾸면 컴파일러가 빠진 경우를 찾아 줍니다.",
+      "steps": [
+        {
+          "cmd": "printf 'set name Alice\\nget name\\ndel name\\nget name\\nfly\\nquit\\n' | cargo run -q --bin s4_command"
+        },
+        {
+          "cmd": "rustc errors/e0004_match.rs",
+          "note": "variant 하나를 빠뜨리면: error[E0004] non-exhaustive patterns: `Command::Del(_)` not covered"
+        },
+        {
+          "cmd": "cargo run --bin s4_command",
+          "note": "직접 입력해 보세요 (quit 또는 Ctrl+D로 종료)",
+          "manual": true
+        }
+      ],
+      "expect": [
+        "Alice",
+        "(nil)",
+        "unknown command: fly",
+        "E0004"
+      ]
+    }
+  ]
+}

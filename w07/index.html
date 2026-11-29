@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Error Handling · Rust Lab" data-title-ko="오류 처리 · Rust Lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error Handling · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script src="../js/lang.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/xterm/xterm.css">
+  <script src="../vendor/xterm/xterm.js"></script>
+  <script src="../build/libv86.js"></script>
+</head>
+<body data-root="../" data-lab-dir="w07">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <details class="toc">
+        <summary><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <ol class="toc-menu">
+          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
+          <li><a href="../w07/index.html" aria-current="page"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
+          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+        </ol>
+      </details>
+      <nav class="chapnav" aria-label="Chapters / 장">
+        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
+        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
+        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
+        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
+        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
+        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
+        <a href="../w07/index.html" aria-current="page" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
+        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+  <header class="page-head">
+    <div class="page-head-top">
+      <span class="eyebrow"><span lang="en">Week 07 · 4 examples</span><span lang="ko">07주차 · 예제 4개</span></span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션">← 06 <span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a><span></span></nav>
+    </div>
+    <h1><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></h1>
+    <p class="lead">패닉하던 자리를 Result로 바꾸고, 파일 저장·불러오기와 오류 타입 KvError를 더합니다. <a href="#notes-w07"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+  </header>
+  <main>
+    <section class="machine">
+      <div class="toolbar">
+        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
+        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <form id="download-form" class="download">
+          <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
+          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+        </form>
+        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+      </div>
+      <div class="term-window">
+        <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
+        <div class="terminal-wrap"><div id="terminal"></div></div>
+      </div>
+      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+    </section>
+    <aside class="guide">
+      <nav class="ex-picker" aria-label="Examples / 예제">
+        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+      <div class="ex-group">
+        <div class="ex-buttons">
+          <button type="button" data-pick="s1_panic_points" aria-pressed="true">s1_panic_points</button>
+          <button type="button" data-pick="s2_parse_result" aria-pressed="false">s2_parse_result</button>
+          <button type="button" data-pick="s3_save_load" aria-pressed="false">s3_save_load</button>
+          <button type="button" data-pick="s4_kverror" aria-pressed="false">s4_kverror</button>
+        </div>
+      </div>
+      </nav>
+      <section class="ex-panel" data-ex="s1_panic_points" data-dir="w07">
+        <h2>s1_panic_points <span class="muted">~/w07</span></h2>
+        <p>2.1 패닉 지점 찾기 — unwrap, 인덱싱, expect가 프로그램을 끝내는 자리와, 같은 상황을 값으로 다루는 방법.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin panic_points" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin panic_points">▶</button><code>cargo run --bin panic_points</code></div>
+          <p>세 상황을 match로 처리: 패닉 없음</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run -q --bin panic_points unwrap" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run -q --bin panic_points unwrap">▶</button><code>cargo run -q --bin panic_points unwrap</code></div>
+          <p>called `Option::unwrap()` on a `None` value</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run -q --bin panic_points index" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run -q --bin panic_points index">▶</button><code>cargo run -q --bin panic_points index</code></div>
+          <p>index out of bounds: the len is 2 but the index is 2</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="RUST_BACKTRACE=1 cargo run -q --bin panic_points parse" title="Run in the terminal / 터미널에서 실행" aria-label="Run: RUST_BACKTRACE=1 cargo run -q --bin panic_points parse">▶</button><code>RUST_BACKTRACE=1 cargo run -q --bin panic_points parse</code></div>
+          <p>RUST_BACKTRACE=1: 패닉까지의 호출 경로를 보여 줍니다</p>
+        </li>
+      </ol>
+      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      </section>
+      <section class="ex-panel" data-ex="s2_parse_result" data-dir="w07" hidden>
+        <h2>s2_parse_result <span class="muted">~/w07</span></h2>
+        <p>2.2 파서가 Result를 돌려주게 — Command::Unknown이 사라지고 parse가 Result&lt;Command, KvError&gt;를 돌려줍니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo test command" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo test command">▶</button><code>cargo test command</code></div>
+          <p>command 모듈의 테스트 4개: 정상, 빈 줄, 인자 부족, 모르는 명령</p>
+        </li>
+      </ol>
+      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      </section>
+      <section class="ex-panel" data-ex="s3_save_load" data-dir="w07" hidden>
+        <h2>s3_save_load <span class="muted">~/w07</span></h2>
+        <p>2.3 save와 load: ? 연산자 — 실패할 수 있는 호출마다 ?를 붙여 오류를 호출한 쪽으로 넘깁니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="printf 'set name Alice\nset lang Rust\nsave /tmp/kv.tsv\nquit\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'set name Alice\nset lang Rust\nsave /tmp/kv.tsv\nquit\n' | cargo run -q">▶</button><code>printf 'set name Alice\nset lang Rust\nsave /tmp/kv.tsv\nquit\n' | cargo run -q</code></div>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cat /tmp/kv.tsv" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cat /tmp/kv.tsv">▶</button><code>cat /tmp/kv.tsv</code></div>
+          <p>한 줄에 키&lt;TAB&gt;값</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="printf 'load /tmp/kv.tsv\nkeys\nget name\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'load /tmp/kv.tsv\nkeys\nget name\n' | cargo run -q">▶</button><code>printf 'load /tmp/kv.tsv\nkeys\nget name\n' | cargo run -q</code></div>
+          <p>새로 시작한 프로그램이 파일에서 다시 읽습니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo test store" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo test store">▶</button><code>cargo test store</code></div>
+          <p>왕복, 없는 파일, 형식이 틀린 줄: 3개 통과</p>
+        </li>
+      </ol>
+      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      </section>
+      <section class="ex-panel" data-ex="s4_kverror" data-dir="w07" hidden>
+        <h2>s4_kverror <span class="muted">~/w07</span></h2>
+        <p>2.4 KvError로 모으기 — 파싱 오류와 입출력 오류를 한 타입으로. Display가 메시지를, From이 ?의 변환을 맡습니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="printf 'fly\nset x\nload /no/such/file\nget x\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'fly\nset x\nload /no/such/file\nget x\n' | cargo run -q">▶</button><code>printf 'fly\nset x\nload /no/such/file\nget x\n' | cargo run -q</code></div>
+          <p>오류 세 가지가 나도 프로그램은 계속 돕니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run">▶</button><code>cargo run</code></div>
+          <p>직접 입력해 보세요: save / (디렉터리에는 쓸 수 없음), load Cargo.toml (형식이 틀린 줄)</p>
+        </li>
+      </ol>
+      </section>
+    </aside>
+  </main>
+  <section class="sources">
+    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <div class="ex-sources" data-ex="s1_panic_points">
+    <details class="source" open data-path="/home/student/w07/src/bin/panic_points.rs">
+      <summary>src/bin/panic_points.rs <span class="muted src-lines" data-lines="35"><span lang="en">35 lines</span><span lang="ko">35줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 7주차 2.1 -- 패닉 지점 찾기: 6주차까지의 코드에 숨어 있던 &quot;죽는 자리&quot;</span>
+<span class="ln">//   cargo run --bin panic_points            세 가지를 안전하게 처리한 결과</span>
+<span class="ln">//   cargo run --bin panic_points unwrap     None.unwrap()</span>
+<span class="ln">//   cargo run --bin panic_points index      범위 밖 인덱스</span>
+<span class="ln">//   cargo run --bin panic_points parse      숫자가 아닌 입력에 expect</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let words: Vec&lt;&amp;str&gt; = &quot;add 1&quot;.split_whitespace().collect();</span>
+<span class="ln">    let mode = std::env::args().nth(1).unwrap_or_default();</span>
+<span class="ln"> </span>
+<span class="ln">    match mode.as_str() {</span>
+<span class="ln">        &quot;unwrap&quot; =&gt; {</span>
+<span class="ln">            let third: Option&lt;&amp;&amp;str&gt; = words.get(2);</span>
+<span class="ln">            println!(&quot;{}&quot;, third.unwrap()); // 패닉</span>
+<span class="ln">        }</span>
+<span class="ln">        &quot;index&quot; =&gt; {</span>
+<span class="ln">            println!(&quot;{}&quot;, words[2]); // 패닉</span>
+<span class="ln">        }</span>
+<span class="ln">        &quot;parse&quot; =&gt; {</span>
+<span class="ln">            let n: i64 = &quot;one&quot;.parse().expect(&quot;not a number&quot;); // 패닉</span>
+<span class="ln">            println!(&quot;{n}&quot;);</span>
+<span class="ln">        }</span>
+<span class="ln">        _ =&gt; {</span>
+<span class="ln">            // 같은 상황을 값으로 다룬다</span>
+<span class="ln">            match words.get(2) {</span>
+<span class="ln">                Some(word) =&gt; println!(&quot;third = {word}&quot;),</span>
+<span class="ln">                None =&gt; println!(&quot;third = (missing)&quot;),</span>
+<span class="ln">            }</span>
+<span class="ln">            match &quot;one&quot;.parse::&lt;i64&gt;() {</span>
+<span class="ln">                Ok(n) =&gt; println!(&quot;n = {n}&quot;),</span>
+<span class="ln">                Err(e) =&gt; println!(&quot;parse failed: {e}&quot;),</span>
+<span class="ln">            }</span>
+<span class="ln">            println!(&quot;no panic&quot;);</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s2_parse_result" hidden>
+    <details class="source" open data-path="/home/student/w07/src/command.rs">
+      <summary>src/command.rs <span class="muted src-lines" data-lines="76"><span lang="en">76 lines</span><span lang="ko">76줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">//! 7주차 2.2 -- 파서가 Result 를 돌려준다. Unknown variant 가 사라졌다.</span>
+<span class="ln">use crate::error::KvError;</span>
+<span class="ln"> </span>
+<span class="ln">#[derive(Debug, PartialEq)]</span>
+<span class="ln">pub enum Command {</span>
+<span class="ln">    Set { key: String, value: String },</span>
+<span class="ln">    Get(String),</span>
+<span class="ln">    Del(String),</span>
+<span class="ln">    Keys,</span>
+<span class="ln">    Save(String),</span>
+<span class="ln">    Load(String),</span>
+<span class="ln">    Help,</span>
+<span class="ln">    Quit,</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">/// 다음 낱말을 꺼낸다. 없으면 MissingArgument.</span>
+<span class="ln">fn arg&lt;'a&gt;(</span>
+<span class="ln">    words: &amp;mut impl Iterator&lt;Item = &amp;'a str&gt;,</span>
+<span class="ln">    command: &amp;'static str,</span>
+<span class="ln">    usage: &amp;'static str,</span>
+<span class="ln">) -&gt; Result&lt;String, KvError&gt; {</span>
+<span class="ln">    match words.next() {</span>
+<span class="ln">        Some(word) =&gt; Ok(word.to_string()),</span>
+<span class="ln">        None =&gt; Err(KvError::MissingArgument { command, usage }),</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">pub fn parse(line: &amp;str) -&gt; Result&lt;Command, KvError&gt; {</span>
+<span class="ln">    let mut words = line.split_whitespace();</span>
+<span class="ln">    let name = words.next().ok_or(KvError::Empty)?; // Option -&gt; Result</span>
+<span class="ln">    let command = match name {</span>
+<span class="ln">        &quot;set&quot; =&gt; Command::Set {</span>
+<span class="ln">            key: arg(&amp;mut words, &quot;set&quot;, &quot;set &lt;key&gt; &lt;value&gt;&quot;)?,</span>
+<span class="ln">            value: arg(&amp;mut words, &quot;set&quot;, &quot;set &lt;key&gt; &lt;value&gt;&quot;)?,</span>
+<span class="ln">        },</span>
+<span class="ln">        &quot;get&quot; =&gt; Command::Get(arg(&amp;mut words, &quot;get&quot;, &quot;get &lt;key&gt;&quot;)?),</span>
+<span class="ln">        &quot;del&quot; =&gt; Command::Del(arg(&amp;mut words, &quot;del&quot;, &quot;del &lt;key&gt;&quot;)?),</span>
+<span class="ln">        &quot;keys&quot; =&gt; Command::Keys,</span>
+<span class="ln">        &quot;save&quot; =&gt; Command::Save(arg(&amp;mut words, &quot;save&quot;, &quot;save &lt;file&gt;&quot;)?),</span>
+<span class="ln">        &quot;load&quot; =&gt; Command::Load(arg(&amp;mut words, &quot;load&quot;, &quot;load &lt;file&gt;&quot;)?),</span>
+<span class="ln">        &quot;help&quot; =&gt; Command::Help,</span>
+<span class="ln">        &quot;quit&quot; =&gt; Command::Quit,</span>
+<span class="ln">        other =&gt; return Err(KvError::UnknownCommand(other.to_string())),</span>
+<span class="ln">    };</span>
+<span class="ln">    Ok(command)</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">#[cfg(test)]</span>
+<span class="ln">mod tests {</span>
+<span class="ln">    use super::*;</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn parses_set() {</span>
+<span class="ln">        let command = parse(&quot;set name Alice&quot;).unwrap();</span>
+<span class="ln">        assert_eq!(command, Command::Set { key: &quot;name&quot;.to_string(), value: &quot;Alice&quot;.to_string() });</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn empty_line() {</span>
+<span class="ln">        assert!(matches!(parse(&quot;   &quot;), Err(KvError::Empty)));</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn missing_argument_names_the_command() {</span>
+<span class="ln">        match parse(&quot;set x&quot;) {</span>
+<span class="ln">            Err(KvError::MissingArgument { command, .. }) =&gt; assert_eq!(command, &quot;set&quot;),</span>
+<span class="ln">            other =&gt; panic!(&quot;unexpected: {other:?}&quot;),</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn unknown_command_message() {</span>
+<span class="ln">        let err = parse(&quot;fly away&quot;).unwrap_err();</span>
+<span class="ln">        assert_eq!(err.to_string(), &quot;unknown command: fly&quot;);</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s3_save_load" hidden>
+    <details class="source" open data-path="/home/student/w07/src/store.rs">
+      <summary>src/store.rs <span class="muted src-lines" data-lines="106"><span lang="en">106 lines</span><span lang="ko">106줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">//! 7주차 2.3 -- save 와 load: Result 와 ? 연산자</span>
+<span class="ln">use std::collections::HashMap;</span>
+<span class="ln">use std::fs::{self, File};</span>
+<span class="ln">use std::io::Write;</span>
+<span class="ln"> </span>
+<span class="ln">use crate::error::KvError;</span>
+<span class="ln"> </span>
+<span class="ln">#[derive(Debug, Default)]</span>
+<span class="ln">pub struct Store {</span>
+<span class="ln">    entries: HashMap&lt;String, String&gt;,</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">impl Store {</span>
+<span class="ln">    pub fn new() -&gt; Store {</span>
+<span class="ln">        Store::default()</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn set(&amp;mut self, key: String, value: String) -&gt; Option&lt;String&gt; {</span>
+<span class="ln">        self.entries.insert(key, value)</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn get(&amp;self, key: &amp;str) -&gt; Option&lt;&amp;str&gt; {</span>
+<span class="ln">        self.entries.get(key).map(|v| v.as_str())</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn remove(&amp;mut self, key: &amp;str) -&gt; Option&lt;String&gt; {</span>
+<span class="ln">        self.entries.remove(key)</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn len(&amp;self) -&gt; usize {</span>
+<span class="ln">        self.entries.len()</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn is_empty(&amp;self) -&gt; bool {</span>
+<span class="ln">        self.entries.is_empty()</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn keys(&amp;self) -&gt; Vec&lt;&amp;str&gt; {</span>
+<span class="ln">        let mut keys: Vec&lt;&amp;str&gt; = self.entries.keys().map(|k| k.as_str()).collect();</span>
+<span class="ln">        keys.sort();</span>
+<span class="ln">        keys</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    /// 한 줄에 &quot;키&lt;TAB&gt;값&quot;. 쓴 항목 수를 돌려준다.</span>
+<span class="ln">    pub fn save(&amp;self, path: &amp;str) -&gt; Result&lt;usize, KvError&gt; {</span>
+<span class="ln">        let mut file = File::create(path)?; // io::Error -&gt; KvError::Io (From)</span>
+<span class="ln">        for key in self.keys() {</span>
+<span class="ln">            writeln!(file, &quot;{key}\t{}&quot;, self.entries[key])?;</span>
+<span class="ln">        }</span>
+<span class="ln">        Ok(self.len())</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    /// 읽은 항목 수를 돌려준다. 형식이 틀린 줄을 만나면 그 줄 번호와 함께 실패한다.</span>
+<span class="ln">    pub fn load(&amp;mut self, path: &amp;str) -&gt; Result&lt;usize, KvError&gt; {</span>
+<span class="ln">        let text = fs::read_to_string(path)?;</span>
+<span class="ln">        let mut loaded = HashMap::new();</span>
+<span class="ln">        for (i, line) in text.lines().enumerate() {</span>
+<span class="ln">            let Some((key, value)) = line.split_once('\t') else {</span>
+<span class="ln">                return Err(KvError::BadLine { line: i + 1 });</span>
+<span class="ln">            };</span>
+<span class="ln">            loaded.insert(key.to_string(), value.to_string());</span>
+<span class="ln">        }</span>
+<span class="ln">        // 전부 읽은 뒤에만 반영한다: 중간에 실패하면 저장소는 그대로다</span>
+<span class="ln">        let n = loaded.len();</span>
+<span class="ln">        self.entries.extend(loaded);</span>
+<span class="ln">        Ok(n)</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">#[cfg(test)]</span>
+<span class="ln">mod tests {</span>
+<span class="ln">    use super::*;</span>
+<span class="ln"> </span>
+<span class="ln">    fn temp(name: &amp;str) -&gt; String {</span>
+<span class="ln">        std::env::temp_dir().join(name).to_str().unwrap().to_string()</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn save_then_load_round_trips() {</span>
+<span class="ln">        let path = temp(&quot;minikv-w07-roundtrip.tsv&quot;);</span>
+<span class="ln">        let mut a = Store::new();</span>
+<span class="ln">        a.set(&quot;name&quot;.to_string(), &quot;Alice&quot;.to_string());</span>
+<span class="ln">        a.set(&quot;이름&quot;.to_string(), &quot;홍길동&quot;.to_string());</span>
+<span class="ln">        assert_eq!(a.save(&amp;path).unwrap(), 2);</span>
+<span class="ln"> </span>
+<span class="ln">        let mut b = Store::new();</span>
+<span class="ln">        assert_eq!(b.load(&amp;path).unwrap(), 2);</span>
+<span class="ln">        assert_eq!(b.get(&quot;이름&quot;), Some(&quot;홍길동&quot;));</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn missing_file_is_io_error() {</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        let err = store.load(&quot;/no/such/file&quot;).unwrap_err();</span>
+<span class="ln">        assert!(matches!(err, KvError::Io(_)));</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn bad_line_reports_line_number_and_changes_nothing() {</span>
+<span class="ln">        let path = temp(&quot;minikv-w07-bad.tsv&quot;);</span>
+<span class="ln">        std::fs::write(&amp;path, &quot;a\t1\nno tab here\n&quot;).unwrap();</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        assert!(matches!(store.load(&amp;path), Err(KvError::BadLine { line: 2 })));</span>
+<span class="ln">        assert!(store.is_empty());</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s4_kverror" hidden>
+    <details class="source" open data-path="/home/student/w07/src/error.rs">
+      <summary>src/error.rs <span class="muted src-lines" data-lines="49"><span lang="en">49 lines</span><span lang="ko">49줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">//! 7주차 2.4 -- KvError: 이 프로그램에서 날 수 있는 오류를 한 타입으로 모은다.</span>
+<span class="ln">use std::fmt;</span>
+<span class="ln">use std::io;</span>
+<span class="ln"> </span>
+<span class="ln">#[derive(Debug)]</span>
+<span class="ln">pub enum KvError {</span>
+<span class="ln">    /// 빈 줄</span>
+<span class="ln">    Empty,</span>
+<span class="ln">    /// 모르는 명령</span>
+<span class="ln">    UnknownCommand(String),</span>
+<span class="ln">    /// 인자가 모자란 명령</span>
+<span class="ln">    MissingArgument { command: &amp;'static str, usage: &amp;'static str },</span>
+<span class="ln">    /// 저장 파일의 형식이 틀렸다</span>
+<span class="ln">    BadLine { line: usize },</span>
+<span class="ln">    /// 파일을 읽거나 쓰다가 난 오류</span>
+<span class="ln">    Io(io::Error),</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">// 사용자에게 보여 줄 문장</span>
+<span class="ln">impl fmt::Display for KvError {</span>
+<span class="ln">    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {</span>
+<span class="ln">        match self {</span>
+<span class="ln">            KvError::Empty =&gt; write!(f, &quot;empty command&quot;),</span>
+<span class="ln">            KvError::UnknownCommand(name) =&gt; write!(f, &quot;unknown command: {name}&quot;),</span>
+<span class="ln">            KvError::MissingArgument { command, usage } =&gt; {</span>
+<span class="ln">                write!(f, &quot;{command}: missing argument (usage: {usage})&quot;)</span>
+<span class="ln">            }</span>
+<span class="ln">            KvError::BadLine { line } =&gt; write!(f, &quot;bad line {line} in data file&quot;),</span>
+<span class="ln">            KvError::Io(e) =&gt; write!(f, &quot;io error: {e}&quot;),</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">// 표준 Error 트레이트: 원인(source)을 따라갈 수 있게 한다</span>
+<span class="ln">impl std::error::Error for KvError {</span>
+<span class="ln">    fn source(&amp;self) -&gt; Option&lt;&amp;(dyn std::error::Error + 'static)&gt; {</span>
+<span class="ln">        match self {</span>
+<span class="ln">            KvError::Io(e) =&gt; Some(e),</span>
+<span class="ln">            _ =&gt; None,</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">// `?` 가 io::Error 를 KvError 로 바꿀 때 이 변환을 쓴다</span>
+<span class="ln">impl From&lt;io::Error&gt; for KvError {</span>
+<span class="ln">    fn from(e: io::Error) -&gt; KvError {</span>
+<span class="ln">        KvError::Io(e)</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w07/src/main.rs">
+      <summary>src/main.rs <span class="muted src-lines" data-lines="43"><span lang="en">43 lines</span><span lang="ko">43줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// minikv 0.7 -- 오류가 나도 죽지 않는 명령 루프</span>
+<span class="ln">use std::io::{self, Write};</span>
+<span class="ln"> </span>
+<span class="ln">use minikv::{parse, Command, KvError, Store};</span>
+<span class="ln"> </span>
+<span class="ln">/// 명령 하나를 실행한다. 계속할지(true) 끝낼지(false)를 돌려준다.</span>
+<span class="ln">fn execute(store: &amp;mut Store, command: Command) -&gt; Result&lt;bool, KvError&gt; {</span>
+<span class="ln">    match command {</span>
+<span class="ln">        Command::Set { key, value } =&gt; {</span>
+<span class="ln">            store.set(key, value);</span>
+<span class="ln">            println!(&quot;OK&quot;);</span>
+<span class="ln">        }</span>
+<span class="ln">        Command::Get(key) =&gt; println!(&quot;{}&quot;, store.get(&amp;key).unwrap_or(&quot;(nil)&quot;)),</span>
+<span class="ln">        Command::Del(key) =&gt; println!(&quot;{}&quot;, if store.remove(&amp;key).is_some() { 1 } else { 0 }),</span>
+<span class="ln">        Command::Keys =&gt; println!(&quot;{}&quot;, store.keys().join(&quot; &quot;)),</span>
+<span class="ln">        Command::Save(path) =&gt; println!(&quot;saved {} entries&quot;, store.save(&amp;path)?),</span>
+<span class="ln">        Command::Load(path) =&gt; println!(&quot;loaded {} entries&quot;, store.load(&amp;path)?),</span>
+<span class="ln">        Command::Help =&gt; println!(&quot;commands: set get del keys save load help quit&quot;),</span>
+<span class="ln">        Command::Quit =&gt; return Ok(false),</span>
+<span class="ln">    }</span>
+<span class="ln">    Ok(true)</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    println!(&quot;minikv {}&quot;, minikv::VERSION);</span>
+<span class="ln">    let mut store = Store::new();</span>
+<span class="ln">    loop {</span>
+<span class="ln">        print!(&quot;&gt; &quot;);</span>
+<span class="ln">        io::stdout().flush().expect(&quot;flush failed&quot;);</span>
+<span class="ln">        let mut line = String::new();</span>
+<span class="ln">        if io::stdin().read_line(&amp;mut line).expect(&quot;read failed&quot;) == 0 {</span>
+<span class="ln">            break;</span>
+<span class="ln">        }</span>
+<span class="ln">        // 파싱과 실행을 and_then 으로 잇는다: 어느 쪽에서 실패해도 Err 하나로 모인다</span>
+<span class="ln">        match parse(&amp;line).and_then(|command| execute(&amp;mut store, command)) {</span>
+<span class="ln">            Ok(true) =&gt; {}</span>
+<span class="ln">            Ok(false) =&gt; break,</span>
+<span class="ln">            Err(KvError::Empty) =&gt; {}</span>
+<span class="ln">            Err(e) =&gt; println!(&quot;error: {e}&quot;),</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">    println!(&quot;{} entries&quot;, store.len());</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+  </section>
+    <article class="notes" id="notes-w07">
+      <h2 class="notes-title">7주차 Session 2 · 죽지 않는 minikv (마일스톤 1)</h2>
+
+<h2>이론과 실습의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 <code>panic!</code>: 복구할 수 없는 오류</td><td>2.1 패닉 지점 찾기</td><td><a href="#ex=s1_panic_points">s1_panic_points</a></td></tr>
+<tr><td>1.2 <code>Result&lt;T, E&gt;</code></td><td>2.2 파서가 Result를 돌려주게</td><td><a href="#ex=s2_parse_result">s2_parse_result</a></td></tr>
+<tr><td>1.3 <code>?</code> 연산자와 오류 전파</td><td>2.3 <code>save</code>와 <code>load</code></td><td><a href="#ex=s3_save_load">s3_save_load</a></td></tr>
+<tr><td>1.4 오류 타입 설계</td><td>2.4 <code>KvError</code>로 모으기</td><td><a href="#ex=s4_kverror">s4_kverror</a></td></tr>
+</tbody>
+</table>
+<p>교재: TRPL 9장. 이번 주 결과물이 <strong>마일스톤 1</strong>(minikv 0.7)입니다.</p>
+<h2>패닉과 Result를 가르는 기준</h2>
+<ul>
+  <li><strong>패닉</strong>: 프로그램의 버그 (있을 수 없는 상태). 계속 실행하면 더 위험할 때.</li>
+  <li><strong>Result</strong>: 일어날 수 있는 일. 사용자가 잘못 입력했다, 파일이 없다, 디스크가 찼다.</li>
+</ul>
+<p>minikv의 사용자가 <code>add one 2</code>를 입력했다고 프로그램이 죽어서는 안 됩니다. 2.1에서 찾은 세 자리(<code>unwrap</code>, 인덱싱, <code>expect</code>)를 2.2부터 Result로 바꿉니다.</p>
+<h2>? 연산자가 하는 일</h2>
+<pre><code>let mut file = File::create(path)?;</code></pre>
+<p>은 아래와 같습니다.</p>
+<pre><code>let mut file = match File::create(path) {
+    Ok(file) =&gt; file,
+    Err(e) =&gt; return Err(KvError::from(e)),
+};</code></pre>
+<p><code>From&lt;io::Error&gt; for KvError</code>를 구현해 두었기 때문에 <code>io::Error</code>가 <code>KvError::Io</code>로 바뀝니다. <code>Option</code>에는 <code>ok_or(오류)?</code>로 씁니다 (<code>command.rs</code>의 <code>words.next().ok_or(KvError::Empty)?</code>).</p>
+<h2>오류 타입을 열거형으로</h2>
+<ul>
+  <li>호출한 쪽이 <strong>종류별로</strong> 다르게 처리할 수 있습니다 (<code>main.rs</code>는 <code>KvError::Empty</code>만 조용히 넘깁니다).</li>
+  <li><code>Display</code>는 사용자에게 보일 문장, <code>Debug</code>는 개발자용입니다.</li>
+  <li><code>load</code>는 전부 읽은 뒤에만 저장소에 반영합니다. 중간에 실패해도 저장소가 반쯤 바뀐 상태로 남지 않습니다 — 오류 처리에서 자주 놓치는 부분입니다.</li>
+</ul>
+<p>PC에서는 <code>thiserror</code> 크레이트로 <code>error.rs</code>의 <code>impl</code> 세 개를 <code>#[derive(Error)]</code>와 속성 몇 줄로 줄일 수 있습니다. 이 실습 환경에는 외부 크레이트가 없어 손으로 구현했고, 그 편이 무엇이 만들어지는지 보기에도 좋습니다.</p>
+
+    </article>
+  </div>
+  <script src="../js/lab.js"></script>
+</body>
+</html>

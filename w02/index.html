@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Variables, Types, Functions, Control Flow · Rust Lab" data-title-ko="변수, 타입, 함수, 제어 흐름 · Rust Lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variables, Types, Functions, Control Flow · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script src="../js/lang.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/xterm/xterm.css">
+  <script src="../vendor/xterm/xterm.js"></script>
+  <script src="../build/libv86.js"></script>
+</head>
+<body data-root="../" data-lab-dir="w02">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <details class="toc">
+        <summary><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <ol class="toc-menu">
+          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
+          <li><a href="../w02/index.html" aria-current="page"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
+          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+        </ol>
+      </details>
+      <nav class="chapnav" aria-label="Chapters / 장">
+        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
+        <a href="../w02/index.html" aria-current="page" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
+        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
+        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
+        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
+        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
+        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
+        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+  <header class="page-head">
+    <div class="page-head-top">
+      <span class="eyebrow"><span lang="en">Week 02 · 4 examples</span><span lang="ko">02주차 · 예제 4개</span></span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램">← 01 <span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a><a class="next" href="../w03/index.html" title="Ownership / 소유권">03 <span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span> →</a></nav>
+    </div>
+    <h1><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></h1>
+    <p class="lead">학기 프로젝트 minikv를 시작합니다. 배너와 카운터에서 출발해 add·repeat 명령을 가진 명령 루프까지 만듭니다. <a href="#notes-w02"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+  </header>
+  <main>
+    <section class="machine">
+      <div class="toolbar">
+        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
+        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <form id="download-form" class="download">
+          <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
+          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+        </form>
+        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+      </div>
+      <div class="term-window">
+        <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
+        <div class="terminal-wrap"><div id="terminal"></div></div>
+      </div>
+      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+    </section>
+    <aside class="guide">
+      <nav class="ex-picker" aria-label="Examples / 예제">
+        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+      <div class="ex-group">
+        <div class="ex-buttons">
+          <button type="button" data-pick="s1_banner" aria-pressed="true">s1_banner</button>
+          <button type="button" data-pick="s2_add" aria-pressed="false">s2_add</button>
+          <button type="button" data-pick="s3_functions" aria-pressed="false">s3_functions</button>
+          <button type="button" data-pick="s4_repl" aria-pressed="false">s4_repl</button>
+        </div>
+      </div>
+      </nav>
+      <section class="ex-panel" data-ex="s1_banner" data-dir="w02">
+        <h2>s1_banner <span class="muted">~/w02</span></h2>
+        <p>2.1 배너와 카운터 — let, mut, const, shadowing.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s1_banner" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s1_banner">▶</button><code>cargo run --bin s1_banner</code></div>
+          <p>이 주차의 예제는 한 패키지(w02)의 src/bin/ 아래에 있습니다. --bin으로 하나를 골라 실행합니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc errors/e0384_mut.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc errors/e0384_mut.rs">▶</button><code>rustc errors/e0384_mut.rs</code></div>
+          <p>mut를 빼면: error[E0384] cannot assign twice to immutable variable</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s2_add" data-dir="w02" hidden>
+        <h2>s2_add <span class="muted">~/w02</span></h2>
+        <p>2.2 add 명령과 정수 오버플로 — 정수 타입의 범위, checked_add와 wrapping_add, 디버그와 릴리스 빌드의 차이.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s2_add" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s2_add">▶</button><code>cargo run --bin s2_add</code></div>
+          <p>디버그 빌드: 마지막 줄의 u8 덧셈(255 + 1)에서 패닉 — attempt to add with overflow</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --release --bin s2_add" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --release --bin s2_add">▶</button><code>cargo run --release --bin s2_add</code></div>
+          <p>릴리스 빌드: 같은 코드가 패닉 없이 0을 출력합니다. 그래서 넘칠 수 있는 계산은 checked_/wrapping_ 메서드로 뜻을 밝혀 씁니다</p>
+        </li>
+      </ol>
+      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      </section>
+      <section class="ex-panel" data-ex="s3_functions" data-dir="w02" hidden>
+        <h2>s3_functions <span class="muted">~/w02</span></h2>
+        <p>2.3 함수로 나누기 — 매개변수와 반환 타입, 문장(statement)과 식(expression).</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s3_functions" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s3_functions">▶</button><code>cargo run --bin s3_functions</code></div>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc errors/e0308_semicolon.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc errors/e0308_semicolon.rs">▶</button><code>rustc errors/e0308_semicolon.rs</code></div>
+          <p>반환할 식 끝에 세미콜론을 붙이면: error[E0308] mismatched types — help가 세미콜론을 지우라고 알려 줍니다</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s4_repl" data-dir="w02" hidden>
+        <h2>s4_repl <span class="muted">~/w02</span></h2>
+        <p>2.4 명령 루프 완성 — loop / break / continue, for, if·else if.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="printf 'help\nadd 2 40\nrepeat 3 hi\nfly\nquit\n' | cargo run -q --bin s4_repl" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'help\nadd 2 40\nrepeat 3 hi\nfly\nquit\n' | cargo run -q --bin s4_repl">▶</button><code>printf 'help\nadd 2 40\nrepeat 3 hi\nfly\nquit\n' | cargo run -q --bin s4_repl</code></div>
+          <p>다섯 줄을 입력한 것과 같습니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s4_repl" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s4_repl">▶</button><code>cargo run --bin s4_repl</code></div>
+          <p>직접 입력해 보세요: add 9223372036854775807 1 / add one 2 (패닉: 7주차에 고칩니다) / quit</p>
+        </li>
+      </ol>
+      </section>
+    </aside>
+  </main>
+  <section class="sources">
+    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <div class="ex-sources" data-ex="s1_banner">
+    <details class="source" open data-path="/home/student/w02/src/bin/s1_banner.rs">
+      <summary>src/bin/s1_banner.rs <span class="muted src-lines" data-lines="14"><span lang="en">14 lines</span><span lang="ko">14줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 2주차 2.1 -- minikv 시작: 배너와 카운터 (변수, 가변성, 상수, shadowing)</span>
+<span class="ln">const VERSION: &amp;str = &quot;0.2.0&quot;; // 상수: 타입을 반드시 적는다</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    println!(&quot;minikv {VERSION}&quot;);</span>
+<span class="ln"> </span>
+<span class="ln">    let mut count = 0; // mut 이 없으면 아래 += 가 컴파일되지 않는다 (errors/e0384_mut.rs)</span>
+<span class="ln">    count += 1;</span>
+<span class="ln">    count += 1;</span>
+<span class="ln"> </span>
+<span class="ln">    let line = &quot;  help  &quot;;</span>
+<span class="ln">    let line = line.trim(); // shadowing: 같은 이름, 새 변수</span>
+<span class="ln">    println!(&quot;[{line}] {count} commands&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w02/errors/e0384_mut.rs">
+      <summary>errors/e0384_mut.rs <span class="muted src-lines" data-lines="6"><span lang="en">6 lines</span><span lang="ko">6줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// E0384: mut 없는 변수에 다시 대입할 수 없다.  고치기: `let mut count = 0;`</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let count = 0;</span>
+<span class="ln">    count += 1;</span>
+<span class="ln">    println!(&quot;{count}&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s2_add" hidden>
+    <details class="source" open data-path="/home/student/w02/src/bin/s2_add.rs">
+      <summary>src/bin/s2_add.rs <span class="muted src-lines" data-lines="19"><span lang="en">19 lines</span><span lang="ko">19줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 2주차 2.2 -- add 명령과 정수 오버플로 (정수 타입, 튜플, parse)</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let pair = (&quot;9223372036854775807&quot;, &quot;1&quot;); // 튜플: i64 의 최댓값과 1</span>
+<span class="ln">    let a: i64 = pair.0.parse().expect(&quot;not a number&quot;);</span>
+<span class="ln">    let b: i64 = pair.1.parse().expect(&quot;not a number&quot;);</span>
+<span class="ln"> </span>
+<span class="ln">    // checked_add: 넘치면 None</span>
+<span class="ln">    match a.checked_add(b) {</span>
+<span class="ln">        Some(sum) =&gt; println!(&quot;{a} + {b} = {sum}&quot;),</span>
+<span class="ln">        None =&gt; println!(&quot;{a} + {b} = overflow&quot;),</span>
+<span class="ln">    }</span>
+<span class="ln">    // wrapping_add: 넘치면 반대쪽 끝으로 돌아간다</span>
+<span class="ln">    println!(&quot;wrapping: {}&quot;, a.wrapping_add(b));</span>
+<span class="ln"> </span>
+<span class="ln">    // 그냥 + 를 쓰면? 디버그 빌드는 패닉, 릴리스 빌드는 조용히 돌아간다.</span>
+<span class="ln">    let small: u8 = &quot;255&quot;.parse().expect(&quot;not a number&quot;);</span>
+<span class="ln">    let one: u8 = &quot;1&quot;.parse().expect(&quot;not a number&quot;);</span>
+<span class="ln">    println!(&quot;u8: {}&quot;, small + one);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s3_functions" hidden>
+    <details class="source" open data-path="/home/student/w02/src/bin/s3_functions.rs">
+      <summary>src/bin/s3_functions.rs <span class="muted src-lines" data-lines="26"><span lang="en">26 lines</span><span lang="ko">26줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 2주차 2.3 -- 함수로 나누기 (매개변수, 반환값, 문장과 식)</span>
+<span class="ln">fn add(a: i64, b: i64) -&gt; i64 {</span>
+<span class="ln">    a + b // 세미콜론이 없다: 이 식의 값이 반환값 (errors/e0308_semicolon.rs)</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn describe(n: i64) -&gt; &amp;'static str {</span>
+<span class="ln">    // if 도 식이다: 값이 있다</span>
+<span class="ln">    if n &lt; 0 { &quot;negative&quot; } else if n == 0 { &quot;zero&quot; } else { &quot;positive&quot; }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn print_help() {</span>
+<span class="ln">    println!(&quot;commands: help, add &lt;a&gt; &lt;b&gt;, repeat &lt;n&gt; &lt;text&gt;, quit&quot;);</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    print_help();</span>
+<span class="ln">    let sum = add(2, 40);</span>
+<span class="ln">    println!(&quot;add(2, 40) = {sum} ({})&quot;, describe(sum));</span>
+<span class="ln"> </span>
+<span class="ln">    // 블록도 식이다</span>
+<span class="ln">    let doubled = {</span>
+<span class="ln">        let x = add(1, 2);</span>
+<span class="ln">        x * 2</span>
+<span class="ln">    };</span>
+<span class="ln">    println!(&quot;doubled = {doubled}&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w02/errors/e0308_semicolon.rs">
+      <summary>errors/e0308_semicolon.rs <span class="muted src-lines" data-lines="7"><span lang="en">7 lines</span><span lang="ko">7줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// E0308: 반환할 식 끝에 세미콜론을 붙이면 문장이 되어 () 를 돌려준다.</span>
+<span class="ln">fn add(a: i64, b: i64) -&gt; i64 {</span>
+<span class="ln">    a + b;</span>
+<span class="ln">}</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    println!(&quot;{}&quot;, add(1, 2));</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s4_repl" hidden>
+    <details class="source" open data-path="/home/student/w02/src/bin/s4_repl.rs">
+      <summary>src/bin/s4_repl.rs <span class="muted src-lines" data-lines="56"><span lang="en">56 lines</span><span lang="ko">56줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 2주차 2.4 -- 명령 루프 완성 (loop, while, for, if / else if)</span>
+<span class="ln">use std::io::{self, Write};</span>
+<span class="ln"> </span>
+<span class="ln">const VERSION: &amp;str = &quot;0.2.0&quot;;</span>
+<span class="ln"> </span>
+<span class="ln">/// 프롬프트를 출력하고 한 줄을 읽는다. 입력이 끝나면 빈 문자열을 돌려준다.</span>
+<span class="ln">fn prompt() -&gt; String {</span>
+<span class="ln">    print!(&quot;&gt; &quot;);</span>
+<span class="ln">    io::stdout().flush().expect(&quot;flush failed&quot;);</span>
+<span class="ln">    let mut line = String::new();</span>
+<span class="ln">    io::stdin().read_line(&amp;mut line).expect(&quot;read failed&quot;);</span>
+<span class="ln">    line</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn print_help() {</span>
+<span class="ln">    println!(&quot;commands: help, add &lt;a&gt; &lt;b&gt;, repeat &lt;n&gt; &lt;text&gt;, quit&quot;);</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    println!(&quot;minikv {VERSION}&quot;);</span>
+<span class="ln">    let mut count = 0;</span>
+<span class="ln">    loop {</span>
+<span class="ln">        let line = prompt();</span>
+<span class="ln">        if line.is_empty() {</span>
+<span class="ln">            break; // 입력의 끝 (Ctrl+D)</span>
+<span class="ln">        }</span>
+<span class="ln">        let line = line.trim();</span>
+<span class="ln">        if line.is_empty() {</span>
+<span class="ln">            continue;</span>
+<span class="ln">        }</span>
+<span class="ln">        count += 1;</span>
+<span class="ln">        let mut words = line.split_whitespace();</span>
+<span class="ln">        let name = words.next().unwrap_or(&quot;&quot;);</span>
+<span class="ln">        if name == &quot;help&quot; {</span>
+<span class="ln">            print_help();</span>
+<span class="ln">        } else if name == &quot;add&quot; {</span>
+<span class="ln">            let a: i64 = words.next().unwrap_or(&quot;0&quot;).parse().expect(&quot;not a number&quot;);</span>
+<span class="ln">            let b: i64 = words.next().unwrap_or(&quot;0&quot;).parse().expect(&quot;not a number&quot;);</span>
+<span class="ln">            match a.checked_add(b) {</span>
+<span class="ln">                Some(sum) =&gt; println!(&quot;{sum}&quot;),</span>
+<span class="ln">                None =&gt; println!(&quot;overflow&quot;),</span>
+<span class="ln">            }</span>
+<span class="ln">        } else if name == &quot;repeat&quot; {</span>
+<span class="ln">            let n: u32 = words.next().unwrap_or(&quot;1&quot;).parse().expect(&quot;not a number&quot;);</span>
+<span class="ln">            let text = words.next().unwrap_or(&quot;&quot;);</span>
+<span class="ln">            for _ in 0..n {</span>
+<span class="ln">                println!(&quot;{text}&quot;);</span>
+<span class="ln">            }</span>
+<span class="ln">        } else if name == &quot;quit&quot; {</span>
+<span class="ln">            break;</span>
+<span class="ln">        } else {</span>
+<span class="ln">            println!(&quot;unknown command: {name}&quot;);</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">    println!(&quot;{count} commands&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+  </section>
+    <article class="notes" id="notes-w02">
+      <h2 class="notes-title">2주차 Session 2 · minikv의 첫 명령 루프</h2>
+
+<h2>이론과 실습의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 변수와 가변성, 상수, shadowing</td><td>2.1 minikv 시작: 배너와 카운터</td><td><a href="#ex=s1_banner">s1_banner</a></td></tr>
+<tr><td>1.2 스칼라·복합 타입, 정수 오버플로</td><td>2.2 <code>add</code> 명령과 정수 오버플로</td><td><a href="#ex=s2_add">s2_add</a></td></tr>
+<tr><td>1.3 함수, 문장과 식</td><td>2.3 함수로 나누기</td><td><a href="#ex=s3_functions">s3_functions</a></td></tr>
+<tr><td>1.4 제어 흐름: if, loop, while, for</td><td>2.4 명령 루프 완성</td><td><a href="#ex=s4_repl">s4_repl</a></td></tr>
+</tbody>
+</table>
+<p>교재: TRPL 3장.</p>
+<h2>핵심</h2>
+<ul>
+  <li>변수는 기본이 불변입니다. 바꿀 변수에만 <code>mut</code>를 붙입니다. <code>const</code>는 타입을 적어야 하고 컴파일 시점에 값이 정해집니다.</li>
+  <li><strong>shadowing</strong>은 같은 이름의 새 변수입니다. 타입이 달라도 됩니다 (<code>String</code> → <code>&amp;str</code>, <code>String</code> → <code>u32</code>).</li>
+  <li>정수 오버플로: 디버그 빌드는 패닉, 릴리스 빌드는 조용히 돌아갑니다(wrap). 뜻을 밝히려면 <code>checked_add</code>(Option), <code>wrapping_add</code>, <code>saturating_add</code>를 씁니다.</li>
+  <li>블록의 마지막 <strong>식</strong>이 그 블록의 값입니다. 세미콜론을 붙이면 문장이 되어 값이 <code>()</code>가 됩니다 — E0308의 가장 흔한 원인.</li>
+  <li><code>if</code>는 식이므로 <code>let x = if a { 1 } else { 2 };</code>처럼 쓸 수 있습니다.</li>
+</ul>
+<h2>이 패키지의 구조</h2>
+<pre><code>w02/
+  Cargo.toml
+  src/bin/s1_banner.rs      cargo run --bin s1_banner
+  src/bin/s2_add.rs         ...
+  errors/e0384_mut.rs       일부러 틀린 코드: rustc errors/e0384_mut.rs</code></pre>
+<p><code>src/bin/</code> 아래의 파일 하나가 실행 파일 하나입니다. <code>errors/</code>의 파일은 패키지에 속하지 않아 <code>cargo build</code>를 깨뜨리지 않습니다.</p>
+<h2>다음 주로 이어지는 질문</h2>
+<p>2.4의 명령 루프에서 입력한 줄들을 <code>Vec&lt;String&gt;</code>에 모아 <code>history</code> 명령을 만들려면 무엇이 문제일까요? 줄을 벡터에 넣은 뒤에도 그 줄을 계속 쓸 수 있을까요?</p>
+
+    </article>
+  </div>
+  <script src="../js/lab.js"></script>
+</body>
+</html>

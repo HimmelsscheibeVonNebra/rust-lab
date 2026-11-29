@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Setup: Docker on your PC · Rust Lab" data-title-ko="설치: 내 PC에서 Docker로 · Rust Lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setup: Docker on your PC · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script src="js/lang.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <details class="toc">
+        <summary><span lang="en">Chapters</span><span lang="ko">목차</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <ol class="toc-menu">
+          <li><a href="w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
+          <li><a href="w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
+          <li><a href="w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
+          <li><a href="w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
+          <li><a href="w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
+          <li><a href="w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
+          <li><a href="w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
+          <li class="toc-extra"><a href="playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
+          <li class="toc-extra"><a href="setup.html" aria-current="page"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+        </ol>
+      </details>
+      <nav class="chapnav" aria-label="Chapters / 장">
+        <a href="w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
+        <a href="w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
+        <a href="w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
+        <a href="w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
+        <a href="w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
+        <a href="w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
+        <a href="w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
+        <a href="setup.html" aria-current="page" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+  <header class="page-head">
+    <h1><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></h1>
+    <p class="lead"><span lang="en">For the labs the browser cannot run — external crates and weeks 9–15 — and for a fast copy of weeks 1–7.</span><span lang="ko">브라우저에서 할 수 없는 실습(외부 크레이트, 9~15주차)과, 1~7주차를 제 속도로 실행하기 위한 환경입니다.</span></p>
+  </header>
+    <article class="notes">
+      <h2 class="notes-title"><span lang="en">Which labs run where</span><span lang="ko">어떤 실습을 어디서 하나</span></h2>
+<div lang="en">
+<p>The browser lab needs nothing installed, but its machine is an emulator without a network: builds are slow and crates from crates.io cannot be downloaded. Everything else is done in a Docker container on your own PC.</p>
+<table><thead><tr><th>Weeks</th><th>Browser lab</th><th>Docker on your PC</th></tr></thead><tbody>
+<tr><td>1–7</td><td>All 28 examples</td><td>The same code in <code>course/</code>, many times faster. Week 1's guessing game with the real <code>rand</code> crate: <code>pc/w01-guess</code></td></tr>
+<tr><td>9–10, 12–13, 15</td><td>Not yet</td><td><code>pc/minikv</code></td></tr>
+<tr><td>11 (<code>clap</code>), 14 (<code>tokio</code>)</td><td>Not possible (external crates)</td><td><code>pc/minikv</code></td></tr>
+</tbody></table>
+</div><div lang="ko">
+<p>브라우저 실습은 설치할 것이 없지만, 네트워크가 없는 에뮬레이터라 빌드가 느리고 crates.io의 크레이트를 받을 수 없습니다. 그 밖의 실습은 자기 PC의 Docker 컨테이너에서 합니다.</p>
+<table><thead><tr><th>주차</th><th>브라우저 실습</th><th>내 PC의 Docker</th></tr></thead><tbody>
+<tr><td>1~7</td><td>예제 28개 전부</td><td>같은 코드가 <code>course/</code>에 있고 수십 배 빠릅니다. 1주차 숫자 맞히기의 <code>rand</code> 크레이트 버전: <code>pc/w01-guess</code></td></tr>
+<tr><td>9~10, 12~13, 15</td><td>아직 없음</td><td><code>pc/minikv</code></td></tr>
+<tr><td>11 (<code>clap</code>), 14 (<code>tokio</code>)</td><td>불가능 (외부 크레이트)</td><td><code>pc/minikv</code></td></tr>
+</tbody></table>
+</div>
+    </article>
+    <article class="notes">
+      <h2 class="notes-title"><span lang="en">1. Install Docker</span><span lang="ko">1. Docker 설치</span></h2>
+<div lang="en">
+<ul>
+<li><strong>Windows 10/11</strong>: install <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop for Windows</a> with the WSL 2 backend (the installer offers it; if asked, run <code>wsl --install</code> in an administrator PowerShell and reboot first). Start Docker Desktop and wait until it says it is running.</li>
+<li><strong>macOS</strong>: install <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop for Mac</a> (choose Apple silicon or Intel) and start it.</li>
+<li><strong>Linux</strong>: install <a href="https://docs.docker.com/engine/install/">Docker Engine</a> with the Compose plugin for your distribution, then let your user run it: <code>sudo usermod -aG docker $USER</code> and log in again.</li>
+</ul>
+<p>You also need <a href="https://git-scm.com/downloads">Git</a>. Check both in a terminal (PowerShell on Windows):</p>
+<pre><code>docker --version
+docker compose version
+git --version</code></pre>
+</div><div lang="ko">
+<ul>
+<li><strong>Windows 10/11</strong>: <a href="https://docs.docker.com/desktop/setup/install/windows-install/">Docker Desktop for Windows</a>를 WSL 2 백엔드로 설치합니다 (설치 프로그램이 안내합니다. WSL이 없다고 하면 관리자 PowerShell에서 <code>wsl --install</code>을 실행하고 재부팅한 뒤 다시 설치). Docker Desktop을 실행하고 "running" 상태가 될 때까지 기다립니다.</li>
+<li><strong>macOS</strong>: <a href="https://docs.docker.com/desktop/setup/install/mac-install/">Docker Desktop for Mac</a>을 설치하고 (Apple silicon / Intel 중 자기 것) 실행합니다.</li>
+<li><strong>Linux</strong>: 배포판에 맞는 <a href="https://docs.docker.com/engine/install/">Docker Engine</a>과 Compose 플러그인을 설치한 뒤, <code>sudo usermod -aG docker $USER</code>로 자기 계정이 쓸 수 있게 하고 다시 로그인합니다.</li>
+</ul>
+<p><a href="https://git-scm.com/downloads">Git</a>도 필요합니다. 터미널(Windows는 PowerShell)에서 확인합니다.</p>
+<pre><code>docker --version
+docker compose version
+git --version</code></pre>
+</div>
+    </article>
+    <article class="notes">
+      <h2 class="notes-title"><span lang="en">2. Get the lab and start the container</span><span lang="ko">2. 실습 자료를 받고 컨테이너 시작</span></h2>
+<div lang="en">
+<pre><code>git clone https://github.com/HimmelsscheibeVonNebra/rust-lab.git
+cd rust-lab
+docker compose up -d --build</code></pre>
+<p>The first build downloads the official Rust image and the crates the labs use (1–2 GB, a few minutes). After that, starting takes seconds and the labs build without a network.</p>
+<p><strong>Linux only</strong>: before <code>docker compose up</code>, run <code>export LAB_UID=$(id -u) LAB_GID=$(id -g)</code> so that files created in the container belong to you. (Add the line to <code>~/.bashrc</code> to keep it.)</p>
+</div><div lang="ko">
+<pre><code>git clone https://github.com/HimmelsscheibeVonNebra/rust-lab.git
+cd rust-lab
+docker compose up -d --build</code></pre>
+<p>처음에는 공식 Rust 이미지와 실습에 쓰는 크레이트를 내려받습니다 (1~2GB, 몇 분). 그다음부터는 몇 초 만에 시작하고, 실습은 네트워크 없이도 빌드됩니다.</p>
+<p><strong>Linux만</strong>: <code>docker compose up</code> 전에 <code>export LAB_UID=$(id -u) LAB_GID=$(id -g)</code>를 실행하면 컨테이너에서 만든 파일이 자기 소유가 됩니다. (<code>~/.bashrc</code>에 넣어 두면 편합니다.)</p>
+</div>
+    </article>
+    <article class="notes">
+      <h2 class="notes-title"><span lang="en">3. Open a shell and check</span><span lang="ko">3. 셸을 열고 확인</span></h2>
+<div lang="en">
+<pre><code>docker compose exec lab bash</code></pre>
+<p>You are now inside the container, in <code>/work</code>. Check the tools and run one lab of each kind:</p>
+<pre><code>rustc --version &amp;&amp; cargo --version
+cd /work/course/w03 &amp;&amp; cargo run --bin s2_drop     # a week 1-7 example
+cd /work/pc/w01-guess &amp;&amp; cargo run                # uses the rand crate
+cd /work/pc/minikv &amp;&amp; cargo test                  # clap, serde, thiserror, tokio</code></pre>
+<p><code>exit</code> leaves the shell; the container keeps running. Open a second shell with the same <code>docker compose exec lab bash</code> in another terminal (the server labs of weeks 13–14 need two).</p>
+</div><div lang="ko">
+<pre><code>docker compose exec lab bash</code></pre>
+<p>이제 컨테이너 안의 <code>/work</code>입니다. 도구를 확인하고 종류별로 하나씩 실행해 봅니다.</p>
+<pre><code>rustc --version &amp;&amp; cargo --version
+cd /work/course/w03 &amp;&amp; cargo run --bin s2_drop     # 1~7주차 예제
+cd /work/pc/w01-guess &amp;&amp; cargo run                # rand 크레이트 사용
+cd /work/pc/minikv &amp;&amp; cargo test                  # clap, serde, thiserror, tokio</code></pre>
+<p><code>exit</code>로 셸에서 나와도 컨테이너는 계속 돕니다. 다른 터미널에서 같은 <code>docker compose exec lab bash</code>를 실행하면 두 번째 셸이 열립니다 (13~14주차 서버 실습에 셸이 두 개 필요합니다).</p>
+</div>
+    </article>
+    <article class="notes">
+      <h2 class="notes-title"><span lang="en">4. Editing, stopping, updating</span><span lang="ko">4. 편집, 종료, 업데이트</span></h2>
+<div lang="en">
+<ul>
+<li><strong>Editing</strong>: <code>course/</code> and <code>pc/</code> of the cloned folder are the same files as <code>/work/course</code> and <code>/work/pc</code> in the container. Edit them with any editor on your PC (VS Code with the rust-analyzer extension is a good choice) and build in the container shell. <code>nano</code> and <code>vi</code> are in the container too.</li>
+<li><strong>Build output</strong> goes to a Docker volume (<code>/target</code> in the container), not into your folders. It survives restarts.</li>
+<li><strong>Stop</strong>: <code>docker compose down</code>. Your files stay. <code>docker compose up -d</code> starts it again.</li>
+<li><strong>Update</strong>: <code>git pull</code>, then <code>docker compose up -d --build</code>.</li>
+<li><strong>Remove everything</strong>: <code>docker compose down --volumes --rmi local</code>.</li>
+</ul>
+</div><div lang="ko">
+<ul>
+<li><strong>편집</strong>: 받은 폴더의 <code>course/</code>와 <code>pc/</code>가 컨테이너의 <code>/work/course</code>, <code>/work/pc</code>와 같은 파일입니다. PC의 편집기(VS Code + rust-analyzer 확장을 권합니다)로 고치고, 빌드는 컨테이너 셸에서 합니다. 컨테이너 안에도 <code>nano</code>와 <code>vi</code>가 있습니다.</li>
+<li><strong>빌드 결과물</strong>은 내 폴더가 아니라 Docker 볼륨(컨테이너의 <code>/target</code>)에 쌓이고, 재시작해도 남습니다.</li>
+<li><strong>종료</strong>: <code>docker compose down</code>. 내 파일은 그대로입니다. 다시 시작은 <code>docker compose up -d</code>.</li>
+<li><strong>업데이트</strong>: <code>git pull</code> 후 <code>docker compose up -d --build</code>.</li>
+<li><strong>전부 지우기</strong>: <code>docker compose down --volumes --rmi local</code>.</li>
+</ul>
+</div>
+    </article>
+    <article class="notes">
+      <h2 class="notes-title"><span lang="en">Troubleshooting</span><span lang="ko">문제 해결</span></h2>
+<div lang="en">
+<table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>Cannot connect to the Docker daemon</code> / <code>docker_engine ... pipe</code> not found</td><td>Docker Desktop is not running: start it and wait. On Linux: <code>sudo systemctl start docker</code>.</td></tr>
+<tr><td><code>permission denied ... docker.sock</code> (Linux)</td><td>Your user is not in the <code>docker</code> group yet: run the <code>usermod</code> command of step 1 and log in again.</td></tr>
+<tr><td><code>port is already allocated</code> (7878 or 7879)</td><td>Another program uses the port. Stop it, or delete the <code>ports:</code> lines in <code>compose.yaml</code> (only needed to reach a server from outside the container).</td></tr>
+<tr><td><code>service "lab" is not running</code></td><td>Run <code>docker compose up -d</code> first, in the <code>rust-lab</code> folder.</td></tr>
+<tr><td>Files in <code>course/</code> or <code>pc/</code> belong to root (Linux)</td><td>Set <code>LAB_UID</code> and <code>LAB_GID</code> as in step 2, then <code>docker compose up -d</code> again. Fix existing files with <code>sudo chown -R $USER course pc</code>.</td></tr>
+<tr><td>The build is very slow on Windows</td><td>Clone the repository inside WSL (<code>\\wsl$</code>, e.g. your Ubuntu home), not under <code>C:\</code>: shared Windows folders are slow.</td></tr>
+<tr><td>A school PC where Docker cannot be installed</td><td>Use the browser lab for weeks 1–7, and ask your instructor about the rest.</td></tr>
+</tbody></table>
+</div><div lang="ko">
+<table><thead><tr><th>증상</th><th>해결</th></tr></thead><tbody>
+<tr><td><code>Cannot connect to the Docker daemon</code> / <code>docker_engine</code> 파이프를 찾을 수 없음</td><td>Docker Desktop이 실행 중이 아닙니다. 실행하고 기다리세요. Linux는 <code>sudo systemctl start docker</code>.</td></tr>
+<tr><td><code>permission denied ... docker.sock</code> (Linux)</td><td>계정이 아직 <code>docker</code> 그룹에 없습니다. 1단계의 <code>usermod</code> 명령을 실행하고 다시 로그인하세요.</td></tr>
+<tr><td><code>port is already allocated</code> (7878 또는 7879)</td><td>다른 프로그램이 그 포트를 쓰고 있습니다. 그 프로그램을 끄거나 <code>compose.yaml</code>의 <code>ports:</code> 줄을 지우세요 (컨테이너 밖에서 서버에 접속할 때만 필요합니다).</td></tr>
+<tr><td><code>service "lab" is not running</code></td><td><code>rust-lab</code> 폴더에서 <code>docker compose up -d</code>를 먼저 실행하세요.</td></tr>
+<tr><td><code>course/</code>, <code>pc/</code>의 파일이 root 소유가 됨 (Linux)</td><td>2단계처럼 <code>LAB_UID</code>, <code>LAB_GID</code>를 설정하고 <code>docker compose up -d</code>를 다시 실행하세요. 이미 생긴 파일은 <code>sudo chown -R $USER course pc</code>.</td></tr>
+<tr><td>Windows에서 빌드가 매우 느림</td><td>저장소를 <code>C:\</code> 아래가 아니라 WSL 안(예: Ubuntu의 홈 디렉터리)에 받으세요. Windows 폴더를 공유하면 느립니다.</td></tr>
+<tr><td>Docker를 설치할 수 없는 학교 PC</td><td>1~7주차는 브라우저 실습을 쓰고, 나머지는 담당 교수에게 문의하세요.</td></tr>
+</tbody></table>
+</div>
+    </article>
+    <article class="notes">
+      <h2 class="notes-title"><span lang="en">Without Docker: rustup</span><span lang="ko">Docker 없이: rustup</span></h2>
+<div lang="en">
+<p>Installing Rust directly also works, and is what you will do after the course: follow <a href="https://www.rust-lang.org/tools/install">rust-lang.org/tools/install</a> (<code>rustup</code>). On Windows, rustup also asks for the Visual Studio C++ Build Tools. Week 15's C interop lab needs a C compiler (<code>gcc</code>, <code>clang</code> or MSVC). The course uses Docker so that everyone has the same environment.</p>
+</div><div lang="ko">
+<p>Rust를 직접 설치해도 되고, 수업이 끝난 뒤에는 그렇게 쓰게 됩니다. <a href="https://www.rust-lang.org/tools/install">rust-lang.org/tools/install</a>의 안내(<code>rustup</code>)를 따르세요. Windows에서는 rustup이 Visual Studio C++ Build Tools도 요구합니다. 15주차의 C 연동 실습에는 C 컴파일러(<code>gcc</code>, <code>clang</code>, MSVC 중 하나)가 필요합니다. 수업에서는 모두가 같은 환경을 쓰도록 Docker를 기준으로 합니다.</p>
+</div>
+    </article>
+  </div>
+</body>
+</html>

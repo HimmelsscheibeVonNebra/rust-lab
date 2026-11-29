@@ -1,0 +1,29 @@
+<h2>이론과 실습의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 스택과 힙, String의 구조</td><td>2.1 String 들여다보기</td><td><a href="s1_string.html">s1_string</a></td></tr>
+<tr><td>1.2 소유권 규칙과 스코프, drop</td><td>2.2 값이 사라지는 순간</td><td><a href="s2_drop.html">s2_drop</a></td></tr>
+<tr><td>1.3 이동(move), clone, Copy</td><td>2.3 <code>history</code>: 이동과 복사</td><td><a href="s3_history.html">s3_history</a></td></tr>
+<tr><td>1.4 함수와 소유권</td><td>2.4 넘겼다가 돌려받기</td><td><a href="s4_give_back.html">s4_give_back</a></td></tr>
+</tbody>
+</table>
+<p>교재: TRPL 4.1.</p>
+<h2>소유권 규칙 세 가지</h2>
+<ul>
+  <li>값마다 소유자(변수)가 하나 있습니다.</li>
+  <li>소유자는 한 번에 하나뿐입니다.</li>
+  <li>소유자가 스코프를 벗어나면 값은 버려집니다(drop).</li>
+</ul>
+<h2>핵심</h2>
+<ul>
+  <li><code>String</code>은 스택에 (포인터, 길이, 용량) 세 칸, 힙에 실제 글자들을 둡니다. 이 실습 환경은 32비트라 <code>size_of::&lt;String&gt;()</code>이 12바이트이고, 64비트 PC에서는 24바이트입니다.</li>
+  <li><code>let b = a;</code>는 스택의 세 칸만 복사하고 <code>a</code>를 못 쓰게 만듭니다(move). 힙의 버퍼는 복사되지 않습니다.</li>
+  <li>힙까지 복사하려면 <code>a.clone()</code>. 비용이 눈에 보이게 하려는 설계입니다.</li>
+  <li>정수·불리언·문자처럼 스택에만 있는 타입은 <code>Copy</code>: 대입해도 원래 변수가 살아 있습니다.</li>
+  <li>함수에 값을 넘기는 것도 move입니다. <code>Vec::push(line)</code>은 <code>line</code>의 소유권을 벡터로 옮깁니다.</li>
+</ul>
+<h2>2.2에서 확인할 것</h2>
+<p>지역 변수는 선언의 <strong>반대 순서</strong>로 버려집니다. <code>drop(c)</code>는 특별한 문법이 아니라 소유권을 받아서 아무것도 하지 않는 함수입니다.</p>
+<h2>다음 주로 이어지는 질문</h2>
+<p>2.4의 <code>total_len</code>은 벡터를 받았다가 튜플로 돌려줍니다. 읽기만 할 함수가 소유권까지 받아야 할까요?</p>

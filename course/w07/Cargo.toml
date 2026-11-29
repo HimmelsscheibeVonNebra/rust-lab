@@ -1,0 +1,9 @@
+[package]
+name = "minikv"
+version = "0.7.0"
+edition = "2024"
+default-run = "minikv"
+
+[dependencies]
+# PC에서는 thiserror 로 src/error.rs 의 impl 들을 derive 한 줄로 줄일 수 있다:
+#   thiserror = "2"

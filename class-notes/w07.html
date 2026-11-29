@@ -1,0 +1,32 @@
+<h2>이론과 실습의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 <code>panic!</code>: 복구할 수 없는 오류</td><td>2.1 패닉 지점 찾기</td><td><a href="s1_panic_points.html">s1_panic_points</a></td></tr>
+<tr><td>1.2 <code>Result&lt;T, E&gt;</code></td><td>2.2 파서가 Result를 돌려주게</td><td><a href="s2_parse_result.html">s2_parse_result</a></td></tr>
+<tr><td>1.3 <code>?</code> 연산자와 오류 전파</td><td>2.3 <code>save</code>와 <code>load</code></td><td><a href="s3_save_load.html">s3_save_load</a></td></tr>
+<tr><td>1.4 오류 타입 설계</td><td>2.4 <code>KvError</code>로 모으기</td><td><a href="s4_kverror.html">s4_kverror</a></td></tr>
+</tbody>
+</table>
+<p>교재: TRPL 9장. 이번 주 결과물이 <strong>마일스톤 1</strong>(minikv 0.7)입니다.</p>
+<h2>패닉과 Result를 가르는 기준</h2>
+<ul>
+  <li><strong>패닉</strong>: 프로그램의 버그 (있을 수 없는 상태). 계속 실행하면 더 위험할 때.</li>
+  <li><strong>Result</strong>: 일어날 수 있는 일. 사용자가 잘못 입력했다, 파일이 없다, 디스크가 찼다.</li>
+</ul>
+<p>minikv의 사용자가 <code>add one 2</code>를 입력했다고 프로그램이 죽어서는 안 됩니다. 2.1에서 찾은 세 자리(<code>unwrap</code>, 인덱싱, <code>expect</code>)를 2.2부터 Result로 바꿉니다.</p>
+<h2>? 연산자가 하는 일</h2>
+<pre><code>let mut file = File::create(path)?;</code></pre>
+<p>은 아래와 같습니다.</p>
+<pre><code>let mut file = match File::create(path) {
+    Ok(file) =&gt; file,
+    Err(e) =&gt; return Err(KvError::from(e)),
+};</code></pre>
+<p><code>From&lt;io::Error&gt; for KvError</code>를 구현해 두었기 때문에 <code>io::Error</code>가 <code>KvError::Io</code>로 바뀝니다. <code>Option</code>에는 <code>ok_or(오류)?</code>로 씁니다 (<code>command.rs</code>의 <code>words.next().ok_or(KvError::Empty)?</code>).</p>
+<h2>오류 타입을 열거형으로</h2>
+<ul>
+  <li>호출한 쪽이 <strong>종류별로</strong> 다르게 처리할 수 있습니다 (<code>main.rs</code>는 <code>KvError::Empty</code>만 조용히 넘깁니다).</li>
+  <li><code>Display</code>는 사용자에게 보일 문장, <code>Debug</code>는 개발자용입니다.</li>
+  <li><code>load</code>는 전부 읽은 뒤에만 저장소에 반영합니다. 중간에 실패해도 저장소가 반쯤 바뀐 상태로 남지 않습니다 — 오류 처리에서 자주 놓치는 부분입니다.</li>
+</ul>
+<p>PC에서는 <code>thiserror</code> 크레이트로 <code>error.rs</code>의 <code>impl</code> 세 개를 <code>#[derive(Error)]</code>와 속성 몇 줄로 줄일 수 있습니다. 이 실습 환경에는 외부 크레이트가 없어 손으로 구현했고, 그 편이 무엇이 만들어지는지 보기에도 좋습니다.</p>

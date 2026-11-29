@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Modules and Collections · Rust Lab" data-title-ko="모듈과 컬렉션 · Rust Lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modules and Collections · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script src="../js/lang.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/xterm/xterm.css">
+  <script src="../vendor/xterm/xterm.js"></script>
+  <script src="../build/libv86.js"></script>
+</head>
+<body data-root="../" data-lab-dir="w06">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <details class="toc">
+        <summary><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <ol class="toc-menu">
+          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
+          <li><a href="../w06/index.html" aria-current="page"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
+          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+        </ol>
+      </details>
+      <nav class="chapnav" aria-label="Chapters / 장">
+        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
+        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
+        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
+        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
+        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
+        <a href="../w06/index.html" aria-current="page" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
+        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
+        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+  <header class="page-head">
+    <div class="page-head-top">
+      <span class="eyebrow"><span lang="en">Week 06 · 4 examples</span><span lang="ko">06주차 · 예제 4개</span></span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭">← 05 <span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a><a class="next" href="../w07/index.html" title="Error Handling / 오류 처리">07 <span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span> →</a></nav>
+    </div>
+    <h1><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></h1>
+    <p class="lead">한 파일이던 minikv를 라이브러리 크레이트와 모듈로 나누고, 저장소를 HashMap으로 바꿉니다. <a href="#notes-w06"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+  </header>
+  <main>
+    <section class="machine">
+      <div class="toolbar">
+        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
+        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <form id="download-form" class="download">
+          <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
+          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+        </form>
+        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+      </div>
+      <div class="term-window">
+        <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
+        <div class="terminal-wrap"><div id="terminal"></div></div>
+      </div>
+      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+    </section>
+    <aside class="guide">
+      <nav class="ex-picker" aria-label="Examples / 예제">
+        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+      <div class="ex-group">
+        <div class="ex-buttons">
+          <button type="button" data-pick="s1_lib_main" aria-pressed="true">s1_lib_main</button>
+          <button type="button" data-pick="s2_modules" aria-pressed="false">s2_modules</button>
+          <button type="button" data-pick="s3_strlen" aria-pressed="false">s3_strlen</button>
+          <button type="button" data-pick="s4_hashmap" aria-pressed="false">s4_hashmap</button>
+        </div>
+      </div>
+      </nav>
+      <section class="ex-panel" data-ex="s1_lib_main" data-dir="w06">
+        <h2>s1_lib_main <span class="muted">~/w06</span></h2>
+        <p>2.1 라이브러리로 옮기기 — 본체는 src/lib.rs(라이브러리 크레이트), src/main.rs는 그것을 쓰는 얇은 바이너리.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo build" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo build">▶</button><code>cargo build</code></div>
+          <p>라이브러리 minikv와 바이너리 둘(minikv, strlen)을 빌드합니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="printf 'set name Alice\nget name\nkeys\nquit\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'set name Alice\nget name\nkeys\nquit\n' | cargo run -q">▶</button><code>printf 'set name Alice\nget name\nkeys\nquit\n' | cargo run -q</code></div>
+          <p>main.rs는 use minikv::{parse, Command, Store}로 라이브러리를 씁니다</p>
+        </li>
+      </ol>
+      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      </section>
+      <section class="ex-panel" data-ex="s2_modules" data-dir="w06" hidden>
+        <h2>s2_modules <span class="muted">~/w06</span></h2>
+        <p>2.2 파일로 나누기 — mod store; 는 src/store.rs를 찾습니다. 밖에서 쓸 것에만 pub을 붙입니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="ls src src/bin" title="Run in the terminal / 터미널에서 실행" aria-label="Run: ls src src/bin">▶</button><code>ls src src/bin</code></div>
+          <p>lib.rs의 `pub mod store;` ↔ src/store.rs, `pub mod command;` ↔ src/command.rs</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo check" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo check">▶</button><code>cargo check</code></div>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc errors/e0603_private.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc errors/e0603_private.rs">▶</button><code>rustc errors/e0603_private.rs</code></div>
+          <p>pub 없는 타입을 모듈 밖에서 쓰면: error[E0603] struct `Store` is private</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s3_strlen" data-dir="w06" hidden>
+        <h2>s3_strlen <span class="muted">~/w06</span></h2>
+        <p>2.3 strlen: 바이트와 글자 — String은 UTF-8 바이트열입니다. len()은 바이트 수, chars().count()가 글자 수.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin strlen" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin strlen">▶</button><code>cargo run --bin strlen</code></div>
+          <p>'홍길동'은 9바이트 3글자, 🦀는 4바이트 1글자</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="printf 'set 이름 홍길동\nstrlen 이름\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'set 이름 홍길동\nstrlen 이름\n' | cargo run -q">▶</button><code>printf 'set 이름 홍길동\nstrlen 이름\n' | cargo run -q</code></div>
+          <p>minikv의 strlen 명령은 글자 수를 돌려줍니다: 3</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s4_hashmap" data-dir="w06" hidden>
+        <h2>s4_hashmap <span class="muted">~/w06</span></h2>
+        <p>2.4 HashMap으로 교체 — 필드가 비공개라 Store의 속을 바꿔도 main.rs는 그대로입니다. 단위 테스트가 동작을 확인합니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo test" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo test">▶</button><code>cargo test</code></div>
+          <p>store.rs와 command.rs 끝의 #[cfg(test)] mod tests: 6개 통과</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="printf 'set b 2\nset a 1\nset c 3\nkeys\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'set b 2\nset a 1\nset c 3\nkeys\n' | cargo run -q">▶</button><code>printf 'set b 2\nset a 1\nset c 3\nkeys\n' | cargo run -q</code></div>
+          <p>HashMap의 순회 순서는 정해져 있지 않아 keys()가 정렬해서 돌려줍니다: a b c</p>
+        </li>
+      </ol>
+      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      </section>
+    </aside>
+  </main>
+  <section class="sources">
+    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <div class="ex-sources" data-ex="s1_lib_main">
+    <details class="source" open data-path="/home/student/w06/src/main.rs">
+      <summary>src/main.rs <span class="muted src-lines" data-lines="31"><span lang="en">31 lines</span><span lang="ko">31줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 6주차 2.1 -- 바이너리 크레이트: 입출력만 맡고, 일은 라이브러리(minikv)가 한다.</span>
+<span class="ln">use std::io::{self, Write};</span>
+<span class="ln"> </span>
+<span class="ln">use minikv::{parse, Command, Store};</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    println!(&quot;minikv {}&quot;, minikv::VERSION);</span>
+<span class="ln">    let mut store = Store::new();</span>
+<span class="ln">    loop {</span>
+<span class="ln">        print!(&quot;&gt; &quot;);</span>
+<span class="ln">        io::stdout().flush().expect(&quot;flush failed&quot;);</span>
+<span class="ln">        let mut line = String::new();</span>
+<span class="ln">        if io::stdin().read_line(&amp;mut line).expect(&quot;read failed&quot;) == 0 {</span>
+<span class="ln">            break;</span>
+<span class="ln">        }</span>
+<span class="ln">        match parse(&amp;line) {</span>
+<span class="ln">            Command::Set { key, value } =&gt; {</span>
+<span class="ln">                store.set(key, value);</span>
+<span class="ln">                println!(&quot;OK&quot;);</span>
+<span class="ln">            }</span>
+<span class="ln">            Command::Get(key) =&gt; println!(&quot;{}&quot;, store.get(&amp;key).unwrap_or(&quot;(nil)&quot;)),</span>
+<span class="ln">            Command::Del(key) =&gt; println!(&quot;{}&quot;, if store.remove(&amp;key).is_some() { 1 } else { 0 }),</span>
+<span class="ln">            Command::Strlen(key) =&gt; println!(&quot;{}&quot;, store.strlen(&amp;key).unwrap_or(0)),</span>
+<span class="ln">            Command::Keys =&gt; println!(&quot;{}&quot;, store.keys().join(&quot; &quot;)),</span>
+<span class="ln">            Command::Help =&gt; println!(&quot;commands: set get del strlen keys help quit&quot;),</span>
+<span class="ln">            Command::Quit =&gt; break,</span>
+<span class="ln">            Command::Unknown(what) =&gt; println!(&quot;unknown command: {what}&quot;),</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">    println!(&quot;{} entries&quot;, store.len());</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w06/src/lib.rs">
+      <summary>src/lib.rs <span class="muted src-lines" data-lines="11"><span lang="en">11 lines</span><span lang="ko">11줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">//! 6주차 2.1 -- 라이브러리 크레이트: 프로그램의 본체는 여기에 둔다.</span>
+<span class="ln">//! src/main.rs (바이너리 크레이트)는 `minikv::...` 로 이 라이브러리를 쓴다.</span>
+<span class="ln"> </span>
+<span class="ln">pub mod command; // src/command.rs</span>
+<span class="ln">pub mod store; // src/store.rs</span>
+<span class="ln"> </span>
+<span class="ln">// 자주 쓰는 이름을 크레이트 루트에서 바로 쓸 수 있게 다시 내보낸다.</span>
+<span class="ln">pub use command::{parse, Command};</span>
+<span class="ln">pub use store::Store;</span>
+<span class="ln"> </span>
+<span class="ln">pub const VERSION: &amp;str = &quot;0.6.0&quot;;</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w06/Cargo.toml">
+      <summary>Cargo.toml <span class="muted src-lines" data-lines="7"><span lang="en">7 lines</span><span lang="ko">7줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">[package]</span>
+<span class="ln">name = &quot;minikv&quot;</span>
+<span class="ln">version = &quot;0.6.0&quot;</span>
+<span class="ln">edition = &quot;2024&quot;</span>
+<span class="ln">default-run = &quot;minikv&quot;</span>
+<span class="ln"> </span>
+<span class="ln">[dependencies]</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s2_modules" hidden>
+    <details class="source" open data-path="/home/student/w06/src/store.rs">
+      <summary>src/store.rs <span class="muted src-lines" data-lines="88"><span lang="en">88 lines</span><span lang="ko">88줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">//! 6주차 2.2 / 2.4 -- 저장소 모듈. Vec&lt;Entry&gt; 를 HashMap 으로 교체했다.</span>
+<span class="ln">use std::collections::HashMap;</span>
+<span class="ln"> </span>
+<span class="ln">#[derive(Debug, Default)]</span>
+<span class="ln">pub struct Store {</span>
+<span class="ln">    // 필드는 비공개: 밖에서는 아래 메서드로만 다룬다</span>
+<span class="ln">    entries: HashMap&lt;String, String&gt;,</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">impl Store {</span>
+<span class="ln">    pub fn new() -&gt; Store {</span>
+<span class="ln">        Store { entries: HashMap::new() }</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    /// 이전 값을 돌려준다 (새 키였으면 None).</span>
+<span class="ln">    pub fn set(&amp;mut self, key: String, value: String) -&gt; Option&lt;String&gt; {</span>
+<span class="ln">        self.entries.insert(key, value)</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn get(&amp;self, key: &amp;str) -&gt; Option&lt;&amp;str&gt; {</span>
+<span class="ln">        // Option&lt;&amp;String&gt; -&gt; Option&lt;&amp;str&gt;</span>
+<span class="ln">        self.entries.get(key).map(|v| v.as_str())</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn remove(&amp;mut self, key: &amp;str) -&gt; Option&lt;String&gt; {</span>
+<span class="ln">        self.entries.remove(key)</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn len(&amp;self) -&gt; usize {</span>
+<span class="ln">        self.entries.len()</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn is_empty(&amp;self) -&gt; bool {</span>
+<span class="ln">        self.entries.is_empty()</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    /// 키를 정렬해서 돌려준다 (HashMap 의 순회 순서는 정해져 있지 않다).</span>
+<span class="ln">    pub fn keys(&amp;self) -&gt; Vec&lt;&amp;str&gt; {</span>
+<span class="ln">        let mut keys: Vec&lt;&amp;str&gt; = self.entries.keys().map(|k| k.as_str()).collect();</span>
+<span class="ln">        keys.sort();</span>
+<span class="ln">        keys</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    /// 값의 글자 수 (바이트 수가 아니다).</span>
+<span class="ln">    pub fn strlen(&amp;self, key: &amp;str) -&gt; Option&lt;usize&gt; {</span>
+<span class="ln">        self.get(key).map(|v| v.chars().count())</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">#[cfg(test)]</span>
+<span class="ln">mod tests {</span>
+<span class="ln">    use super::*;</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn set_overwrites_and_returns_old_value() {</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        assert_eq!(store.set(&quot;name&quot;.to_string(), &quot;Alice&quot;.to_string()), None);</span>
+<span class="ln">        assert_eq!(store.set(&quot;name&quot;.to_string(), &quot;Bob&quot;.to_string()), Some(&quot;Alice&quot;.to_string()));</span>
+<span class="ln">        assert_eq!(store.get(&quot;name&quot;), Some(&quot;Bob&quot;));</span>
+<span class="ln">        assert_eq!(store.len(), 1);</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn remove_returns_value_once() {</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        store.set(&quot;k&quot;.to_string(), &quot;v&quot;.to_string());</span>
+<span class="ln">        assert_eq!(store.remove(&quot;k&quot;), Some(&quot;v&quot;.to_string()));</span>
+<span class="ln">        assert_eq!(store.remove(&quot;k&quot;), None);</span>
+<span class="ln">        assert!(store.is_empty());</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn keys_are_sorted() {</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        for k in [&quot;b&quot;, &quot;c&quot;, &quot;a&quot;] {</span>
+<span class="ln">            store.set(k.to_string(), String::new());</span>
+<span class="ln">        }</span>
+<span class="ln">        assert_eq!(store.keys(), [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]);</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn strlen_counts_chars() {</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        store.set(&quot;이름&quot;.to_string(), &quot;홍길동&quot;.to_string());</span>
+<span class="ln">        assert_eq!(store.strlen(&quot;이름&quot;), Some(3));</span>
+<span class="ln">        assert_eq!(store.get(&quot;이름&quot;).map(|v| v.len()), Some(9));</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w06/src/command.rs">
+      <summary>src/command.rs <span class="muted src-lines" data-lines="58"><span lang="en">58 lines</span><span lang="ko">58줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">//! 6주차 2.2 -- 명령 모듈.</span>
+<span class="ln">#[derive(Debug, PartialEq)]</span>
+<span class="ln">pub enum Command {</span>
+<span class="ln">    Set { key: String, value: String },</span>
+<span class="ln">    Get(String),</span>
+<span class="ln">    Del(String),</span>
+<span class="ln">    Strlen(String),</span>
+<span class="ln">    Keys,</span>
+<span class="ln">    Help,</span>
+<span class="ln">    Quit,</span>
+<span class="ln">    Unknown(String),</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">pub fn parse(line: &amp;str) -&gt; Command {</span>
+<span class="ln">    let mut words = line.split_whitespace();</span>
+<span class="ln">    let Some(name) = words.next() else {</span>
+<span class="ln">        return Command::Unknown(String::new());</span>
+<span class="ln">    };</span>
+<span class="ln">    // 인자 하나를 받는 명령들이 같이 쓰는 도우미 (이 모듈 안에서만 보인다)</span>
+<span class="ln">    let one = |make: fn(String) -&gt; Command, arg: Option&lt;&amp;str&gt;| match arg {</span>
+<span class="ln">        Some(key) =&gt; make(key.to_string()),</span>
+<span class="ln">        None =&gt; Command::Unknown(line.trim().to_string()),</span>
+<span class="ln">    };</span>
+<span class="ln">    match name {</span>
+<span class="ln">        &quot;set&quot; =&gt; {</span>
+<span class="ln">            let (Some(key), Some(value)) = (words.next(), words.next()) else {</span>
+<span class="ln">                return Command::Unknown(line.trim().to_string());</span>
+<span class="ln">            };</span>
+<span class="ln">            Command::Set { key: key.to_string(), value: value.to_string() }</span>
+<span class="ln">        }</span>
+<span class="ln">        &quot;get&quot; =&gt; one(Command::Get, words.next()),</span>
+<span class="ln">        &quot;del&quot; =&gt; one(Command::Del, words.next()),</span>
+<span class="ln">        &quot;strlen&quot; =&gt; one(Command::Strlen, words.next()),</span>
+<span class="ln">        &quot;keys&quot; =&gt; Command::Keys,</span>
+<span class="ln">        &quot;help&quot; =&gt; Command::Help,</span>
+<span class="ln">        &quot;quit&quot; =&gt; Command::Quit,</span>
+<span class="ln">        other =&gt; Command::Unknown(other.to_string()),</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">#[cfg(test)]</span>
+<span class="ln">mod tests {</span>
+<span class="ln">    use super::*;</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn parses_set() {</span>
+<span class="ln">        assert_eq!(</span>
+<span class="ln">            parse(&quot;set name Alice&quot;),</span>
+<span class="ln">            Command::Set { key: &quot;name&quot;.to_string(), value: &quot;Alice&quot;.to_string() }</span>
+<span class="ln">        );</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn missing_argument_is_unknown() {</span>
+<span class="ln">        assert_eq!(parse(&quot;get&quot;), Command::Unknown(&quot;get&quot;.to_string()));</span>
+<span class="ln">        assert_eq!(parse(&quot;set x&quot;), Command::Unknown(&quot;set x&quot;.to_string()));</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w06/errors/e0603_private.rs">
+      <summary>errors/e0603_private.rs <span class="muted src-lines" data-lines="13"><span lang="en">13 lines</span><span lang="ko">13줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// E0603: 모듈 안의 항목은 기본이 비공개다. Store 에 pub 이 없다.</span>
+<span class="ln">// 고치기: `pub struct Store;`</span>
+<span class="ln">mod store {</span>
+<span class="ln">    struct Store;</span>
+<span class="ln">    impl Store {</span>
+<span class="ln">        pub fn new() -&gt; Store {</span>
+<span class="ln">            Store</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let _s = store::Store::new();</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s3_strlen" hidden>
+    <details class="source" open data-path="/home/student/w06/src/bin/strlen.rs">
+      <summary>src/bin/strlen.rs <span class="muted src-lines" data-lines="24"><span lang="en">24 lines</span><span lang="ko">24줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 6주차 2.3 -- strlen: 바이트와 글자. String 은 UTF-8 바이트의 벡터다.</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    for text in [&quot;Rust&quot;, &quot;홍길동&quot;, &quot;naïve&quot;, &quot;🦀&quot;] {</span>
+<span class="ln">        println!(</span>
+<span class="ln">            &quot;{text:&lt;6} bytes={:&lt;2} chars={:&lt;2} first={:?} bytes={:?}&quot;,</span>
+<span class="ln">            text.len(),</span>
+<span class="ln">            text.chars().count(),</span>
+<span class="ln">            text.chars().next(),</span>
+<span class="ln">            text.as_bytes()</span>
+<span class="ln">        );</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    // 인덱스로는 글자를 꺼낼 수 없다:  let c = text[0];  // 컴파일 오류 (E0277)</span>
+<span class="ln">    let name = String::from(&quot;홍길동&quot;);</span>
+<span class="ln">    let family: String = name.chars().take(1).collect();</span>
+<span class="ln">    println!(&quot;성: {family}&quot;);</span>
+<span class="ln"> </span>
+<span class="ln">    // Vec&lt;String&gt; 과 join</span>
+<span class="ln">    let mut words: Vec&lt;String&gt; = Vec::new();</span>
+<span class="ln">    for w in &quot;set 이름 홍길동&quot;.split_whitespace() {</span>
+<span class="ln">        words.push(w.to_uppercase());</span>
+<span class="ln">    }</span>
+<span class="ln">    println!(&quot;{}&quot;, words.join(&quot;|&quot;));</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s4_hashmap" hidden>
+    <details class="source" open data-path="/home/student/w06/src/store.rs">
+      <summary>src/store.rs <span class="muted src-lines" data-lines="88"><span lang="en">88 lines</span><span lang="ko">88줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">//! 6주차 2.2 / 2.4 -- 저장소 모듈. Vec&lt;Entry&gt; 를 HashMap 으로 교체했다.</span>
+<span class="ln">use std::collections::HashMap;</span>
+<span class="ln"> </span>
+<span class="ln">#[derive(Debug, Default)]</span>
+<span class="ln">pub struct Store {</span>
+<span class="ln">    // 필드는 비공개: 밖에서는 아래 메서드로만 다룬다</span>
+<span class="ln">    entries: HashMap&lt;String, String&gt;,</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">impl Store {</span>
+<span class="ln">    pub fn new() -&gt; Store {</span>
+<span class="ln">        Store { entries: HashMap::new() }</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    /// 이전 값을 돌려준다 (새 키였으면 None).</span>
+<span class="ln">    pub fn set(&amp;mut self, key: String, value: String) -&gt; Option&lt;String&gt; {</span>
+<span class="ln">        self.entries.insert(key, value)</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn get(&amp;self, key: &amp;str) -&gt; Option&lt;&amp;str&gt; {</span>
+<span class="ln">        // Option&lt;&amp;String&gt; -&gt; Option&lt;&amp;str&gt;</span>
+<span class="ln">        self.entries.get(key).map(|v| v.as_str())</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn remove(&amp;mut self, key: &amp;str) -&gt; Option&lt;String&gt; {</span>
+<span class="ln">        self.entries.remove(key)</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn len(&amp;self) -&gt; usize {</span>
+<span class="ln">        self.entries.len()</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    pub fn is_empty(&amp;self) -&gt; bool {</span>
+<span class="ln">        self.entries.is_empty()</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    /// 키를 정렬해서 돌려준다 (HashMap 의 순회 순서는 정해져 있지 않다).</span>
+<span class="ln">    pub fn keys(&amp;self) -&gt; Vec&lt;&amp;str&gt; {</span>
+<span class="ln">        let mut keys: Vec&lt;&amp;str&gt; = self.entries.keys().map(|k| k.as_str()).collect();</span>
+<span class="ln">        keys.sort();</span>
+<span class="ln">        keys</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    /// 값의 글자 수 (바이트 수가 아니다).</span>
+<span class="ln">    pub fn strlen(&amp;self, key: &amp;str) -&gt; Option&lt;usize&gt; {</span>
+<span class="ln">        self.get(key).map(|v| v.chars().count())</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">#[cfg(test)]</span>
+<span class="ln">mod tests {</span>
+<span class="ln">    use super::*;</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn set_overwrites_and_returns_old_value() {</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        assert_eq!(store.set(&quot;name&quot;.to_string(), &quot;Alice&quot;.to_string()), None);</span>
+<span class="ln">        assert_eq!(store.set(&quot;name&quot;.to_string(), &quot;Bob&quot;.to_string()), Some(&quot;Alice&quot;.to_string()));</span>
+<span class="ln">        assert_eq!(store.get(&quot;name&quot;), Some(&quot;Bob&quot;));</span>
+<span class="ln">        assert_eq!(store.len(), 1);</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn remove_returns_value_once() {</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        store.set(&quot;k&quot;.to_string(), &quot;v&quot;.to_string());</span>
+<span class="ln">        assert_eq!(store.remove(&quot;k&quot;), Some(&quot;v&quot;.to_string()));</span>
+<span class="ln">        assert_eq!(store.remove(&quot;k&quot;), None);</span>
+<span class="ln">        assert!(store.is_empty());</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn keys_are_sorted() {</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        for k in [&quot;b&quot;, &quot;c&quot;, &quot;a&quot;] {</span>
+<span class="ln">            store.set(k.to_string(), String::new());</span>
+<span class="ln">        }</span>
+<span class="ln">        assert_eq!(store.keys(), [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]);</span>
+<span class="ln">    }</span>
+<span class="ln"> </span>
+<span class="ln">    #[test]</span>
+<span class="ln">    fn strlen_counts_chars() {</span>
+<span class="ln">        let mut store = Store::new();</span>
+<span class="ln">        store.set(&quot;이름&quot;.to_string(), &quot;홍길동&quot;.to_string());</span>
+<span class="ln">        assert_eq!(store.strlen(&quot;이름&quot;), Some(3));</span>
+<span class="ln">        assert_eq!(store.get(&quot;이름&quot;).map(|v| v.len()), Some(9));</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+  </section>
+    <article class="notes" id="notes-w06">
+      <h2 class="notes-title">6주차 Session 2 · 라이브러리와 모듈, HashMap</h2>
+
+<h2>이론과 실습의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 패키지와 크레이트</td><td>2.1 라이브러리로 옮기기</td><td><a href="#ex=s1_lib_main">s1_lib_main</a></td></tr>
+<tr><td>1.2 모듈, 경로, <code>pub</code>, <code>use</code></td><td>2.2 파일로 나누기</td><td><a href="#ex=s2_modules">s2_modules</a></td></tr>
+<tr><td>1.3 <code>Vec&lt;T&gt;</code>와 <code>String</code></td><td>2.3 <code>strlen</code>: 바이트와 글자</td><td><a href="#ex=s3_strlen">s3_strlen</a></td></tr>
+<tr><td>1.4 <code>HashMap&lt;K, V&gt;</code></td><td>2.4 HashMap으로 교체</td><td><a href="#ex=s4_hashmap">s4_hashmap</a></td></tr>
+</tbody>
+</table>
+<p>교재: TRPL 7장, 8장.</p>
+<h2>패키지의 모양</h2>
+<pre><code>w06/                    패키지 minikv
+  Cargo.toml
+  src/lib.rs            라이브러리 크레이트 (루트)
+  src/store.rs          모듈 store
+  src/command.rs        모듈 command
+  src/main.rs           바이너리 크레이트 minikv
+  src/bin/strlen.rs     바이너리 크레이트 strlen</code></pre>
+<ul>
+  <li><code>lib.rs</code>의 <code>pub mod store;</code>는 "모듈 store의 내용은 <code>src/store.rs</code>에 있다"는 선언입니다.</li>
+  <li>모듈 안의 항목은 기본이 비공개입니다. 구조체에 <code>pub</code>을 붙여도 <strong>필드는 따로</strong> <code>pub</code>을 붙여야 보입니다.</li>
+  <li><code>pub use store::Store;</code>로 다시 내보내면 사용자는 <code>minikv::Store</code>로 짧게 씁니다.</li>
+</ul>
+<h2>비공개 필드가 주는 것</h2>
+<p><code>Store</code>의 <code>entries</code> 필드는 비공개입니다. 그래서 2.4에서 <code>Vec&lt;Entry&gt;</code>를 <code>HashMap&lt;String, String&gt;</code>으로 바꿔도 <code>main.rs</code>는 한 글자도 바뀌지 않습니다. 5주차의 <code>Store</code>와 비교해 보세요: 메서드 본문이 한 줄씩으로 줄었습니다.</p>
+<h2>문자열은 바이트열</h2>
+<ul>
+  <li><code>String</code>은 <code>Vec&lt;u8&gt;</code> + "항상 올바른 UTF-8"이라는 약속입니다.</li>
+  <li><code>s[0]</code>은 컴파일되지 않습니다. 몇 번째 <strong>글자</strong>인지 알려면 앞에서부터 세어야 하기 때문입니다.</li>
+  <li>글자 단위는 <code>chars()</code>, 바이트 단위는 <code>bytes()</code>.</li>
+</ul>
+<h2>테스트 미리 보기</h2>
+<p><code>#[cfg(test)] mod tests { ... }</code>는 <code>cargo test</code>일 때만 컴파일됩니다. 자세한 내용은 10주차에 다루지만, 이번 주부터 저장소의 동작을 테스트로 고정해 둡니다.</p>
+
+    </article>
+  </div>
+  <script src="../js/lab.js"></script>
+</body>
+</html>

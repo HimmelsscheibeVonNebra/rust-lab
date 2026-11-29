@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Ownership · Rust Lab" data-title-ko="소유권 · Rust Lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ownership · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script src="../js/lang.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/xterm/xterm.css">
+  <script src="../vendor/xterm/xterm.js"></script>
+  <script src="../build/libv86.js"></script>
+</head>
+<body data-root="../" data-lab-dir="w03">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <details class="toc">
+        <summary><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <ol class="toc-menu">
+          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
+          <li><a href="../w03/index.html" aria-current="page"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
+          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+        </ol>
+      </details>
+      <nav class="chapnav" aria-label="Chapters / 장">
+        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
+        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
+        <a href="../w03/index.html" aria-current="page" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
+        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
+        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
+        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
+        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
+        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+  <header class="page-head">
+    <div class="page-head-top">
+      <span class="eyebrow"><span lang="en">Week 03 · 4 examples</span><span lang="ko">03주차 · 예제 4개</span></span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름">← 02 <span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a><a class="next" href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스">04 <span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span> →</a></nav>
+    </div>
+    <h1><span lang="en">Ownership</span><span lang="ko">소유권</span></h1>
+    <p class="lead">String의 버퍼가 옮겨 다니는 것, 값이 버려지는 순간, 이동과 복사를 직접 출력해 확인합니다. <a href="#notes-w03"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+  </header>
+  <main>
+    <section class="machine">
+      <div class="toolbar">
+        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
+        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <form id="download-form" class="download">
+          <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
+          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+        </form>
+        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+      </div>
+      <div class="term-window">
+        <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
+        <div class="terminal-wrap"><div id="terminal"></div></div>
+      </div>
+      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+    </section>
+    <aside class="guide">
+      <nav class="ex-picker" aria-label="Examples / 예제">
+        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+      <div class="ex-group">
+        <div class="ex-buttons">
+          <button type="button" data-pick="s1_string" aria-pressed="true">s1_string</button>
+          <button type="button" data-pick="s2_drop" aria-pressed="false">s2_drop</button>
+          <button type="button" data-pick="s3_history" aria-pressed="false">s3_history</button>
+          <button type="button" data-pick="s4_give_back" aria-pressed="false">s4_give_back</button>
+        </div>
+      </div>
+      </nav>
+      <section class="ex-panel" data-ex="s1_string" data-dir="w03">
+        <h2>s1_string <span class="muted">~/w03</span></h2>
+        <p>2.1 String 들여다보기 — 스택의 (포인터, 길이, 용량)과 힙의 버퍼.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s1_string" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s1_string">▶</button><code>cargo run --bin s1_string</code></div>
+          <p>용량이 바뀔 때마다 한 줄: 용량은 두 배씩 늘고, 버퍼 주소(ptr)가 바뀌기도 합니다</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s2_drop" data-dir="w03" hidden>
+        <h2>s2_drop <span class="muted">~/w03</span></h2>
+        <p>2.2 값이 사라지는 순간 — 스코프가 끝나면 선언의 반대 순서로 drop됩니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s2_drop" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s2_drop">▶</button><code>cargo run --bin s2_drop</code></div>
+          <p>출력 순서를 먼저 예상해 보세요: drop c → end of block → drop b → drop a → end of main → drop outer</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s3_history" data-dir="w03" hidden>
+        <h2>s3_history <span class="muted">~/w03</span></h2>
+        <p>2.3 history: 이동과 복사 — push는 소유권을 가져갑니다. clone은 복제, 정수는 Copy.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s3_history" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s3_history">▶</button><code>cargo run --bin s3_history</code></div>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc errors/e0382_push.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc errors/e0382_push.rs">▶</button><code>rustc errors/e0382_push.rs</code></div>
+          <p>push한 뒤에 line을 쓰면: error[E0382] borrow of moved value</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s4_give_back" data-dir="w03" hidden>
+        <h2>s4_give_back <span class="muted">~/w03</span></h2>
+        <p>2.4 넘겼다가 돌려받기 — 소유권을 받은 함수가 반환값으로 돌려줍니다. 번거롭다는 것을 느끼는 것이 목표입니다 (다음 주: 참조자).</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s4_give_back" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s4_give_back">▶</button><code>cargo run --bin s4_give_back</code></div>
+        </li>
+      </ol>
+      </section>
+    </aside>
+  </main>
+  <section class="sources">
+    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <div class="ex-sources" data-ex="s1_string">
+    <details class="source" open data-path="/home/student/w03/src/bin/s1_string.rs">
+      <summary>src/bin/s1_string.rs <span class="muted src-lines" data-lines="21"><span lang="en">21 lines</span><span lang="ko">21줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 3주차 2.1 -- String 들여다보기: 스택의 (포인터, 길이, 용량)과 힙의 버퍼</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let mut s = String::new();</span>
+<span class="ln">    let mut last_cap = s.capacity();</span>
+<span class="ln">    let mut last_ptr = s.as_ptr();</span>
+<span class="ln">    let mut moves = 0;</span>
+<span class="ln">    for _ in 0..40 {</span>
+<span class="ln">        s.push_str(&quot;ab&quot;);</span>
+<span class="ln">        if s.capacity() != last_cap {</span>
+<span class="ln">            // 용량이 모자라면 더 큰 버퍼를 새로 잡고 내용을 옮긴다</span>
+<span class="ln">            if s.as_ptr() != last_ptr {</span>
+<span class="ln">                moves += 1;</span>
+<span class="ln">            }</span>
+<span class="ln">            println!(&quot;len={:&gt;3} cap={:&gt;3} ptr={:p}&quot;, s.len(), s.capacity(), s.as_ptr());</span>
+<span class="ln">            last_cap = s.capacity();</span>
+<span class="ln">            last_ptr = s.as_ptr();</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">    println!(&quot;buffer moved {moves} times&quot;);</span>
+<span class="ln">    println!(&quot;String 자체의 크기(스택): {} bytes&quot;, std::mem::size_of::&lt;String&gt;());</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s2_drop" hidden>
+    <details class="source" open data-path="/home/student/w03/src/bin/s2_drop.rs">
+      <summary>src/bin/s2_drop.rs <span class="muted src-lines" data-lines="20"><span lang="en">20 lines</span><span lang="ko">20줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 3주차 2.2 -- 값이 사라지는 순간: 스코프가 끝나면 drop 이 불린다</span>
+<span class="ln">struct Noisy(&amp;'static str);</span>
+<span class="ln"> </span>
+<span class="ln">impl Drop for Noisy {</span>
+<span class="ln">    fn drop(&amp;mut self) {</span>
+<span class="ln">        println!(&quot;drop {}&quot;, self.0);</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let _outer = Noisy(&quot;outer&quot;);</span>
+<span class="ln">    {</span>
+<span class="ln">        let _a = Noisy(&quot;a&quot;);</span>
+<span class="ln">        let _b = Noisy(&quot;b&quot;);</span>
+<span class="ln">        let c = Noisy(&quot;c&quot;);</span>
+<span class="ln">        drop(c); // 미리 버릴 수도 있다 (소유권을 drop 함수에 넘긴다)</span>
+<span class="ln">        println!(&quot;end of block&quot;);</span>
+<span class="ln">    } // 여기서 b, a 순서로 (선언의 반대 순서) 버려진다</span>
+<span class="ln">    println!(&quot;end of main&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s3_history" hidden>
+    <details class="source" open data-path="/home/student/w03/src/bin/s3_history.rs">
+      <summary>src/bin/s3_history.rs <span class="muted src-lines" data-lines="18"><span lang="en">18 lines</span><span lang="ko">18줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 3주차 2.3 -- history: 이동(move)과 복사(clone, Copy)</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let mut history: Vec&lt;String&gt; = Vec::new();</span>
+<span class="ln"> </span>
+<span class="ln">    let line = String::from(&quot;set name Alice&quot;);</span>
+<span class="ln">    history.push(line.clone()); // 복제본을 넘긴다: line 은 그대로 쓸 수 있다</span>
+<span class="ln">    println!(&quot;still usable: {line}&quot;);</span>
+<span class="ln"> </span>
+<span class="ln">    history.push(line); // 이번에는 line 자체를 넘긴다 (move)</span>
+<span class="ln">    // println!(&quot;{line}&quot;);  // &lt;- 주석을 풀면 E0382 (errors/e0382_push.rs)</span>
+<span class="ln"> </span>
+<span class="ln">    // 정수는 Copy: 대입해도 원래 변수가 살아 있다</span>
+<span class="ln">    let count: u64 = 1;</span>
+<span class="ln">    let copied = count;</span>
+<span class="ln">    println!(&quot;{count} {copied}&quot;);</span>
+<span class="ln"> </span>
+<span class="ln">    println!(&quot;{history:?}&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w03/errors/e0382_push.rs">
+      <summary>errors/e0382_push.rs <span class="muted src-lines" data-lines="8"><span lang="en">8 lines</span><span lang="ko">8줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// E0382: push 가 line 의 소유권을 가져간 뒤에는 line 을 쓸 수 없다.</span>
+<span class="ln">// 고치기: history.push(line.clone());  또는 println! 을 push 앞으로.</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let mut history: Vec&lt;String&gt; = Vec::new();</span>
+<span class="ln">    let line = String::from(&quot;set name Alice&quot;);</span>
+<span class="ln">    history.push(line);</span>
+<span class="ln">    println!(&quot;{line}&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s4_give_back" hidden>
+    <details class="source" open data-path="/home/student/w03/src/bin/s4_give_back.rs">
+      <summary>src/bin/s4_give_back.rs <span class="muted src-lines" data-lines="21"><span lang="en">21 lines</span><span lang="ko">21줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 3주차 2.4 -- 넘겼다가 돌려받기: 소유권을 받은 함수가 반환값으로 돌려준다</span>
+<span class="ln">fn record(mut history: Vec&lt;String&gt;, line: String) -&gt; Vec&lt;String&gt; {</span>
+<span class="ln">    history.push(line);</span>
+<span class="ln">    history // 소유권을 호출한 쪽으로 돌려준다</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn total_len(history: Vec&lt;String&gt;) -&gt; (Vec&lt;String&gt;, usize) {</span>
+<span class="ln">    let mut n = 0;</span>
+<span class="ln">    for line in &amp;history {</span>
+<span class="ln">        n += line.len();</span>
+<span class="ln">    }</span>
+<span class="ln">    (history, n) // 튜플로 같이 돌려주기: 번거롭다 -&gt; 4주차의 참조자</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let history = Vec::new();</span>
+<span class="ln">    let history = record(history, String::from(&quot;set name Alice&quot;));</span>
+<span class="ln">    let history = record(history, String::from(&quot;get name&quot;));</span>
+<span class="ln">    let (history, n) = total_len(history);</span>
+<span class="ln">    println!(&quot;{history:?} = {n} bytes&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+  </section>
+    <article class="notes" id="notes-w03">
+      <h2 class="notes-title">3주차 Session 2 · 소유권을 눈으로 보기</h2>
+
+<h2>이론과 실습의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 스택과 힙, String의 구조</td><td>2.1 String 들여다보기</td><td><a href="#ex=s1_string">s1_string</a></td></tr>
+<tr><td>1.2 소유권 규칙과 스코프, drop</td><td>2.2 값이 사라지는 순간</td><td><a href="#ex=s2_drop">s2_drop</a></td></tr>
+<tr><td>1.3 이동(move), clone, Copy</td><td>2.3 <code>history</code>: 이동과 복사</td><td><a href="#ex=s3_history">s3_history</a></td></tr>
+<tr><td>1.4 함수와 소유권</td><td>2.4 넘겼다가 돌려받기</td><td><a href="#ex=s4_give_back">s4_give_back</a></td></tr>
+</tbody>
+</table>
+<p>교재: TRPL 4.1.</p>
+<h2>소유권 규칙 세 가지</h2>
+<ul>
+  <li>값마다 소유자(변수)가 하나 있습니다.</li>
+  <li>소유자는 한 번에 하나뿐입니다.</li>
+  <li>소유자가 스코프를 벗어나면 값은 버려집니다(drop).</li>
+</ul>
+<h2>핵심</h2>
+<ul>
+  <li><code>String</code>은 스택에 (포인터, 길이, 용량) 세 칸, 힙에 실제 글자들을 둡니다. 이 실습 환경은 32비트라 <code>size_of::&lt;String&gt;()</code>이 12바이트이고, 64비트 PC에서는 24바이트입니다.</li>
+  <li><code>let b = a;</code>는 스택의 세 칸만 복사하고 <code>a</code>를 못 쓰게 만듭니다(move). 힙의 버퍼는 복사되지 않습니다.</li>
+  <li>힙까지 복사하려면 <code>a.clone()</code>. 비용이 눈에 보이게 하려는 설계입니다.</li>
+  <li>정수·불리언·문자처럼 스택에만 있는 타입은 <code>Copy</code>: 대입해도 원래 변수가 살아 있습니다.</li>
+  <li>함수에 값을 넘기는 것도 move입니다. <code>Vec::push(line)</code>은 <code>line</code>의 소유권을 벡터로 옮깁니다.</li>
+</ul>
+<h2>2.2에서 확인할 것</h2>
+<p>지역 변수는 선언의 <strong>반대 순서</strong>로 버려집니다. <code>drop(c)</code>는 특별한 문법이 아니라 소유권을 받아서 아무것도 하지 않는 함수입니다.</p>
+<h2>다음 주로 이어지는 질문</h2>
+<p>2.4의 <code>total_len</code>은 벡터를 받았다가 튜플로 돌려줍니다. 읽기만 할 함수가 소유권까지 받아야 할까요?</p>
+
+    </article>
+  </div>
+  <script src="../js/lab.js"></script>
+</body>
+</html>

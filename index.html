@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Rust Lab" data-title-ko="Rust Lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script src="js/lang.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-root="">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <details class="toc">
+        <summary><span lang="en">Chapters</span><span lang="ko">목차</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <ol class="toc-menu">
+          <li><a href="w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
+          <li><a href="w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
+          <li><a href="w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
+          <li><a href="w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
+          <li><a href="w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
+          <li><a href="w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
+          <li><a href="w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
+          <li class="toc-extra"><a href="playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
+          <li class="toc-extra"><a href="setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+        </ol>
+      </details>
+      <nav class="chapnav" aria-label="Chapters / 장">
+        <a href="w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
+        <a href="w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
+        <a href="w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
+        <a href="w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
+        <a href="w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
+        <a href="w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
+        <a href="w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
+        <a href="setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow"><span lang="en">Rust Programming · 16 weeks</span><span lang="ko">Rust 프로그래밍 · 16주</span></p>
+      <h1><span lang="en">Learn Rust by compiling it, right in your browser</span><span lang="ko">브라우저에서 바로 컴파일하며 배우는 Rust</span></h1>
+      <p class="lead"><span lang="en">Nothing to install. Each week's page boots a small Linux with rustc and cargo 1.97.1 right in your browser — pick an example and press ▶ to type its commands into the terminal.</span><span lang="ko">설치할 것이 없습니다. 주차 페이지를 열면 브라우저 안에서 rustc·cargo 1.97.1가 든 작은 Linux가 부팅되고, 예제를 고른 뒤 ▶를 누르면 명령이 터미널에 입력됩니다.</span></p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#chapters"><span lang="en">Browse the chapters</span><span lang="ko">목차 보기</span></a>
+        <a class="btn" href="playground.html"><span lang="en">Open the playground</span><span lang="ko">자유 실습 열기</span></a>
+      </div>
+      <p class="hero-stats"><span lang="en">7 chapters · 28 examples</span><span lang="ko">7개 장 · 예제 28개</span></p>
+    </div>
+    <div class="hero-term" aria-hidden="true">
+      <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
+      <pre><span class="p">student@rust-lab:~$</span> rustc hello.rs
+<span class="p">student@rust-lab:~$</span> ./hello
+What is your name?
+Mina
+Hello, Mina!
+<span class="p">student@rust-lab:~$</span> <span class="cursor"> </span></pre>
+    </div>
+  </header>
+
+  <section class="howto" aria-label="How to use / 사용법">
+    <ol>
+      <li><span class="n">1</span><div><strong><span lang="en">Pick a chapter</span><span lang="ko">장 고르기</span></strong><p><span lang="en">Use the chapter menu at the top of every page, or the cards below.</span><span lang="ko">모든 페이지 맨 위의 장 메뉴나 아래 카드를 누릅니다.</span></p></div></li>
+      <li><span class="n">2</span><div><strong><span lang="en">Choose an example</span><span lang="ko">예제 고르기</span></strong><p><span lang="en">All of the chapter's examples share one machine; switching just changes directory.</span><span lang="ko">그 장의 예제는 한 머신을 같이 씁니다. 바꾸면 디렉터리만 옮겨 갑니다.</span></p></div></li>
+      <li><span class="n">3</span><div><strong><span lang="en">Press ▶</span><span lang="ko">▶ 누르기</span></strong><p><span lang="en">Each step's command is typed into the terminal. Edit with <code>nano</code> and run it again — the source below follows your edits.</span><span lang="ko">단계마다 명령이 터미널에 입력됩니다. <code>nano</code>로 고쳐 다시 실행해 보세요 — 아래 소스도 고친 대로 바뀝니다.</span></p></div></li>
+    </ol>
+    <p class="tip"><span lang="en">Short addresses: add a week to the site address, e.g. <a href="w03/"><code>w03/</code></a>, and <code>#ex=</code> plus an example name to open it directly, e.g. <a href="w03/#ex=s2_drop"><code>w03/#ex=s2_drop</code></a>.</span><span lang="ko">짧은 주소: 사이트 주소 뒤에 주차를 붙이면 됩니다. 예: <a href="w03/"><code>w03/</code></a>. <code>#ex=</code>와 예제 이름을 더하면 그 예제가 바로 열립니다. 예: <a href="w03/#ex=s2_drop"><code>w03/#ex=s2_drop</code></a></span></p>
+  </section>
+
+  <main class="list" id="chapters">
+    <div class="chapter-grid">
+      <article class="chapter-card">
+        <a class="chapter-card-head" href="w01/index.html">
+          <span class="ch-num">01</span>
+          <span class="ch-name"><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span><small><span lang="en">4 examples</span><span lang="ko">예제 4개</span></small></span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ch-sum">컴파일러가 잡아 주는 버그를 먼저 보고, rustc와 Cargo를 확인한 뒤 숫자 맞히기 게임을 완성합니다.</p>
+        <ul class="chips">
+          <li><a href="w01/index.html#ex=s1_move_error">s1_move_error</a></li>
+          <li><a href="w01/index.html#ex=s2_tools">s2_tools</a></li>
+          <li><a href="w01/index.html#ex=s3_hello_cargo">s3_hello_cargo</a></li>
+          <li><a href="w01/index.html#ex=s4_guess">s4_guess</a></li>
+        </ul>
+        <p class="ch-short"><code>w01/</code></p>
+      </article>
+      <article class="chapter-card">
+        <a class="chapter-card-head" href="w02/index.html">
+          <span class="ch-num">02</span>
+          <span class="ch-name"><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span><small><span lang="en">4 examples</span><span lang="ko">예제 4개</span></small></span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ch-sum">학기 프로젝트 minikv를 시작합니다.</p>
+        <ul class="chips">
+          <li><a href="w02/index.html#ex=s1_banner">s1_banner</a></li>
+          <li><a href="w02/index.html#ex=s2_add">s2_add</a></li>
+          <li><a href="w02/index.html#ex=s3_functions">s3_functions</a></li>
+          <li><a href="w02/index.html#ex=s4_repl">s4_repl</a></li>
+        </ul>
+        <p class="ch-short"><code>w02/</code></p>
+      </article>
+      <article class="chapter-card">
+        <a class="chapter-card-head" href="w03/index.html">
+          <span class="ch-num">03</span>
+          <span class="ch-name"><span lang="en">Ownership</span><span lang="ko">소유권</span><small><span lang="en">4 examples</span><span lang="ko">예제 4개</span></small></span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ch-sum">String의 버퍼가 옮겨 다니는 것, 값이 버려지는 순간, 이동과 복사를 직접 출력해 확인합니다.</p>
+        <ul class="chips">
+          <li><a href="w03/index.html#ex=s1_string">s1_string</a></li>
+          <li><a href="w03/index.html#ex=s2_drop">s2_drop</a></li>
+          <li><a href="w03/index.html#ex=s3_history">s3_history</a></li>
+          <li><a href="w03/index.html#ex=s4_give_back">s4_give_back</a></li>
+        </ul>
+        <p class="ch-short"><code>w03/</code></p>
+      </article>
+      <article class="chapter-card">
+        <a class="chapter-card-head" href="w04/index.html">
+          <span class="ch-num">04</span>
+          <span class="ch-name"><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span><small><span lang="en">4 examples</span><span lang="ko">예제 4개</span></small></span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ch-sum">지난주의 '넘겼다가 돌려받기'를 참조자로 바꾸고, 명령 줄을 슬라이스로 나눕니다.</p>
+        <ul class="chips">
+          <li><a href="w04/index.html#ex=s1_borrow_read">s1_borrow_read</a></li>
+          <li><a href="w04/index.html#ex=s2_borrow_mut">s2_borrow_mut</a></li>
+          <li><a href="w04/index.html#ex=s3_return_ref">s3_return_ref</a></li>
+          <li><a href="w04/index.html#ex=s4_slices">s4_slices</a></li>
+        </ul>
+        <p class="ch-short"><code>w04/</code></p>
+      </article>
+      <article class="chapter-card">
+        <a class="chapter-card-head" href="w05/index.html">
+          <span class="ch-num">05</span>
+          <span class="ch-name"><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span><small><span lang="en">4 examples</span><span lang="ko">예제 4개</span></small></span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ch-sum">키-값 저장소를 구조체로, 명령을 열거형으로 만들고 match로 빠짐없이 처리합니다.</p>
+        <ul class="chips">
+          <li><a href="w05/index.html#ex=s1_entry_store">s1_entry_store</a></li>
+          <li><a href="w05/index.html#ex=s2_set_len">s2_set_len</a></li>
+          <li><a href="w05/index.html#ex=s3_get_del">s3_get_del</a></li>
+          <li><a href="w05/index.html#ex=s4_command">s4_command</a></li>
+        </ul>
+        <p class="ch-short"><code>w05/</code></p>
+      </article>
+      <article class="chapter-card">
+        <a class="chapter-card-head" href="w06/index.html">
+          <span class="ch-num">06</span>
+          <span class="ch-name"><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span><small><span lang="en">4 examples</span><span lang="ko">예제 4개</span></small></span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ch-sum">한 파일이던 minikv를 라이브러리 크레이트와 모듈로 나누고, 저장소를 HashMap으로 바꿉니다.</p>
+        <ul class="chips">
+          <li><a href="w06/index.html#ex=s1_lib_main">s1_lib_main</a></li>
+          <li><a href="w06/index.html#ex=s2_modules">s2_modules</a></li>
+          <li><a href="w06/index.html#ex=s3_strlen">s3_strlen</a></li>
+          <li><a href="w06/index.html#ex=s4_hashmap">s4_hashmap</a></li>
+        </ul>
+        <p class="ch-short"><code>w06/</code></p>
+      </article>
+      <article class="chapter-card">
+        <a class="chapter-card-head" href="w07/index.html">
+          <span class="ch-num">07</span>
+          <span class="ch-name"><span lang="en">Error Handling</span><span lang="ko">오류 처리</span><small><span lang="en">4 examples</span><span lang="ko">예제 4개</span></small></span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ch-sum">패닉하던 자리를 Result로 바꾸고, 파일 저장·불러오기와 오류 타입 KvError를 더합니다.</p>
+        <ul class="chips">
+          <li><a href="w07/index.html#ex=s1_panic_points">s1_panic_points</a></li>
+          <li><a href="w07/index.html#ex=s2_parse_result">s2_parse_result</a></li>
+          <li><a href="w07/index.html#ex=s3_save_load">s3_save_load</a></li>
+          <li><a href="w07/index.html#ex=s4_kverror">s4_kverror</a></li>
+        </ul>
+        <p class="ch-short"><code>w07/</code></p>
+      </article>
+      <article class="chapter-card special">
+        <a class="chapter-card-head" href="setup.html">
+          <span class="ch-num">PC</span>
+          <span class="ch-name"><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span><small>docker compose · <span lang="en">weeks 9–15, external crates</span><span lang="ko">9~15주차, 외부 크레이트</span></small></span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ch-sum"><span lang="en">Install Docker, start the lab container, and run the labs that need crates.io (rand, clap, serde, tokio) — and weeks 1–7 at full speed.</span><span lang="ko">Docker를 설치하고 실습 컨테이너를 띄워, crates.io가 필요한 실습(rand·clap·serde·tokio)과 1~7주차를 제 속도로 실행합니다.</span></p>
+      </article>
+      <article class="chapter-card special">
+        <a class="chapter-card-head" href="playground.html">
+          <span class="ch-num">&gt;_</span>
+          <span class="ch-name"><span lang="en">Playground</span><span lang="ko">자유 실습</span><small>rustc · cargo · nano · <span lang="en">file exchange</span><span lang="ko">파일 주고받기</span></small></span>
+          <span class="ch-go" aria-hidden="true">→</span>
+        </a>
+        <p class="ch-sum"><span lang="en">rustc and cargo on your own code, uploading your files and downloading results.</span><span lang="ko">rustc와 cargo로 내 코드 실행, 내 컴퓨터의 파일 올리기와 결과 받기.</span></p>
+      </article>
+    </div>
+  </main>
+  </div>
+</body>
+</html>

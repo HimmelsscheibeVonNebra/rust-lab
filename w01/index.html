@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Getting Started: Tools and a First Program · Rust Lab" data-title-ko="Rust 시작하기: 도구와 첫 프로그램 · Rust Lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started: Tools and a First Program · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script src="../js/lang.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/xterm/xterm.css">
+  <script src="../vendor/xterm/xterm.js"></script>
+  <script src="../build/libv86.js"></script>
+</head>
+<body data-root="../" data-lab-dir="w01">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <details class="toc">
+        <summary><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <ol class="toc-menu">
+          <li><a href="../w01/index.html" aria-current="page"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
+          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+        </ol>
+      </details>
+      <nav class="chapnav" aria-label="Chapters / 장">
+        <a href="../w01/index.html" aria-current="page" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
+        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
+        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
+        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
+        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
+        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
+        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
+        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+  <header class="page-head">
+    <div class="page-head-top">
+      <span class="eyebrow"><span lang="en">Week 01 · 4 examples</span><span lang="ko">01주차 · 예제 4개</span></span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><span></span><a class="next" href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름">02 <span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span> →</a></nav>
+    </div>
+    <h1><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></h1>
+    <p class="lead">컴파일러가 잡아 주는 버그를 먼저 보고, rustc와 Cargo를 확인한 뒤 숫자 맞히기 게임을 완성합니다. <a href="#notes-w01"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+  </header>
+  <main>
+    <section class="machine">
+      <div class="toolbar">
+        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
+        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <form id="download-form" class="download">
+          <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
+          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+        </form>
+        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+      </div>
+      <div class="term-window">
+        <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
+        <div class="terminal-wrap"><div id="terminal"></div></div>
+      </div>
+      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+    </section>
+    <aside class="guide">
+      <nav class="ex-picker" aria-label="Examples / 예제">
+        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+      <div class="ex-group">
+        <div class="ex-buttons">
+          <button type="button" data-pick="s1_move_error" aria-pressed="true">s1_move_error</button>
+          <button type="button" data-pick="s2_tools" aria-pressed="false">s2_tools</button>
+          <button type="button" data-pick="s3_hello_cargo" aria-pressed="false">s3_hello_cargo</button>
+          <button type="button" data-pick="s4_guess" aria-pressed="false">s4_guess</button>
+        </div>
+      </div>
+      </nav>
+      <section class="ex-panel" data-ex="s1_move_error" data-dir="w01">
+        <h2>s1_move_error <span class="muted">~/w01</span></h2>
+        <p>2.1 컴파일러가 잡아 주는 버그 — 옮겨 간 벡터를 다시 쓰면 컴파일되지 않습니다. 오류 메시지를 끝까지 읽는 연습입니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cat move_error.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cat move_error.rs">▶</button><code>cat move_error.rs</code></div>
+          <p>6행에서 names를 moved로 옮긴 뒤 8행에서 names를 다시 씁니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc move_error.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc move_error.rs">▶</button><code>rustc move_error.rs</code></div>
+          <p>error[E0382]: 어느 줄에서 옮겨 갔고 어느 줄에서 다시 썼는지, 어떻게 고치면 되는지(help)까지 알려 줍니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="nano move_error.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: nano move_error.rs">▶</button><code>nano move_error.rs</code></div>
+          <p>마지막 println! 줄을 지우거나 `let moved = names.clone();`으로 고친 뒤 저장</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc move_error.rs &amp;&amp; ./move_error" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc move_error.rs &amp;&amp; ./move_error">▶</button><code>rustc move_error.rs &amp;&amp; ./move_error</code></div>
+          <p>고쳤다면 컴파일되고 실행됩니다 (안 고쳤다면 같은 오류)</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s2_tools" data-dir="w01" hidden>
+        <h2>s2_tools <span class="muted">~/w01</span></h2>
+        <p>2.2 도구 세 가지 확인 — rustc(컴파일러), cargo(빌드 도구), 그리고 컴파일 결과인 실행 파일.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc --version" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc --version">▶</button><code>rustc --version</code></div>
+          <p>컴파일러 버전. 이 페이지에서 처음 실행하면 컴파일러를 내려받느라 조금 걸립니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo --version" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo --version">▶</button><code>cargo --version</code></div>
+          <p>Cargo 버전 (rustc와 같이 배포됩니다)</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc hello.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc hello.rs">▶</button><code>rustc hello.rs</code></div>
+          <p>소스 하나를 바로 컴파일: 실행 파일 hello가 생깁니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="./hello" title="Run in the terminal / 터미널에서 실행" aria-label="Run: ./hello">▶</button><code>./hello</code></div>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="ls -l hello" title="Run in the terminal / 터미널에서 실행" aria-label="Run: ls -l hello">▶</button><code>ls -l hello</code></div>
+          <p>인터프리터 없이 혼자 실행되는 기계어 파일입니다 (표준 라이브러리가 함께 들어 있어 수백 KB)</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s3_hello_cargo" data-dir="w01/hello_cargo" hidden>
+        <h2>s3_hello_cargo <span class="muted">~/w01/hello_cargo</span></h2>
+        <p>2.3 Cargo 프로젝트 만들기 — Cargo.toml과 src/main.rs, 그리고 run·check·build의 차이.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cat Cargo.toml" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cat Cargo.toml">▶</button><code>cat Cargo.toml</code></div>
+          <p>패키지 이름·버전·에디션(2024). 의존 크레이트는 [dependencies] 아래에 적습니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run">▶</button><code>cargo run</code></div>
+          <p>빌드한 뒤 실행. 결과물은 target/debug/ 아래에 생깁니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo check" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo check">▶</button><code>cargo check</code></div>
+          <p>실행 파일을 만들지 않고 오류만 검사: 가장 빠릅니다. 코드를 고치는 동안에는 이것을 씁니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="ls target/debug" title="Run in the terminal / 터미널에서 실행" aria-label="Run: ls target/debug">▶</button><code>ls target/debug</code></div>
+          <p>hello_cargo가 실행 파일입니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo new --vcs none /tmp/my_app &amp;&amp; ls -R /tmp/my_app" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo new --vcs none /tmp/my_app &amp;&amp; ls -R /tmp/my_app">▶</button><code>cargo new --vcs none /tmp/my_app &amp;&amp; ls -R /tmp/my_app</code></div>
+          <p>새 프로젝트는 이렇게 만듭니다 (이 예제도 cargo new로 만든 것)</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s4_guess" data-dir="w01/guess" hidden>
+        <h2>s4_guess <span class="muted">~/w01/guess</span></h2>
+        <p>2.4 숫자 맞히기 완성 — 입력 읽기, 문자열을 수로 바꾸기, match로 비교하기, loop로 반복하기.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo build" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo build">▶</button><code>cargo build</code></div>
+          <p>먼저 빌드만</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="printf '50\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf '50\n' | cargo run -q">▶</button><code>printf '50\n' | cargo run -q</code></div>
+          <p>50을 한 번 입력한 것과 같습니다: Too small / Too big / You win 중 하나가 나오고, 입력이 끝나 정답을 알려 주며 종료합니다</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run">▶</button><code>cargo run</code></div>
+          <p>직접 맞혀 보세요. 숫자가 아닌 것을 넣으면 무시하고 다시 묻습니다 (중단: Ctrl+C)</p>
+        </li>
+      </ol>
+      <p class="callout">교재(TRPL 2장)는 rand 크레이트로 난수를 만듭니다. 이 실습 환경은 네트워크가 없어 crates.io에서 크레이트를 받을 수 없으므로 secret_number()가 현재 시각으로 수를 만듭니다. 자기 PC에서는 cargo add rand 후 교재대로 작성하세요.</p>
+      </section>
+    </aside>
+  </main>
+  <section class="sources">
+    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <div class="ex-sources" data-ex="s1_move_error">
+    <details class="source" open data-path="/home/student/w01/move_error.rs">
+      <summary>move_error.rs <span class="muted src-lines" data-lines="9"><span lang="en">9 lines</span><span lang="ko">9줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 1주차 2.1 -- 컴파일러가 잡아 주는 버그</span>
+<span class="ln">// 벡터를 다른 변수로 옮긴(move) 뒤 원래 이름으로 다시 쓰면 컴파일되지 않는다.</span>
+<span class="ln">// 고치는 방법 두 가지: (1) 마지막 줄을 지운다  (2) `let moved = names.clone();`</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let names = vec![String::from(&quot;alice&quot;), String::from(&quot;bob&quot;)];</span>
+<span class="ln">    let moved = names;</span>
+<span class="ln">    println!(&quot;{:?}&quot;, moved);</span>
+<span class="ln">    println!(&quot;{:?}&quot;, names);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s2_tools" hidden>
+    <details class="source" open data-path="/home/student/w01/hello.rs">
+      <summary>hello.rs <span class="muted src-lines" data-lines="4"><span lang="en">4 lines</span><span lang="ko">4줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 1주차 2.2 -- 도구 확인: rustc 로 파일 하나를 직접 컴파일한다.</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    println!(&quot;Hello, world!&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s3_hello_cargo" hidden>
+    <details class="source" open data-path="/home/student/w01/hello_cargo/src/main.rs">
+      <summary>src/main.rs <span class="muted src-lines" data-lines="6"><span lang="en">6 lines</span><span lang="ko">6줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 1주차 2.3 -- Cargo 프로젝트: `cargo new hello_cargo` 가 만든 그대로의 구조.</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let course = &quot;Rust&quot;;</span>
+<span class="ln">    let week = 1;</span>
+<span class="ln">    println!(&quot;Hello, {course}! (week {week})&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w01/hello_cargo/Cargo.toml">
+      <summary>Cargo.toml <span class="muted src-lines" data-lines="6"><span lang="en">6 lines</span><span lang="ko">6줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">[package]</span>
+<span class="ln">name = &quot;hello_cargo&quot;</span>
+<span class="ln">version = &quot;0.1.0&quot;</span>
+<span class="ln">edition = &quot;2024&quot;</span>
+<span class="ln"> </span>
+<span class="ln">[dependencies]</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s4_guess" hidden>
+    <details class="source" open data-path="/home/student/w01/guess/src/main.rs">
+      <summary>src/main.rs <span class="muted src-lines" data-lines="44"><span lang="en">44 lines</span><span lang="ko">44줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 1주차 2.4 -- 숫자 맞히기 (TRPL 2장)</span>
+<span class="ln">use std::cmp::Ordering;</span>
+<span class="ln">use std::io;</span>
+<span class="ln">use std::time::{SystemTime, UNIX_EPOCH};</span>
+<span class="ln"> </span>
+<span class="ln">/// 1..=100 사이의 수 하나.</span>
+<span class="ln">/// PC에서는 rand 크레이트를 쓴다:  rand::rng().random_range(1..=100)</span>
+<span class="ln">/// 여기서는 현재 시각의 나노초를 쓴다 (실습용: 진짜 난수가 아니다).</span>
+<span class="ln">fn secret_number() -&gt; u32 {</span>
+<span class="ln">    let nanos = SystemTime::now()</span>
+<span class="ln">        .duration_since(UNIX_EPOCH)</span>
+<span class="ln">        .expect(&quot;clock went backwards&quot;)</span>
+<span class="ln">        .subsec_nanos();</span>
+<span class="ln">    nanos % 100 + 1</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    println!(&quot;Guess the number!&quot;);</span>
+<span class="ln">    let secret_number = secret_number();</span>
+<span class="ln">    let mut tries = 0;</span>
+<span class="ln">    loop {</span>
+<span class="ln">        println!(&quot;Please input your guess.&quot;);</span>
+<span class="ln">        let mut guess = String::new();</span>
+<span class="ln">        // read_line 은 읽은 바이트 수를 돌려준다. 0 이면 입력이 끝난 것이다.</span>
+<span class="ln">        if io::stdin().read_line(&amp;mut guess).expect(&quot;Failed to read line&quot;) == 0 {</span>
+<span class="ln">            println!(&quot;(secret was {secret_number})&quot;);</span>
+<span class="ln">            break;</span>
+<span class="ln">        }</span>
+<span class="ln">        // 같은 이름으로 다시 선언(shadowing): String -&gt; u32</span>
+<span class="ln">        let guess: u32 = match guess.trim().parse() {</span>
+<span class="ln">            Ok(num) =&gt; num,</span>
+<span class="ln">            Err(_) =&gt; continue, // 숫자가 아니면 다시 묻는다</span>
+<span class="ln">        };</span>
+<span class="ln">        tries += 1;</span>
+<span class="ln">        match guess.cmp(&amp;secret_number) {</span>
+<span class="ln">            Ordering::Less =&gt; println!(&quot;Too small!&quot;),</span>
+<span class="ln">            Ordering::Greater =&gt; println!(&quot;Too big!&quot;),</span>
+<span class="ln">            Ordering::Equal =&gt; {</span>
+<span class="ln">                println!(&quot;You win! ({tries} tries)&quot;);</span>
+<span class="ln">                break;</span>
+<span class="ln">            }</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w01/guess/Cargo.toml">
+      <summary>Cargo.toml <span class="muted src-lines" data-lines="9"><span lang="en">9 lines</span><span lang="ko">9줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">[package]</span>
+<span class="ln">name = &quot;guess&quot;</span>
+<span class="ln">version = &quot;0.1.0&quot;</span>
+<span class="ln">edition = &quot;2024&quot;</span>
+<span class="ln"> </span>
+<span class="ln">[dependencies]</span>
+<span class="ln"># PC에서는 여기에 `rand = &quot;0.10&quot;` 을 넣는다 (cargo add rand).</span>
+<span class="ln"># 브라우저 실습 환경은 네트워크가 없어 crates.io 크레이트를 받을 수 없으므로</span>
+<span class="ln"># src/main.rs 의 secret_number() 가 표준 라이브러리만으로 수를 만든다.</span></code></pre>
+    </details>
+    </div>
+  </section>
+    <article class="notes" id="notes-w01">
+      <h2 class="notes-title">1주차 Session 2 · 도구와 첫 프로그램</h2>
+
+<h2>이론(Session 1)과 실습(Session 2)의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 왜 Rust인가: 메모리 안전성과 컴파일 시점 검사</td><td>2.1 컴파일러가 잡아 주는 버그</td><td><a href="#ex=s1_move_error">s1_move_error</a></td></tr>
+<tr><td>1.2 도구: rustup, rustc, cargo</td><td>2.2 도구 세 가지 확인</td><td><a href="#ex=s2_tools">s2_tools</a></td></tr>
+<tr><td>1.3 Cargo 프로젝트의 구조</td><td>2.3 Cargo 프로젝트 만들기</td><td><a href="#ex=s3_hello_cargo">s3_hello_cargo</a></td></tr>
+<tr><td>1.4 첫 프로그램 읽기 (TRPL 2장)</td><td>2.4 숫자 맞히기 완성</td><td><a href="#ex=s4_guess">s4_guess</a></td></tr>
+</tbody>
+</table>
+<p>교재: The Rust Programming Language(TRPL) 1장, 2장.</p>
+<h2>오류 메시지 읽는 법</h2>
+<p>Rust 컴파일러의 오류는 네 부분으로 되어 있습니다. 2.1에서 본 E0382로 확인합니다.</p>
+<ul>
+  <li><strong>오류 코드와 한 줄 요약</strong>: <code>error[E0382]: borrow of moved value: names</code></li>
+  <li><strong>위치</strong>: <code>--&gt; move_error.rs:8:22</code> (파일:줄:칸)</li>
+  <li><strong>표시</strong>: 값이 옮겨 간 줄과 다시 쓴 줄에 각각 설명이 붙습니다</li>
+  <li><strong>help / note</strong>: 고치는 방법의 제안 (<code>.clone()</code>을 쓰라는 등)</li>
+</ul>
+<p>오류 코드의 긴 설명은 PC에서 <code>rustc --explain E0382</code>로 볼 수 있습니다.</p>
+<h2>rustc와 cargo</h2>
+<ul>
+  <li><code>rustc hello.rs</code>: 파일 하나를 컴파일합니다. 실행 파일은 같은 디렉터리에 생깁니다.</li>
+  <li><code>cargo new 이름</code>: 패키지를 만듭니다 (<code>Cargo.toml</code> + <code>src/main.rs</code>).</li>
+  <li><code>cargo check</code> &lt; <code>cargo build</code> &lt; <code>cargo run</code>: 검사만 / 실행 파일까지 / 실행까지.</li>
+  <li><code>cargo build --release</code>: 최적화한 결과를 <code>target/release/</code>에 만듭니다.</li>
+</ul>
+<p><code>rustc</code>를 직접 부르면 에디션 2015가 기본이고, <code>cargo</code>는 <code>Cargo.toml</code>의 <code>edition = "2024"</code>를 씁니다. 그래서 2주차부터는 항상 cargo로 빌드합니다.</p>
+<h2>이 실습 환경과 내 PC의 차이</h2>
+<ul>
+  <li>브라우저 안의 가상 머신은 <strong>32비트 x86</strong>이고 네트워크가 없습니다. <code>cargo add</code>, <code>cargo install</code>은 되지 않습니다.</li>
+  <li>빌드 한 번에 5~20초가 걸립니다 (PC에서는 1초 안쪽). 고치는 동안에는 <code>cargo check</code>를 쓰세요.</li>
+  <li>숫자 맞히기의 난수: 교재는 <code>rand</code> 크레이트, 이곳은 시각을 이용한 대체 코드입니다.</li>
+  <li>새로고침하면 처음 상태로 돌아갑니다. 남길 파일은 <code>/mnt/host</code>에 복사해 <strong>받기</strong>로 저장하세요.</li>
+</ul>
+
+    </article>
+  </div>
+  <script src="../js/lab.js"></script>
+</body>
+</html>

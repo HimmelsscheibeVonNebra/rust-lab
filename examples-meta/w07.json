@@ -1,0 +1,108 @@
+{
+  "class": "w07",
+  "title": "7주차 Session 2 · 죽지 않는 minikv (마일스톤 1)",
+  "summary": "패닉하던 자리를 Result로 바꾸고, 파일 저장·불러오기와 오류 타입 KvError를 더합니다.",
+  "examples": [
+    {
+      "name": "s1_panic_points",
+      "source": "w07/src/bin/panic_points.rs",
+      "dir": "w07",
+      "summary": "2.1 패닉 지점 찾기 — unwrap, 인덱싱, expect가 프로그램을 끝내는 자리와, 같은 상황을 값으로 다루는 방법.",
+      "steps": [
+        {
+          "cmd": "cargo run --bin panic_points",
+          "note": "세 상황을 match로 처리: 패닉 없음"
+        },
+        {
+          "cmd": "cargo run -q --bin panic_points unwrap",
+          "note": "called `Option::unwrap()` on a `None` value"
+        },
+        {
+          "cmd": "cargo run -q --bin panic_points index",
+          "note": "index out of bounds: the len is 2 but the index is 2"
+        },
+        {
+          "cmd": "RUST_BACKTRACE=1 cargo run -q --bin panic_points parse",
+          "note": "RUST_BACKTRACE=1: 패닉까지의 호출 경로를 보여 줍니다"
+        }
+      ],
+      "expect": [
+        "no panic",
+        "on a `None` value",
+        "index out of bounds",
+        "not a number: ParseIntError"
+      ],
+      "slow": true
+    },
+    {
+      "name": "s2_parse_result",
+      "source": "w07/src/command.rs",
+      "dir": "w07",
+      "summary": "2.2 파서가 Result를 돌려주게 — Command::Unknown이 사라지고 parse가 Result<Command, KvError>를 돌려줍니다.",
+      "steps": [
+        {
+          "cmd": "cargo test command",
+          "note": "command 모듈의 테스트 4개: 정상, 빈 줄, 인자 부족, 모르는 명령"
+        }
+      ],
+      "expect": "4 passed",
+      "slow": true
+    },
+    {
+      "name": "s3_save_load",
+      "source": "w07/src/store.rs",
+      "dir": "w07",
+      "summary": "2.3 save와 load: ? 연산자 — 실패할 수 있는 호출마다 ?를 붙여 오류를 호출한 쪽으로 넘깁니다.",
+      "steps": [
+        {
+          "cmd": "printf 'set name Alice\\nset lang Rust\\nsave /tmp/kv.tsv\\nquit\\n' | cargo run -q"
+        },
+        {
+          "cmd": "cat /tmp/kv.tsv",
+          "note": "한 줄에 키<TAB>값"
+        },
+        {
+          "cmd": "printf 'load /tmp/kv.tsv\\nkeys\\nget name\\n' | cargo run -q",
+          "note": "새로 시작한 프로그램이 파일에서 다시 읽습니다"
+        },
+        {
+          "cmd": "cargo test store",
+          "note": "왕복, 없는 파일, 형식이 틀린 줄: 3개 통과"
+        }
+      ],
+      "expect": [
+        "saved 2 entries",
+        "loaded 2 entries",
+        "lang name",
+        "3 passed"
+      ],
+      "slow": true
+    },
+    {
+      "name": "s4_kverror",
+      "source": "w07/src/error.rs",
+      "dir": "w07",
+      "also": [
+        "w07/src/main.rs"
+      ],
+      "summary": "2.4 KvError로 모으기 — 파싱 오류와 입출력 오류를 한 타입으로. Display가 메시지를, From이 ?의 변환을 맡습니다.",
+      "steps": [
+        {
+          "cmd": "printf 'fly\\nset x\\nload /no/such/file\\nget x\\n' | cargo run -q",
+          "note": "오류 세 가지가 나도 프로그램은 계속 돕니다"
+        },
+        {
+          "cmd": "cargo run",
+          "note": "직접 입력해 보세요: save / (디렉터리에는 쓸 수 없음), load Cargo.toml (형식이 틀린 줄)",
+          "manual": true
+        }
+      ],
+      "expect": [
+        "error: unknown command: fly",
+        "error: set: missing argument (usage: set <key> <value>)",
+        "error: io error: No such file or directory",
+        "(nil)"
+      ]
+    }
+  ]
+}

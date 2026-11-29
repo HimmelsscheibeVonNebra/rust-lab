@@ -1,0 +1,31 @@
+# Rust Lab on your own PC (Docker).  From this directory:
+#
+#   docker compose up -d --build     build the image (first time: a few minutes) and start
+#   docker compose exec lab bash     open a shell; repeat in another terminal for a second one
+#   docker compose down              stop (your files in course/ and pc/ stay)
+#
+# Linux only: run as yourself so files created in the container are yours:
+#   export LAB_UID=$(id -u) LAB_GID=$(id -g)
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        RUST_TAG: ${RUST_TAG:-1-bookworm}
+    image: rust-lab-pc
+    init: true
+    user: "${LAB_UID:-0}:${LAB_GID:-0}"
+    working_dir: /work
+    volumes:
+      - ./course:/work/course        # weeks 1-7 (the same code as the browser lab)
+      - ./pc:/work/pc                # labs with external crates, weeks 9-15
+      - target:/target               # build output: kept out of the shared folders (fast, survives restarts)
+    # The server labs listen on 127.0.0.1 inside the container; the client runs
+    # in a second shell of the same container.  To reach a server from the host,
+    # start it on 0.0.0.0 (e.g. cargo run --bin server_threads -- 0.0.0.0:7878).
+    ports:
+      - "127.0.0.1:7878:7878"
+      - "127.0.0.1:7879:7879"
+volumes:
+  target:

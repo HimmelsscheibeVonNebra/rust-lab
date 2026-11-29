@@ -1,0 +1,9 @@
+[package]
+name = "guess"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# PC에서는 여기에 `rand = "0.10"` 을 넣는다 (cargo add rand).
+# 브라우저 실습 환경은 네트워크가 없어 crates.io 크레이트를 받을 수 없으므로
+# src/main.rs 의 secret_number() 가 표준 라이브러리만으로 수를 만든다.

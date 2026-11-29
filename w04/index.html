@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="References, Borrowing, Slices · Rust Lab" data-title-ko="참조자, 대여, 슬라이스 · Rust Lab">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>References, Borrowing, Slices · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <script src="../js/lang.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../vendor/xterm/xterm.css">
+  <script src="../vendor/xterm/xterm.js"></script>
+  <script src="../build/libv86.js"></script>
+</head>
+<body data-root="../" data-lab-dir="w04">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <details class="toc">
+        <summary><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <ol class="toc-menu">
+          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
+          <li><a href="../w04/index.html" aria-current="page"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
+          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+        </ol>
+      </details>
+      <nav class="chapnav" aria-label="Chapters / 장">
+        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
+        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
+        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
+        <a href="../w04/index.html" aria-current="page" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
+        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
+        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
+        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
+        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language / 언어">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+  <div class="page">
+  <header class="page-head">
+    <div class="page-head-top">
+      <span class="eyebrow"><span lang="en">Week 04 · 4 examples</span><span lang="ko">04주차 · 예제 4개</span></span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w03/index.html" title="Ownership / 소유권">← 03 <span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a><a class="next" href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭">05 <span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span> →</a></nav>
+    </div>
+    <h1><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></h1>
+    <p class="lead">지난주의 '넘겼다가 돌려받기'를 참조자로 바꾸고, 명령 줄을 슬라이스로 나눕니다. <a href="#notes-w04"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+  </header>
+  <main>
+    <section class="machine">
+      <div class="toolbar">
+        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
+        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <form id="download-form" class="download">
+          <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
+          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+        </form>
+        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+      </div>
+      <div class="term-window">
+        <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
+        <div class="terminal-wrap"><div id="terminal"></div></div>
+      </div>
+      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+    </section>
+    <aside class="guide">
+      <nav class="ex-picker" aria-label="Examples / 예제">
+        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+      <div class="ex-group">
+        <div class="ex-buttons">
+          <button type="button" data-pick="s1_borrow_read" aria-pressed="true">s1_borrow_read</button>
+          <button type="button" data-pick="s2_borrow_mut" aria-pressed="false">s2_borrow_mut</button>
+          <button type="button" data-pick="s3_return_ref" aria-pressed="false">s3_return_ref</button>
+          <button type="button" data-pick="s4_slices" aria-pressed="false">s4_slices</button>
+        </div>
+      </div>
+      </nav>
+      <section class="ex-panel" data-ex="s1_borrow_read" data-dir="w04">
+        <h2>s1_borrow_read <span class="muted">~/w04</span></h2>
+        <p>2.1 빌려서 읽기 — &amp;T는 소유권을 가져가지 않고, 동시에 여러 개 있을 수 있습니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s1_borrow_read" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s1_borrow_read">▶</button><code>cargo run --bin s1_borrow_read</code></div>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s2_borrow_mut" data-dir="w04" hidden>
+        <h2>s2_borrow_mut <span class="muted">~/w04</span></h2>
+        <p>2.2 빌려서 고치기 — &amp;mut T는 한 번에 하나만, 그리고 읽기 대여와 겹칠 수 없습니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s2_borrow_mut" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s2_borrow_mut">▶</button><code>cargo run --bin s2_borrow_mut</code></div>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc errors/e0502_push_while_borrowed.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc errors/e0502_push_while_borrowed.rs">▶</button><code>rustc errors/e0502_push_while_borrowed.rs</code></div>
+          <p>원소의 참조자를 쥔 채 push하면: error[E0502] cannot borrow `history` as mutable because it is also borrowed as immutable</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s3_return_ref" data-dir="w04" hidden>
+        <h2>s3_return_ref <span class="muted">~/w04</span></h2>
+        <p>2.3 참조자를 반환할 때 — 입력에서 빌린 것은 돌려줄 수 있고, 지역 변수의 참조자는 돌려줄 수 없습니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s3_return_ref" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s3_return_ref">▶</button><code>cargo run --bin s3_return_ref</code></div>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="rustc errors/e0106_dangle.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc errors/e0106_dangle.rs">▶</button><code>rustc errors/e0106_dangle.rs</code></div>
+          <p>지역 변수의 참조자를 반환하면: error[E0106] missing lifetime specifier — 빌려 올 곳이 없다는 설명이 붙습니다</p>
+        </li>
+      </ol>
+      </section>
+      <section class="ex-panel" data-ex="s4_slices" data-dir="w04" hidden>
+        <h2>s4_slices <span class="muted">~/w04</span></h2>
+        <p>2.4 줄 나누기: 슬라이스 — &amp;str은 문자열의 일부를 복사 없이 가리킵니다. 바이트 수와 글자 수는 다릅니다.</p>
+        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <ol class="steps">
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run --bin s4_slices" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s4_slices">▶</button><code>cargo run --bin s4_slices</code></div>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="cargo run -q --bin s4_slices boundary" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run -q --bin s4_slices boundary">▶</button><code>cargo run -q --bin s4_slices boundary</code></div>
+          <p>글자 중간(1바이트째)에서 자르면 실행 중 패닉: byte index 1 is not a char boundary</p>
+        </li>
+      </ol>
+      </section>
+    </aside>
+  </main>
+  <section class="sources">
+    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <div class="ex-sources" data-ex="s1_borrow_read">
+    <details class="source" open data-path="/home/student/w04/src/bin/s1_borrow_read.rs">
+      <summary>src/bin/s1_borrow_read.rs <span class="muted src-lines" data-lines="23"><span lang="en">23 lines</span><span lang="ko">23줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 4주차 2.1 -- 빌려서 읽기: &amp;T 는 여러 개 있어도 된다</span>
+<span class="ln">fn print_history(history: &amp;[String]) {</span>
+<span class="ln">    for (i, line) in history.iter().enumerate() {</span>
+<span class="ln">        println!(&quot;{:&gt;3}  {line}&quot;, i + 1);</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn total_len(history: &amp;[String]) -&gt; usize {</span>
+<span class="ln">    let mut n = 0;</span>
+<span class="ln">    for line in history {</span>
+<span class="ln">        n += line.len();</span>
+<span class="ln">    }</span>
+<span class="ln">    n</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let history = vec![String::from(&quot;set name Alice&quot;), String::from(&quot;get name&quot;)];</span>
+<span class="ln">    let a = &amp;history;</span>
+<span class="ln">    let b = &amp;history; // 읽기 전용 참조자는 동시에 여러 개 가능</span>
+<span class="ln">    print_history(a);</span>
+<span class="ln">    println!(&quot;{} bytes&quot;, total_len(b));</span>
+<span class="ln">    println!(&quot;{} lines (history 는 여전히 main 의 것)&quot;, history.len());</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s2_borrow_mut" hidden>
+    <details class="source" open data-path="/home/student/w04/src/bin/s2_borrow_mut.rs">
+      <summary>src/bin/s2_borrow_mut.rs <span class="muted src-lines" data-lines="17"><span lang="en">17 lines</span><span lang="ko">17줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 4주차 2.2 -- 빌려서 고치기: &amp;mut T 는 한 번에 하나만</span>
+<span class="ln">fn record(history: &amp;mut Vec&lt;String&gt;, line: &amp;str) {</span>
+<span class="ln">    history.push(line.to_string());</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let mut history = Vec::new();</span>
+<span class="ln">    record(&amp;mut history, &quot;set name Alice&quot;);</span>
+<span class="ln">    record(&amp;mut history, &quot;set 이름 홍길동&quot;);</span>
+<span class="ln"> </span>
+<span class="ln">    let first = &amp;history[0]; // 읽기 대여 시작</span>
+<span class="ln">    println!(&quot;first = {first}&quot;); // 마지막 사용: 여기서 대여가 끝난다 (NLL)</span>
+<span class="ln">    record(&amp;mut history, &quot;quit&quot;); // 그래서 이 가변 대여는 문제없다</span>
+<span class="ln">    // 위 두 줄의 순서를 바꾸면 E0502 (errors/e0502_push_while_borrowed.rs)</span>
+<span class="ln"> </span>
+<span class="ln">    println!(&quot;{history:?}&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w04/errors/e0502_push_while_borrowed.rs">
+      <summary>errors/e0502_push_while_borrowed.rs <span class="muted src-lines" data-lines="8"><span lang="en">8 lines</span><span lang="ko">8줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// E0502: 원소의 참조자(first)가 살아 있는 동안 벡터를 고칠 수 없다.</span>
+<span class="ln">// push 가 버퍼를 옮기면 first 는 해제된 메모리를 가리키게 되기 때문이다.</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let mut history = vec![String::from(&quot;help&quot;)];</span>
+<span class="ln">    let first = &amp;history[0];</span>
+<span class="ln">    history.push(String::from(&quot;quit&quot;));</span>
+<span class="ln">    println!(&quot;{first}&quot;);</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s3_return_ref" hidden>
+    <details class="source" open data-path="/home/student/w04/src/bin/s3_return_ref.rs">
+      <summary>src/bin/s3_return_ref.rs <span class="muted src-lines" data-lines="23"><span lang="en">23 lines</span><span lang="ko">23줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 4주차 2.3 -- 참조자를 반환할 때: 입력에서 빌린 것만 돌려줄 수 있다</span>
+<span class="ln">fn longest(history: &amp;[String]) -&gt; &amp;str {</span>
+<span class="ln">    let mut best = &quot;&quot;;</span>
+<span class="ln">    for line in history {</span>
+<span class="ln">        if line.len() &gt; best.len() {</span>
+<span class="ln">            best = line;</span>
+<span class="ln">        }</span>
+<span class="ln">    }</span>
+<span class="ln">    best // history 안의 문자열을 가리킨다: history 가 살아 있는 동안 유효</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">// 지역 변수의 참조자는 돌려줄 수 없다 (errors/e0106_dangle.rs).</span>
+<span class="ln">// 새로 만든 값은 소유권째로 돌려준다.</span>
+<span class="ln">fn make_banner() -&gt; String {</span>
+<span class="ln">    let s = String::from(&quot;minikv 0.4.0&quot;);</span>
+<span class="ln">    s</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let history = vec![String::from(&quot;help&quot;), String::from(&quot;set name Alice&quot;)];</span>
+<span class="ln">    println!(&quot;longest = {}&quot;, longest(&amp;history));</span>
+<span class="ln">    println!(&quot;{}&quot;, make_banner());</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    <details class="source" data-path="/home/student/w04/errors/e0106_dangle.rs">
+      <summary>errors/e0106_dangle.rs <span class="muted src-lines" data-lines="9"><span lang="en">9 lines</span><span lang="ko">9줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// E0106: 지역 변수 s 는 함수가 끝나면 사라진다. 그 참조자는 돌려줄 수 없다.</span>
+<span class="ln">// 고치기: 반환 타입을 String 으로 바꾸고 s 를 그대로 돌려준다.</span>
+<span class="ln">fn longest_line() -&gt; &amp;String {</span>
+<span class="ln">    let s = String::from(&quot;set name Alice&quot;);</span>
+<span class="ln">    &amp;s</span>
+<span class="ln">}</span>
+<span class="ln">fn main() {</span>
+<span class="ln">    println!(&quot;{}&quot;, longest_line());</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+    <div class="ex-sources" data-ex="s4_slices" hidden>
+    <details class="source" open data-path="/home/student/w04/src/bin/s4_slices.rs">
+      <summary>src/bin/s4_slices.rs <span class="muted src-lines" data-lines="24"><span lang="en">24 lines</span><span lang="ko">24줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <pre class="code"><code><span class="ln">// 4주차 2.4 -- 줄 나누기: 문자열 슬라이스 &amp;str</span>
+<span class="ln">/// &quot;set name Alice&quot; -&gt; (&quot;set&quot;, &quot;name Alice&quot;)</span>
+<span class="ln">fn split_command(line: &amp;str) -&gt; (&amp;str, &amp;str) {</span>
+<span class="ln">    let line = line.trim();</span>
+<span class="ln">    match line.find(' ') {</span>
+<span class="ln">        Some(i) =&gt; (&amp;line[..i], line[i + 1..].trim_start()),</span>
+<span class="ln">        None =&gt; (line, &quot;&quot;),</span>
+<span class="ln">    }</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln">fn main() {</span>
+<span class="ln">    let (name, rest) = split_command(&quot;set 이름 홍길동&quot;);</span>
+<span class="ln">    let (key, value) = split_command(rest);</span>
+<span class="ln">    println!(&quot;[{name}] [{key}] [{value}]&quot;);</span>
+<span class="ln">    // len() 은 바이트 수, chars().count() 는 글자 수</span>
+<span class="ln">    println!(&quot;{} bytes, {} chars&quot;, value.len(), value.chars().count());</span>
+<span class="ln">    assert_eq!(split_command(&quot;help&quot;), (&quot;help&quot;, &quot;&quot;));</span>
+<span class="ln"> </span>
+<span class="ln">    // 슬라이스는 글자 경계에서만 자를 수 있다:  cargo run --bin s4_slices boundary</span>
+<span class="ln">    if std::env::args().nth(1).as_deref() == Some(&quot;boundary&quot;) {</span>
+<span class="ln">        let cut: usize = &quot;1&quot;.parse().unwrap();</span>
+<span class="ln">        println!(&quot;{}&quot;, &amp;value[..cut]); // 패닉: '홍' 은 3바이트</span>
+<span class="ln">    }</span>
+<span class="ln">}</span></code></pre>
+    </details>
+    </div>
+  </section>
+    <article class="notes" id="notes-w04">
+      <h2 class="notes-title">4주차 Session 2 · 빌려 쓰기</h2>
+
+<h2>이론과 실습의 연결</h2>
+<table>
+<thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
+<tbody>
+<tr><td>1.1 참조자와 대여 <code>&amp;T</code></td><td>2.1 빌려서 읽기</td><td><a href="#ex=s1_borrow_read">s1_borrow_read</a></td></tr>
+<tr><td>1.2 가변 참조자 <code>&amp;mut T</code>와 대여 규칙</td><td>2.2 빌려서 고치기</td><td><a href="#ex=s2_borrow_mut">s2_borrow_mut</a></td></tr>
+<tr><td>1.3 댕글링 참조자</td><td>2.3 참조자를 반환할 때</td><td><a href="#ex=s3_return_ref">s3_return_ref</a></td></tr>
+<tr><td>1.4 슬라이스 <code>&amp;str</code>, <code>&amp;[T]</code></td><td>2.4 줄 나누기: 슬라이스</td><td><a href="#ex=s4_slices">s4_slices</a></td></tr>
+</tbody>
+</table>
+<p>교재: TRPL 4.2, 4.3.</p>
+<h2>대여 규칙</h2>
+<ul>
+  <li>어느 시점에든 <strong>`&amp;mut T` 하나</strong> 또는 <strong>`&amp;T` 여러 개</strong> 중 한쪽만 가능합니다.</li>
+  <li>참조자는 가리키는 값보다 오래 살 수 없습니다.</li>
+</ul>
+<p>대여는 참조자를 <strong>마지막으로 쓴 곳</strong>에서 끝납니다(스코프 끝이 아닙니다). 2.2에서 <code>println!</code>과 <code>record</code>의 순서를 바꾸면 E0502가 나는 이유입니다.</p>
+<h2>왜 막는가</h2>
+<p><code>Vec::push</code>는 용량이 모자라면 버퍼를 새로 잡고 옮깁니다(3주차 2.1에서 본 그대로). 그때 원소를 가리키던 참조자는 해제된 메모리를 가리키게 됩니다. C++에서는 실행 중에 드러나는 이 버그를 Rust는 컴파일 시점에 E0502로 막습니다.</p>
+<h2>매개변수 타입 고르기</h2>
+<table>
+<thead><tr><th>하려는 일</th><th>타입</th></tr></thead>
+<tbody>
+<tr><td>읽기만</td><td><code>&amp;str</code>, <code>&amp;[T]</code> (<code>&amp;String</code>, <code>&amp;Vec&lt;T&gt;</code>보다 넓게 받습니다)</td></tr>
+<tr><td>고치기</td><td><code>&amp;mut String</code>, <code>&amp;mut Vec&lt;T&gt;</code></td></tr>
+<tr><td>가져가서 보관</td><td><code>String</code>, <code>Vec&lt;T&gt;</code></td></tr>
+</tbody>
+</table>
+<h2>슬라이스</h2>
+<ul>
+  <li><code>&amp;line[a..b]</code>는 복사 없이 원본의 일부를 가리킵니다 (포인터 + 길이).</li>
+  <li>인덱스는 <strong>바이트</strong> 단위이고 글자 경계에서만 자를 수 있습니다. 한글 한 글자는 3바이트입니다.</li>
+  <li>실전에서는 <code>split_whitespace</code>, <code>split_once</code>, <code>find</code>처럼 경계를 알아서 찾아 주는 메서드를 씁니다.</li>
+</ul>
+
+    </article>
+  </div>
+  <script src="../js/lab.js"></script>
+</body>
+</html>
