@@ -1,78 +1,84 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-title-en="Variables, Types, Functions, Control Flow · Rust Lab" data-title-ko="변수, 타입, 함수, 제어 흐름 · Rust Lab">
+<html lang="ko" data-lang="ko" data-langs="ko" data-lang-key="rust-lab-lang" data-title-en="Variables, Types, Functions, Control Flow · Rust Lab" data-title-ko="변수, 타입, 함수, 제어 흐름 · Rust Lab">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Variables, Types, Functions, Control Flow · Rust Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <title>변수, 타입, 함수, 제어 흐름 · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ffffff'%3Ers%3C/text%3E%3C/svg%3E">
   <script src="../js/lang.js"></script>
   <link rel="stylesheet" href="../css/style.css">
+<style>:root{--logo-bg: #b7410e; --logo-fg: #ffffff; --accent: #b7410e; --accent-strong: #8f3107; --accent-soft: #f8e9e1; --accent-text: #ffffff; --mark: #f5a44a; --mark-ink: #2b1600;}@media (prefers-color-scheme: dark){:root{--accent: #f0895f; --accent-strong: #f5a785; --accent-soft: #33201a; --accent-text: #0d1520;}}</style>
   <link rel="stylesheet" href="../vendor/xterm/xterm.css">
   <script src="../vendor/xterm/xterm.js"></script>
   <script src="../build/libv86.js"></script>
+  <script src="../js/vm.js"></script>
 </head>
-<body data-root="../" data-lab-dir="w02">
+<body data-root="../" data-site="{&quot;sourceRoot&quot;:&quot;src&quot;,&quot;langs&quot;:[&quot;ko&quot;]}" data-vm="{&quot;memoryMb&quot;:512,&quot;vgaMemoryMb&quot;:2,&quot;display&quot;:&quot;serial&quot;,&quot;kernel&quot;:&quot;images/bzImage&quot;,&quot;initrd&quot;:&quot;images/rootfs.cpio.gz&quot;,&quot;cmdline&quot;:&quot;console=ttyS0 rdinit=/init loglevel=1&quot;,&quot;dirArg&quot;:&quot;lab.dir={dir}&quot;,&quot;home&quot;:&quot;/home/student&quot;,&quot;cd&quot;:&quot;cd ~/{dir}&quot;,&quot;filesystem&quot;:{&quot;basefs&quot;:&quot;images/9p/fs.json&quot;,&quot;baseurl&quot;:&quot;images/9p/base/&quot;},&quot;ready&quot;:&quot;Lab -- &quot;,&quot;prompt&quot;:&quot;student@rust-lab:[^\\n]*\\$ $&quot;,&quot;termBar&quot;:&quot;student@rust-lab&quot;,&quot;bootSeconds&quot;:&quot;5–15&quot;,&quot;dir&quot;:&quot;w02&quot;}">
   <div class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">rs</span><span>Rust Lab</span></a>
       <details class="toc">
-        <summary><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <summary><span class="toc-num">02</span>변수, 타입, 함수, 제어 흐름<span class="toc-caret" aria-hidden="true">▾</span></summary>
         <ol class="toc-menu">
-          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
-          <li><a href="../w02/index.html" aria-current="page"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
-          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
-          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
-          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
-          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
-          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
-          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
-          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+          <li><a href="../w01/index.html"><span class="toc-num">01</span>Rust 시작하기: 도구와 첫 프로그램</a></li>
+          <li><a href="../w02/index.html" aria-current="page"><span class="toc-num">02</span>변수, 타입, 함수, 제어 흐름</a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span>소유권</a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span>참조자, 대여, 슬라이스</a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span>구조체, 열거형, 패턴 매칭</a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span>모듈과 컬렉션</a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span>오류 처리</a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span>자유 실습</a></li>
         </ol>
       </details>
-      <nav class="chapnav" aria-label="Chapters / 장">
-        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
-        <a href="../w02/index.html" aria-current="page" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
-        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
-        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
-        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
-        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
-        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
-        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      <details class="toc src-toc" id="srctoc">
+        <summary>표준 라이브러리 소스<span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <div class="toc-menu src-menu">
+          <input id="src-search" type="search" placeholder="심볼·파일 검색 (예: do_fork, fork.c)" autocomplete="off" spellcheck="false" aria-label="소스 검색">
+          <ol id="src-menu"></ol>
+        </div>
+      </details>
+      <nav class="chapnav" aria-label="장 바로가기">
+        <a href="../w01/index.html" title="Rust 시작하기: 도구와 첫 프로그램">1주 도구</a>
+        <a href="../w02/index.html" aria-current="page" title="변수, 타입, 함수, 제어 흐름">2주 기본 문법</a>
+        <a href="../w03/index.html" title="소유권">3주 소유권</a>
+        <a href="../w04/index.html" title="참조자, 대여, 슬라이스">4주 대여</a>
+        <a href="../w05/index.html" title="구조체, 열거형, 패턴 매칭">5주 구조체</a>
+        <a href="../w06/index.html" title="모듈과 컬렉션">6주 모듈</a>
+        <a href="../w07/index.html" title="오류 처리">7주 오류 처리</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language / 언어">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
-      </div>
+
     </div>
   </div>
   <div class="page">
   <header class="page-head">
     <div class="page-head-top">
-      <span class="eyebrow"><span lang="en">Week 02 · 4 examples</span><span lang="ko">02주차 · 예제 4개</span></span>
-      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램">← 01 <span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a><a class="next" href="../w03/index.html" title="Ownership / 소유권">03 <span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span> →</a></nav>
+      <span class="eyebrow">02장 · 예제 4개</span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w01/index.html" title="Rust 시작하기: 도구와 첫 프로그램">← 01 1주 도구</a><a class="next" href="../w03/index.html" title="소유권">03 3주 소유권 →</a></nav>
     </div>
-    <h1><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></h1>
-    <p class="lead">학기 프로젝트 minikv를 시작합니다. 배너와 카운터에서 출발해 add·repeat 명령을 가진 명령 루프까지 만듭니다. <a href="#notes-w02"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+    <h1>변수, 타입, 함수, 제어 흐름</h1>
+    <div class="lead"><p>학기 프로젝트 minikv를 시작합니다. 배너와 카운터에서 출발해 add·repeat 명령을 가진 명령 루프까지 만듭니다. <span class="muted">·</span> <a href="#analysis-w02">소스 분석 ↓</a> · <a href="#notes-w02">강의 내용 ↓</a></p></div>
   </header>
   <main>
     <section class="machine">
       <div class="toolbar">
-        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
-        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <button id="reset" type="button">재부팅</button>
+        <label class="upload">파일 올리기<input id="upload" type="file" multiple hidden></label>
         <form id="download-form" class="download">
           <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
-          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+          <button type="submit">받기</button>
         </form>
-        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+        <span id="status" role="status">준비 중…</span>
       </div>
       <div class="term-window">
         <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
         <div class="terminal-wrap"><div id="terminal"></div></div>
       </div>
-      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+      <div class="hint">편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 뒤 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 수십 초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</div>
+      <div class="hint">예제 코드는 모두 가상 머신의 홈 디렉터리에 있습니다. 이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 머신에서 그 디렉터리로 이동하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅).</div>
     </section>
     <aside class="guide">
       <nav class="ex-picker" aria-label="Examples / 예제">
-        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+        <h2>예제</h2>
       <div class="ex-group">
         <div class="ex-buttons">
           <button type="button" data-pick="s1_banner" aria-pressed="true">s1_banner</button>
@@ -85,7 +91,7 @@
       <section class="ex-panel" data-ex="s1_banner" data-dir="w02">
         <h2>s1_banner <span class="muted">~/w02</span></h2>
         <p>2.1 배너와 카운터 — let, mut, const, shadowing.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s1_banner" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s1_banner">▶</button><code>cargo run --bin s1_banner</code></div>
@@ -100,7 +106,7 @@
       <section class="ex-panel" data-ex="s2_add" data-dir="w02" hidden>
         <h2>s2_add <span class="muted">~/w02</span></h2>
         <p>2.2 add 명령과 정수 오버플로 — 정수 타입의 범위, checked_add와 wrapping_add, 디버그와 릴리스 빌드의 차이.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s2_add" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s2_add">▶</button><code>cargo run --bin s2_add</code></div>
@@ -111,12 +117,12 @@
           <p>릴리스 빌드: 같은 코드가 패닉 없이 0을 출력합니다. 그래서 넘칠 수 있는 계산은 checked_/wrapping_ 메서드로 뜻을 밝혀 씁니다</p>
         </li>
       </ol>
-      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      <div class="callout">패키지 전체(또는 그 테스트)를 빌드하는 단계라 에뮬레이터 안에서 수십 초에서 1~2분가량 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</div>
       </section>
       <section class="ex-panel" data-ex="s3_functions" data-dir="w02" hidden>
         <h2>s3_functions <span class="muted">~/w02</span></h2>
         <p>2.3 함수로 나누기 — 매개변수와 반환 타입, 문장(statement)과 식(expression).</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s3_functions" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s3_functions">▶</button><code>cargo run --bin s3_functions</code></div>
@@ -130,10 +136,10 @@
       <section class="ex-panel" data-ex="s4_repl" data-dir="w02" hidden>
         <h2>s4_repl <span class="muted">~/w02</span></h2>
         <p>2.4 명령 루프 완성 — loop / break / continue, for, if·else if.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
-          <div class="cmd"><button type="button" data-cmd="printf 'help\nadd 2 40\nrepeat 3 hi\nfly\nquit\n' | cargo run -q --bin s4_repl" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'help\nadd 2 40\nrepeat 3 hi\nfly\nquit\n' | cargo run -q --bin s4_repl">▶</button><code>printf 'help\nadd 2 40\nrepeat 3 hi\nfly\nquit\n' | cargo run -q --bin s4_repl</code></div>
+          <div class="cmd"><button type="button" data-cmd="printf &apos;help\nadd 2 40\nrepeat 3 hi\nfly\nquit\n&apos; | cargo run -q --bin s4_repl" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf &apos;help\nadd 2 40\nrepeat 3 hi\nfly\nquit\n&apos; | cargo run -q --bin s4_repl">▶</button><code>printf 'help\nadd 2 40\nrepeat 3 hi\nfly\nquit\n' | cargo run -q --bin s4_repl</code></div>
           <p>다섯 줄을 입력한 것과 같습니다</p>
         </li>
         <li>
@@ -142,13 +148,14 @@
         </li>
       </ol>
       </section>
+
     </aside>
   </main>
   <section class="sources">
-    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <h2>소스</h2>
     <div class="ex-sources" data-ex="s1_banner">
     <details class="source" open data-path="/home/student/w02/src/bin/s1_banner.rs">
-      <summary>src/bin/s1_banner.rs <span class="muted src-lines" data-lines="14"><span lang="en">14 lines</span><span lang="ko">14줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s1_banner.rs <span class="muted src-lines" data-lines="14">14줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 2주차 2.1 -- minikv 시작: 배너와 카운터 (변수, 가변성, 상수, shadowing)</span>
 <span class="ln">const VERSION: &amp;str = &quot;0.2.0&quot;; // 상수: 타입을 반드시 적는다</span>
 <span class="ln"> </span>
@@ -165,7 +172,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/w02/errors/e0384_mut.rs">
-      <summary>errors/e0384_mut.rs <span class="muted src-lines" data-lines="6"><span lang="en">6 lines</span><span lang="ko">6줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>errors/e0384_mut.rs <span class="muted src-lines" data-lines="6">6줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// E0384: mut 없는 변수에 다시 대입할 수 없다.  고치기: `let mut count = 0;`</span>
 <span class="ln">fn main() {</span>
 <span class="ln">    let count = 0;</span>
@@ -176,7 +183,7 @@
     </div>
     <div class="ex-sources" data-ex="s2_add" hidden>
     <details class="source" open data-path="/home/student/w02/src/bin/s2_add.rs">
-      <summary>src/bin/s2_add.rs <span class="muted src-lines" data-lines="19"><span lang="en">19 lines</span><span lang="ko">19줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s2_add.rs <span class="muted src-lines" data-lines="19">19줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 2주차 2.2 -- add 명령과 정수 오버플로 (정수 타입, 튜플, parse)</span>
 <span class="ln">fn main() {</span>
 <span class="ln">    let pair = (&quot;9223372036854775807&quot;, &quot;1&quot;); // 튜플: i64 의 최댓값과 1</span>
@@ -200,7 +207,7 @@
     </div>
     <div class="ex-sources" data-ex="s3_functions" hidden>
     <details class="source" open data-path="/home/student/w02/src/bin/s3_functions.rs">
-      <summary>src/bin/s3_functions.rs <span class="muted src-lines" data-lines="26"><span lang="en">26 lines</span><span lang="ko">26줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s3_functions.rs <span class="muted src-lines" data-lines="26">26줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 2주차 2.3 -- 함수로 나누기 (매개변수, 반환값, 문장과 식)</span>
 <span class="ln">fn add(a: i64, b: i64) -&gt; i64 {</span>
 <span class="ln">    a + b // 세미콜론이 없다: 이 식의 값이 반환값 (errors/e0308_semicolon.rs)</span>
@@ -229,7 +236,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/w02/errors/e0308_semicolon.rs">
-      <summary>errors/e0308_semicolon.rs <span class="muted src-lines" data-lines="7"><span lang="en">7 lines</span><span lang="ko">7줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>errors/e0308_semicolon.rs <span class="muted src-lines" data-lines="7">7줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// E0308: 반환할 식 끝에 세미콜론을 붙이면 문장이 되어 () 를 돌려준다.</span>
 <span class="ln">fn add(a: i64, b: i64) -&gt; i64 {</span>
 <span class="ln">    a + b;</span>
@@ -241,7 +248,7 @@
     </div>
     <div class="ex-sources" data-ex="s4_repl" hidden>
     <details class="source" open data-path="/home/student/w02/src/bin/s4_repl.rs">
-      <summary>src/bin/s4_repl.rs <span class="muted src-lines" data-lines="56"><span lang="en">56 lines</span><span lang="ko">56줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s4_repl.rs <span class="muted src-lines" data-lines="56">56줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 2주차 2.4 -- 명령 루프 완성 (loop, while, for, if / else if)</span>
 <span class="ln">use std::io::{self, Write};</span>
 <span class="ln"> </span>
@@ -301,9 +308,640 @@
     </details>
     </div>
   </section>
+    <section class="analysis" id="analysis-w02">
+      <h2>소스 분석 — 정수 오버플로와 반복자의 첫 만남</h2>
+      <div class="analysis-intro"><p>2주차 실습은 변수·타입·함수·제어 흐름이다. 이 중 소스에서 직접 읽을 수 있는 것은 셋이다. (1) 정수 타입의 범위와 <code>+</code>의 정체 — 왜 디버그 빌드는 패닉하고 릴리스 빌드는 조용히 감싸는가. (2) <code>checked_add</code>가 <code>Option</code>을 돌려주는 까닭. (3) <code>trim</code>·<code>split_whitespace</code>·<code>0..n</code> — 반복자와 참조자가 처음 등장하는 곳.</p><p>오류 E0384(<code>mut</code> 없는 변수에 대입)와 E0308(세미콜론)은 컴파일러가 만드는 것이라 표준 라이브러리 소스에는 없다.</p></div>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">1</span>
+          <h3>u8은 매크로 하나로 만들어진다: BITS = 8, MAX = 255</h3>
+          <a class="read-where" href="#src=std/core/src/num/mod.rs:581" title="소스 뷰어에서 열기"><code>std/core/src/num/mod.rs</code> 581–608 ↗</a>
+          <span class="read-syms"><a href="#sym=MAX"><code>MAX</code></a><a href="#sym=BITS"><code>BITS</code></a></span>
+        </div>
+        <div class="read-text"><p>실습 <a href="#ex=s2_add">2.2</a>의 <code>let small: u8 = "255".parse()</code>에서 쓰는 <code>u8</code>의 메서드와 상수는 581행의 <code>impl u8 {</code> 안에서 <code>uint_impl!</code> 매크로로 만들어진다. 586행 <code>BITS = 8</code>, 588행 <code>MAX = 255</code>가 u8의 범위 그 자체다. 같은 매크로가 1230행(u16), 1286행(u32)부터 u64·u128·usize 도 찍어 낸다. 2.4의 <code>for _ in 0..n</code>에서 <code>n: u32</code>도 이렇게 만들어진 타입이다.</p><p>매크로 하나로 여러 타입을 만드는 까닭은 메서드 집합이 비트 수만 다르고 같기 때문이다. 소스에서 <code>u8</code>을 찾으면 이 호출 한 곳이 나오고, 본문은 다음 항목의 매크로 안에 있다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 581–608 · 28줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/num/mod.rs" data-from="581" data-to="608"><code><span class="ln" data-n="581">impl u8 {</span>
+<span class="ln" data-n="582">    uint_impl! {</span>
+<span class="ln" data-n="583">        Self = u8,</span>
+<span class="ln" data-n="584">        ActualT = u8,</span>
+<span class="ln" data-n="585">        SignedT = i8,</span>
+<span class="ln" data-n="586">        BITS = 8,</span>
+<span class="ln" data-n="587">        BITS_MINUS_ONE = 7,</span>
+<span class="ln" data-n="588">        MAX = 255,</span>
+<span class="ln" data-n="589">        rot = 2,</span>
+<span class="ln" data-n="590">        rot_op = &quot;0x82&quot;,</span>
+<span class="ln" data-n="591">        rot_result = &quot;0xa&quot;,</span>
+<span class="ln" data-n="592">        fsh_op = &quot;0x36&quot;,</span>
+<span class="ln" data-n="593">        fshl_result = &quot;0x8&quot;,</span>
+<span class="ln" data-n="594">        fshr_result = &quot;0x8d&quot;,</span>
+<span class="ln" data-n="595">        clmul_lhs = &quot;0x12&quot;,</span>
+<span class="ln" data-n="596">        clmul_rhs = &quot;0x34&quot;,</span>
+<span class="ln" data-n="597">        clmul_result = &quot;0x28&quot;,</span>
+<span class="ln" data-n="598">        swap_op = &quot;0x12&quot;,</span>
+<span class="ln" data-n="599">        swapped = &quot;0x12&quot;,</span>
+<span class="ln" data-n="600">        reversed = &quot;0x48&quot;,</span>
+<span class="ln" data-n="601">        le_bytes = &quot;[0x12]&quot;,</span>
+<span class="ln" data-n="602">        be_bytes = &quot;[0x12]&quot;,</span>
+<span class="ln" data-n="603">        to_xe_bytes_doc = u8_xe_bytes_doc!(),</span>
+<span class="ln" data-n="604">        from_xe_bytes_doc = u8_xe_bytes_doc!(),</span>
+<span class="ln" data-n="605">        bound_condition = &quot;&quot;,</span>
+<span class="ln" data-n="606">    }</span>
+<span class="ln" data-n="607">    midpoint_impl! { u8, u16, unsigned }</span>
+<span class="ln" data-n="608">    widening_mul_impl! { u8, u16 }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">2</span>
+          <h3>MIN = 0, MAX = !0: 범위는 상수 한 줄</h3>
+          <a class="read-where" href="#src=std/core/src/num/uint_macros.rs:32" title="소스 뷰어에서 열기"><code>std/core/src/num/uint_macros.rs</code> 32–61 ↗</a>
+          <span class="read-syms"><a href="#sym=MIN"><code>MIN</code></a><a href="#sym=MAX"><code>MAX</code></a><a href="#sym=BITS"><code>BITS</code></a><a href="#sym=count_ones"><code>count_ones</code></a></span>
+        </div>
+        <div class="read-text"><p><code>uint_impl!</code> 매크로의 첫 부분이다. 40행 <code>pub const MIN: Self = 0;</code>, 51행 <code>pub const MAX: Self = !0;</code> — <code>!0</code>은 모든 비트를 1로 만든 값이고 8비트에서는 255다. 43행의 문서 주석은 최댓값을 "2의 BITS 제곱 − 1"로 적고, 48행의 예는 매크로 인자를 넣으면 <code>assert_eq!(u8::MAX, 255);</code>이 된다.</p><p>61행 <code>pub const BITS: u32 = Self::MAX.count_ones();</code>는 최댓값의 1 비트 수로 비트 수를 정한다. 실습의 <code>small + one</code>은 255 + 1 = 256이고, 이는 <code>u8::MAX</code>보다 크다. 넘친다는 말이 소스에서는 이 한 문장이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 32–61 · 30줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/num/uint_macros.rs" data-from="32" data-to="61"><code><span class="ln" data-n="32">        /// The smallest value that can be represented by this integer type.</span>
+<span class="ln" data-n="33">        ///</span>
+<span class="ln" data-n="34">        /// # Examples</span>
+<span class="ln" data-n="35">        ///</span>
+<span class="ln" data-n="36">        /// ```</span>
+<span class="ln" data-n="37">        #[doc = concat!(&quot;assert_eq!(&quot;, stringify!($SelfT), &quot;::MIN, 0);&quot;)]</span>
+<span class="ln" data-n="38">        /// ```</span>
+<span class="ln" data-n="39">        #[stable(feature = &quot;assoc_int_consts&quot;, since = &quot;1.43.0&quot;)]</span>
+<span class="ln" data-n="40">        pub const MIN: Self = 0;</span>
+<span class="ln" data-n="41"> </span>
+<span class="ln" data-n="42">        /// The largest value that can be represented by this integer type</span>
+<span class="ln" data-n="43">        #[doc = concat!(&quot;(2&lt;sup&gt;&quot;, $BITS, &quot;&lt;/sup&gt; &amp;minus; 1&quot;, $bound_condition, &quot;).&quot;)]</span>
+<span class="ln" data-n="44">        ///</span>
+<span class="ln" data-n="45">        /// # Examples</span>
+<span class="ln" data-n="46">        ///</span>
+<span class="ln" data-n="47">        /// ```</span>
+<span class="ln" data-n="48">        #[doc = concat!(&quot;assert_eq!(&quot;, stringify!($SelfT), &quot;::MAX, &quot;, stringify!($MaxV), &quot;);&quot;)]</span>
+<span class="ln" data-n="49">        /// ```</span>
+<span class="ln" data-n="50">        #[stable(feature = &quot;assoc_int_consts&quot;, since = &quot;1.43.0&quot;)]</span>
+<span class="ln" data-n="51">        pub const MAX: Self = !0;</span>
+<span class="ln" data-n="52"> </span>
+<span class="ln" data-n="53">        /// The size of this integer type in bits.</span>
+<span class="ln" data-n="54">        ///</span>
+<span class="ln" data-n="55">        /// # Examples</span>
+<span class="ln" data-n="56">        ///</span>
+<span class="ln" data-n="57">        /// ```</span>
+<span class="ln" data-n="58">        #[doc = concat!(&quot;assert_eq!(&quot;, stringify!($SelfT), &quot;::BITS, &quot;, stringify!($BITS), &quot;);&quot;)]</span>
+<span class="ln" data-n="59">        /// ```</span>
+<span class="ln" data-n="60">        #[stable(feature = &quot;int_bits_const&quot;, since = &quot;1.53.0&quot;)]</span>
+<span class="ln" data-n="61">        pub const BITS: u32 = Self::MAX.count_ones();</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">3</span>
+          <h3>+는 Add 트레이트의 메서드고, 본문은 self + other 한 줄</h3>
+          <a class="read-where" href="#src=std/core/src/ops/arith.rs:66" title="소스 뷰어에서 열기"><code>std/core/src/ops/arith.rs</code> 66–113 ↗</a>
+          <span class="read-syms"><a href="#sym=Add"><code>Add</code></a><a href="#sym=add"><code>add</code></a><a href="#sym=add_impl"><code>add_impl</code></a></span>
+        </div>
+        <div class="read-text"><p><code>small + one</code>은 <code>&lt;u8 as Add&gt;::add(small, one)</code> 호출이다. 66행 <code>#[lang = "add"]</code>, 76행 <code>pub const trait Add&lt;Rhs = Self&gt;</code>, 91행 <code>fn add(self, rhs: Rhs) -&gt; Self::Output;</code>. 94행의 <code>macro_rules! add_impl</code>이 98–105행에서 정수·실수 타입용 구현을 찍어 내는데, 본문(104행)은 그냥 <code>{ self + other }</code>이다. 113행이 그 매크로를 부르는 줄이고 <code>u8</code>과 <code>i64</code>가 둘 다 목록에 있다.</p><p>중요한 것은 103행 <code>#[rustc_inherit_overflow_checks]</code>다. 이 본문의 오버플로 검사는 표준 라이브러리를 빌드할 때 정해지는 것이 아니라 <strong>이 함수를 부르는 쪽의 빌드 설정</strong>을 따른다. 그래서 이 파일 어디에도 <code>debug_assertions</code> 분기가 없는데, 2.2의 디버그 빌드는 18행에서 패닉하고 릴리스 빌드는 <code>u8: 0</code>을 출력한다. 스위치의 정체는 컴파일러 옵션 <code>-C overflow-checks</code>이고, Cargo의 dev 프로필이 켜고 release 프로필이 끈다. 같은 릴리스 빌드라도 <code>RUSTFLAGS="-C overflow-checks=on"</code>으로 컴파일하면 패닉한다.</p><p>2.1의 <code>count += 1</code>은 같은 파일 <a href="#src=std/core/src/ops/arith.rs:782">782–799행</a>의 <code>add_assign_impl!</code>이 만든 <code>AddAssign::add_assign</code>이다(790행 <code>*self += other</code>).</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 66–113 · 48줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/ops/arith.rs" data-from="66" data-to="113"><code><span class="ln" data-n="66">#[lang = &quot;add&quot;]</span>
+<span class="ln" data-n="67">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="68">#[rustc_const_unstable(feature = &quot;const_ops&quot;, issue = &quot;143802&quot;)]</span>
+<span class="ln" data-n="69">#[rustc_on_unimplemented(</span>
+<span class="ln" data-n="70">    on(all(Self = &quot;{integer}&quot;, Rhs = &quot;{float}&quot;), message = &quot;cannot add a float to an integer&quot;,),</span>
+<span class="ln" data-n="71">    on(all(Self = &quot;{float}&quot;, Rhs = &quot;{integer}&quot;), message = &quot;cannot add an integer to a float&quot;,),</span>
+<span class="ln" data-n="72">    message = &quot;cannot add `{Rhs}` to `{Self}`&quot;,</span>
+<span class="ln" data-n="73">    label = &quot;no implementation for `{Self} + {Rhs}`&quot;</span>
+<span class="ln" data-n="74">)]</span>
+<span class="ln" data-n="75">#[doc(alias = &quot;+&quot;)]</span>
+<span class="ln" data-n="76">pub const trait Add&lt;Rhs = Self&gt; {</span>
+<span class="ln" data-n="77">    /// The resulting type after applying the `+` operator.</span>
+<span class="ln" data-n="78">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="79">    type Output;</span>
+<span class="ln" data-n="80"> </span>
+<span class="ln" data-n="81">    /// Performs the `+` operation.</span>
+<span class="ln" data-n="82">    ///</span>
+<span class="ln" data-n="83">    /// # Example</span>
+<span class="ln" data-n="84">    ///</span>
+<span class="ln" data-n="85">    /// ```</span>
+<span class="ln" data-n="86">    /// assert_eq!(12 + 1, 13);</span>
+<span class="ln" data-n="87">    /// ```</span>
+<span class="ln" data-n="88">    #[must_use = &quot;this returns the result of the operation, without modifying the original&quot;]</span>
+<span class="ln" data-n="89">    #[rustc_diagnostic_item = &quot;add&quot;]</span>
+<span class="ln" data-n="90">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="91">    fn add(self, rhs: Rhs) -&gt; Self::Output;</span>
+<span class="ln" data-n="92">}</span>
+<span class="ln" data-n="93"> </span>
+<span class="ln" data-n="94">macro_rules! add_impl {</span>
+<span class="ln" data-n="95">    ($($t:ty)*) =&gt; ($(</span>
+<span class="ln" data-n="96">        #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="97">        #[rustc_const_unstable(feature = &quot;const_ops&quot;, issue = &quot;143802&quot;)]</span>
+<span class="ln" data-n="98">        impl const Add for $t {</span>
+<span class="ln" data-n="99">            type Output = $t;</span>
+<span class="ln" data-n="100"> </span>
+<span class="ln" data-n="101">            #[inline]</span>
+<span class="ln" data-n="102">            #[track_caller]</span>
+<span class="ln" data-n="103">            #[rustc_inherit_overflow_checks]</span>
+<span class="ln" data-n="104">            fn add(self, other: $t) -&gt; $t { self + other }</span>
+<span class="ln" data-n="105">        }</span>
+<span class="ln" data-n="106"> </span>
+<span class="ln" data-n="107">        forward_ref_binop! { impl Add, add for $t, $t,</span>
+<span class="ln" data-n="108">        #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="109">        #[rustc_const_unstable(feature = &quot;const_ops&quot;, issue = &quot;143802&quot;)] }</span>
+<span class="ln" data-n="110">    )*)</span>
+<span class="ln" data-n="111">}</span>
+<span class="ln" data-n="112"> </span>
+<span class="ln" data-n="113">add_impl! { usize u8 u16 u32 u64 u128 isize i8 i16 i32 i64 i128 f16 f32 f64 f128 }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">4</span>
+          <h3>attempt to add with overflow: 컴파일러가 끼워 넣는 패닉 함수</h3>
+          <a class="read-where" href="#src=std/core/src/panicking.rs:161" title="소스 뷰어에서 열기"><code>std/core/src/panicking.rs</code> 161–215 ↗</a>
+          <span class="read-syms"><a href="#sym=panic_const"><code>panic_const</code></a><a href="#sym=panic_fmt"><code>panic_fmt</code></a></span>
+        </div>
+        <div class="read-text"><p>검사가 켜져 있을 때 컴파일러는 <code>+</code> 앞에 검사를 넣고, 넘치면 <code>panic_const_add_overflow</code>를 부른다. 그 함수는 161행의 <code>macro_rules! panic_const</code>가 만든다. 172–176행이 본체다: <code>#[lang = stringify!($lang)]</code>가 붙은 <code>pub const fn $lang() -&gt; !</code>, 본문은 <code>panic_fmt(fmt::Arguments::from_str($message))</code> 한 줄. 164행의 주석 "This is a panic called with a message that's a result of a MIR-produced Assert."가 앞 항목의 설명이다. 188행이 메시지 <code>attempt to add with overflow</code>이고, 196행에는 <code>attempt to divide by zero</code>가 있다.</p><p>170행의 <code>#[track_caller]</code>는 패닉 위치가 이 파일이 아니라 부른 줄로 찍히게 하는 것이다. 실제 출력 <code>panicked at src/bin/s2_add.rs:18:24</code>의 18행은 <code>println!("u8: {}", small + one);</code> 줄이다. 168행의 <code>inline(never), cold</code>는 거의 일어나지 않는 패닉 경로를 자주 도는 경로에서 떼어 놓으려는 것이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 161–215 · 55줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/panicking.rs" data-from="161" data-to="215"><code><span class="ln" data-n="161">macro_rules! panic_const {</span>
+<span class="ln" data-n="162">    ($($lang:ident = $message:expr,)+) =&gt; {</span>
+<span class="ln" data-n="163">        $(</span>
+<span class="ln" data-n="164">            /// This is a panic called with a message that's a result of a MIR-produced Assert.</span>
+<span class="ln" data-n="165">            //</span>
+<span class="ln" data-n="166">            // never inline unless panic=immediate-abort to avoid code</span>
+<span class="ln" data-n="167">            // bloat at the call sites as much as possible</span>
+<span class="ln" data-n="168">            #[cfg_attr(not(panic = &quot;immediate-abort&quot;), inline(never), cold)]</span>
+<span class="ln" data-n="169">            #[cfg_attr(panic = &quot;immediate-abort&quot;, inline)]</span>
+<span class="ln" data-n="170">            #[track_caller]</span>
+<span class="ln" data-n="171">            #[rustc_const_stable_indirect] // must follow stable const rules since it is exposed to stable</span>
+<span class="ln" data-n="172">            #[lang = stringify!($lang)]</span>
+<span class="ln" data-n="173">            pub const fn $lang() -&gt; ! {</span>
+<span class="ln" data-n="174">                // See the comment in `panic(&amp;'static str)` for why we use `Arguments::from_str` here.</span>
+<span class="ln" data-n="175">                panic_fmt(fmt::Arguments::from_str($message));</span>
+<span class="ln" data-n="176">            }</span>
+<span class="ln" data-n="177">        )+</span>
+<span class="ln" data-n="178">    }</span>
+<span class="ln" data-n="179">}</span>
+<span class="ln" data-n="180"> </span>
+<span class="ln" data-n="181">// Unfortunately this set of strings is replicated here and in a few places in the compiler in</span>
+<span class="ln" data-n="182">// slightly different forms. It's not clear if there's a good way to deduplicate without adding</span>
+<span class="ln" data-n="183">// special cases to the compiler (e.g., a const generic function wouldn't have a single definition</span>
+<span class="ln" data-n="184">// shared across crates, which is exactly what we want here).</span>
+<span class="ln" data-n="185">pub mod panic_const {</span>
+<span class="ln" data-n="186">    use super::*;</span>
+<span class="ln" data-n="187">    panic_const! {</span>
+<span class="ln" data-n="188">        panic_const_add_overflow = &quot;attempt to add with overflow&quot;,</span>
+<span class="ln" data-n="189">        panic_const_sub_overflow = &quot;attempt to subtract with overflow&quot;,</span>
+<span class="ln" data-n="190">        panic_const_mul_overflow = &quot;attempt to multiply with overflow&quot;,</span>
+<span class="ln" data-n="191">        panic_const_div_overflow = &quot;attempt to divide with overflow&quot;,</span>
+<span class="ln" data-n="192">        panic_const_rem_overflow = &quot;attempt to calculate the remainder with overflow&quot;,</span>
+<span class="ln" data-n="193">        panic_const_neg_overflow = &quot;attempt to negate with overflow&quot;,</span>
+<span class="ln" data-n="194">        panic_const_shr_overflow = &quot;attempt to shift right with overflow&quot;,</span>
+<span class="ln" data-n="195">        panic_const_shl_overflow = &quot;attempt to shift left with overflow&quot;,</span>
+<span class="ln" data-n="196">        panic_const_div_by_zero = &quot;attempt to divide by zero&quot;,</span>
+<span class="ln" data-n="197">        panic_const_rem_by_zero = &quot;attempt to calculate the remainder with a divisor of zero&quot;,</span>
+<span class="ln" data-n="198">        panic_const_coroutine_resumed = &quot;coroutine resumed after completion&quot;,</span>
+<span class="ln" data-n="199">        panic_const_async_fn_resumed = &quot;`async fn` resumed after completion&quot;,</span>
+<span class="ln" data-n="200">        panic_const_async_gen_fn_resumed = &quot;`async gen fn` resumed after completion&quot;,</span>
+<span class="ln" data-n="201">        panic_const_gen_fn_none = &quot;`gen fn` should just keep returning `None` after completion&quot;,</span>
+<span class="ln" data-n="202">        panic_const_coroutine_resumed_panic = &quot;coroutine resumed after panicking&quot;,</span>
+<span class="ln" data-n="203">        panic_const_async_fn_resumed_panic = &quot;`async fn` resumed after panicking&quot;,</span>
+<span class="ln" data-n="204">        panic_const_async_gen_fn_resumed_panic = &quot;`async gen fn` resumed after panicking&quot;,</span>
+<span class="ln" data-n="205">        panic_const_gen_fn_none_panic = &quot;`gen fn` should just keep returning `None` after panicking&quot;,</span>
+<span class="ln" data-n="206">    }</span>
+<span class="ln" data-n="207">    // Separated panic constants list for async drop feature</span>
+<span class="ln" data-n="208">    // (May be joined when the corresponding lang items will be in the bootstrap)</span>
+<span class="ln" data-n="209">    panic_const! {</span>
+<span class="ln" data-n="210">        panic_const_coroutine_resumed_drop = &quot;coroutine resumed after async drop&quot;,</span>
+<span class="ln" data-n="211">        panic_const_async_fn_resumed_drop = &quot;`async fn` resumed after async drop&quot;,</span>
+<span class="ln" data-n="212">        panic_const_async_gen_fn_resumed_drop = &quot;`async gen fn` resumed after async drop&quot;,</span>
+<span class="ln" data-n="213">        panic_const_gen_fn_none_drop = &quot;`gen fn` resumed after async drop&quot;,</span>
+<span class="ln" data-n="214">    }</span>
+<span class="ln" data-n="215">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">5</span>
+          <h3>overflowing_add: (감싼 값, 넘쳤는가) — 모든 덧셈의 바탕</h3>
+          <a class="read-where" href="#src=std/core/src/num/int_macros.rs:2545" title="소스 뷰어에서 열기"><code>std/core/src/num/int_macros.rs</code> 2545–2566 ↗</a>
+          <span class="read-syms"><a href="#sym=overflowing_add"><code>overflowing_add</code></a></span>
+        </div>
+        <div class="read-text"><p>2563–2566행: <code>intrinsics::add_with_overflow(self as $ActualT, rhs as $ActualT)</code>의 결과를 튜플 <code>(Self, bool)</code>로 돌려준다. 첫째가 감싼 값이고 둘째가 넘쳤는가다. 2545–2550행의 문서가 그렇게 설명하고, 둘째 예(2556행)는 매크로 인자를 넣으면 <code>assert_eq!(i64::MAX.overflowing_add(1), (i64::MIN, true));</code>이다. 2.2가 출력한 <code>wrapping: -9223372036854775808</code>이 바로 이 첫째 값이다.</p><p>다음 두 항목의 <code>checked_add</code>와 <code>strict_add</code>는 이 함수를 부르고, <code>+</code>의 검사도 같은 내장 함수로 만들어진다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2545–2566 · 22줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/num/int_macros.rs" data-from="2545" data-to="2566"><code><span class="ln" data-n="2545">        /// Calculates `self` + `rhs`.</span>
+<span class="ln" data-n="2546">        ///</span>
+<span class="ln" data-n="2547">        /// Returns a tuple of the addition along with a boolean indicating</span>
+<span class="ln" data-n="2548">        /// whether an arithmetic overflow would occur. If an overflow would have</span>
+<span class="ln" data-n="2549">        /// occurred then the wrapped value is returned (negative if overflowed</span>
+<span class="ln" data-n="2550">        /// above [`MAX`](Self::MAX), non-negative if below [`MIN`](Self::MIN)).</span>
+<span class="ln" data-n="2551">        ///</span>
+<span class="ln" data-n="2552">        /// # Examples</span>
+<span class="ln" data-n="2553">        ///</span>
+<span class="ln" data-n="2554">        /// ```</span>
+<span class="ln" data-n="2555">        #[doc = concat!(&quot;assert_eq!(5&quot;, stringify!($SelfT), &quot;.overflowing_add(2), (7, false));&quot;)]</span>
+<span class="ln" data-n="2556">        #[doc = concat!(&quot;assert_eq!(&quot;, stringify!($SelfT), &quot;::MAX.overflowing_add(1), (&quot;, stringify!($SelfT), &quot;::MIN, true));&quot;)]</span>
+<span class="ln" data-n="2557">        /// ```</span>
+<span class="ln" data-n="2558">        #[stable(feature = &quot;wrapping&quot;, since = &quot;1.7.0&quot;)]</span>
+<span class="ln" data-n="2559">        #[rustc_const_stable(feature = &quot;const_int_methods&quot;, since = &quot;1.32.0&quot;)]</span>
+<span class="ln" data-n="2560">        #[must_use = &quot;this returns the result of the operation, \</span>
+<span class="ln" data-n="2561">                      without modifying the original&quot;]</span>
+<span class="ln" data-n="2562">        #[inline(always)]</span>
+<span class="ln" data-n="2563">        pub const fn overflowing_add(self, rhs: Self) -&gt; (Self, bool) {</span>
+<span class="ln" data-n="2564">            let (a, b) = intrinsics::add_with_overflow(self as $ActualT, rhs as $ActualT);</span>
+<span class="ln" data-n="2565">            (a as Self, b)</span>
+<span class="ln" data-n="2566">        }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">6</span>
+          <h3>checked_add: 넘치면 None, 아니면 Some — match의 두 갈래</h3>
+          <a class="read-where" href="#src=std/core/src/num/int_macros.rs:577" title="소스 뷰어에서 열기"><code>std/core/src/num/int_macros.rs</code> 577–625 ↗</a>
+          <span class="read-syms"><a href="#sym=checked_add"><code>checked_add</code></a><a href="#sym=strict_add"><code>strict_add</code></a></span>
+        </div>
+        <div class="read-text"><p>591–594행이 전부다. <code>let (a, b) = self.overflowing_add(rhs);</code> 그리고 <code>if intrinsics::unlikely(b) { None } else { Some(a) }</code>. 반환 타입은 <code>Option&lt;Self&gt;</code>이고, 577–578행의 문서는 "returning None if overflow occurred"라고 적는다. 실습 2.2의 <code>match a.checked_add(b) { Some(sum) =&gt; …, None =&gt; … }</code>에서 두 갈래가 소스의 두 반환값과 정확히 대응한다. <code>Option</code> 자체는 <a href="../w05/index.html#analysis-w05">5주차 소스 분석</a>에서 자세히 읽는다.</p><p>같은 발췌의 <code>strict_add</code>(622–625행)는 세 번째 태도다. 넘치면 <code>imp::overflow_panic::add()</code>를 부른다. 603행의 문서 "This function will always panic on overflow, regardless of whether overflow checks are enabled."가 <code>+</code>와 다른 점이고, 616행에서 보듯 1.91.0에 안정화되었다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 577–625 · 49줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/num/int_macros.rs" data-from="577" data-to="625"><code><span class="ln" data-n="577">        /// Checked integer addition. Computes `self + rhs`, returning `None`</span>
+<span class="ln" data-n="578">        /// if overflow occurred.</span>
+<span class="ln" data-n="579">        ///</span>
+<span class="ln" data-n="580">        /// # Examples</span>
+<span class="ln" data-n="581">        ///</span>
+<span class="ln" data-n="582">        /// ```</span>
+<span class="ln" data-n="583">        #[doc = concat!(&quot;assert_eq!((&quot;, stringify!($SelfT), &quot;::MAX - 2).checked_add(1), Some(&quot;, stringify!($SelfT), &quot;::MAX - 1));&quot;)]</span>
+<span class="ln" data-n="584">        #[doc = concat!(&quot;assert_eq!((&quot;, stringify!($SelfT), &quot;::MAX - 2).checked_add(3), None);&quot;)]</span>
+<span class="ln" data-n="585">        /// ```</span>
+<span class="ln" data-n="586">        #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="587">        #[rustc_const_stable(feature = &quot;const_checked_int_methods&quot;, since = &quot;1.47.0&quot;)]</span>
+<span class="ln" data-n="588">        #[must_use = &quot;this returns the result of the operation, \</span>
+<span class="ln" data-n="589">                      without modifying the original&quot;]</span>
+<span class="ln" data-n="590">        #[inline]</span>
+<span class="ln" data-n="591">        pub const fn checked_add(self, rhs: Self) -&gt; Option&lt;Self&gt; {</span>
+<span class="ln" data-n="592">            let (a, b) = self.overflowing_add(rhs);</span>
+<span class="ln" data-n="593">            if intrinsics::unlikely(b) { None } else { Some(a) }</span>
+<span class="ln" data-n="594">        }</span>
+<span class="ln" data-n="595"> </span>
+<span class="ln" data-n="596">        /// Strict integer addition. Computes `self + rhs`, panicking</span>
+<span class="ln" data-n="597">        /// if overflow occurred.</span>
+<span class="ln" data-n="598">        ///</span>
+<span class="ln" data-n="599">        /// # Panics</span>
+<span class="ln" data-n="600">        ///</span>
+<span class="ln" data-n="601">        /// ## Overflow behavior</span>
+<span class="ln" data-n="602">        ///</span>
+<span class="ln" data-n="603">        /// This function will always panic on overflow, regardless of whether overflow checks are enabled.</span>
+<span class="ln" data-n="604">        ///</span>
+<span class="ln" data-n="605">        /// # Examples</span>
+<span class="ln" data-n="606">        ///</span>
+<span class="ln" data-n="607">        /// ```</span>
+<span class="ln" data-n="608">        #[doc = concat!(&quot;assert_eq!((&quot;, stringify!($SelfT), &quot;::MAX - 2).strict_add(1), &quot;, stringify!($SelfT), &quot;::MAX - 1);&quot;)]</span>
+<span class="ln" data-n="609">        /// ```</span>
+<span class="ln" data-n="610">        ///</span>
+<span class="ln" data-n="611">        /// The following panics because of overflow:</span>
+<span class="ln" data-n="612">        ///</span>
+<span class="ln" data-n="613">        /// ```should_panic</span>
+<span class="ln" data-n="614">        #[doc = concat!(&quot;let _ = (&quot;, stringify!($SelfT), &quot;::MAX - 2).strict_add(3);&quot;)]</span>
+<span class="ln" data-n="615">        /// ```</span>
+<span class="ln" data-n="616">        #[stable(feature = &quot;strict_overflow_ops&quot;, since = &quot;1.91.0&quot;)]</span>
+<span class="ln" data-n="617">        #[rustc_const_stable(feature = &quot;strict_overflow_ops&quot;, since = &quot;1.91.0&quot;)]</span>
+<span class="ln" data-n="618">        #[must_use = &quot;this returns the result of the operation, \</span>
+<span class="ln" data-n="619">                      without modifying the original&quot;]</span>
+<span class="ln" data-n="620">        #[inline]</span>
+<span class="ln" data-n="621">        #[track_caller]</span>
+<span class="ln" data-n="622">        pub const fn strict_add(self, rhs: Self) -&gt; Self {</span>
+<span class="ln" data-n="623">            let (a, b) = self.overflowing_add(rhs);</span>
+<span class="ln" data-n="624">            if b { imp::overflow_panic::add() } else { a }</span>
+<span class="ln" data-n="625">        }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">7</span>
+          <h3>wrapping_add: 넘치면 반대쪽 끝으로 돌아간다</h3>
+          <a class="read-where" href="#src=std/core/src/num/int_macros.rs:2151" title="소스 뷰어에서 열기"><code>std/core/src/num/int_macros.rs</code> 2151–2167 ↗</a>
+          <span class="read-syms"><a href="#sym=wrapping_add"><code>wrapping_add</code></a></span>
+        </div>
+        <div class="read-text"><p>2165–2167행은 <code>intrinsics::wrapping_add(self, rhs)</code> 한 줄이다. 2151–2152행의 문서 "Wrapping (modular) addition. Computes self + rhs, wrapping around at the boundary of the type."이 뜻을 전부 말한다. 2158행의 예는 매크로 인자를 넣으면 <code>assert_eq!(i64::MAX.wrapping_add(2), i64::MIN + 1);</code>이다. 최댓값에서 2를 더하면 최솟값 쪽으로 돌아간다는 뜻이다.</p><p>검사를 끈 빌드의 <code>small + one</code>은 사실상 이 함수와 같다(앞의 <code>Add</code> 항목). 그래서 2.2의 릴리스 빌드는 <code>u8: 0</code>을 출력한다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2151–2167 · 17줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/num/int_macros.rs" data-from="2151" data-to="2167"><code><span class="ln" data-n="2151">        /// Wrapping (modular) addition. Computes `self + rhs`, wrapping around at the</span>
+<span class="ln" data-n="2152">        /// boundary of the type.</span>
+<span class="ln" data-n="2153">        ///</span>
+<span class="ln" data-n="2154">        /// # Examples</span>
+<span class="ln" data-n="2155">        ///</span>
+<span class="ln" data-n="2156">        /// ```</span>
+<span class="ln" data-n="2157">        #[doc = concat!(&quot;assert_eq!(100&quot;, stringify!($SelfT), &quot;.wrapping_add(27), 127);&quot;)]</span>
+<span class="ln" data-n="2158">        #[doc = concat!(&quot;assert_eq!(&quot;, stringify!($SelfT), &quot;::MAX.wrapping_add(2), &quot;, stringify!($SelfT), &quot;::MIN + 1);&quot;)]</span>
+<span class="ln" data-n="2159">        /// ```</span>
+<span class="ln" data-n="2160">        #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="2161">        #[rustc_const_stable(feature = &quot;const_int_methods&quot;, since = &quot;1.32.0&quot;)]</span>
+<span class="ln" data-n="2162">        #[must_use = &quot;this returns the result of the operation, \</span>
+<span class="ln" data-n="2163">                      without modifying the original&quot;]</span>
+<span class="ln" data-n="2164">        #[inline(always)]</span>
+<span class="ln" data-n="2165">        pub const fn wrapping_add(self, rhs: Self) -&gt; Self {</span>
+<span class="ln" data-n="2166">            intrinsics::wrapping_add(self, rhs)</span>
+<span class="ln" data-n="2167">        }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">8</span>
+          <h3>overflow_panic::add — num 모듈 안에서만 보이는 패닉 함수</h3>
+          <a class="read-where" href="#src=std/core/src/num/imp/overflow_panic.rs:1" title="소스 뷰어에서 열기"><code>std/core/src/num/imp/overflow_panic.rs</code> 1–33 ↗</a>
+          <span class="read-syms"><a href="#sym=add"><code>add</code></a><a href="#sym=sub"><code>sub</code></a><a href="#sym=mul"><code>mul</code></a></span>
+        </div>
+        <div class="read-text"><p><code>strict_add</code>가 부르는 함수다. 5–9행: <code>#[cold]</code> <code>#[track_caller]</code> <code>pub(in crate::num) const fn add() -&gt; !</code>, 본문은 <code>panic!("attempt to add with overflow")</code>이다. 반환 타입 <code>!</code>은 절대 돌아오지 않는다는 뜻이다. <code>pub(in crate::num)</code>은 <code>num</code> 모듈 안에서만 부를 수 있다는 뜻이고, 6주차에 배우는 "기본은 비공개"의 예다. 아래로 <code>sub</code>(13행)·<code>mul</code>(19행)·<code>div</code>(25행)가 같은 꼴로 이어진다.</p><p>메시지는 <code>panic_const</code>의 것(panicking.rs 188행)과 같은 문장이다. 그 파일 181–184행의 주석이 그 이유를 적는다: 이 문자열들은 컴파일러의 여러 곳에 조금씩 다른 모양으로 복제되어 있다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1–33 · 33줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/num/imp/overflow_panic.rs" data-from="1" data-to="33"><code><span class="ln" data-n="1">//! Functions for panicking on overflow.</span>
+<span class="ln" data-n="2">//!</span>
+<span class="ln" data-n="3">//! In particular, these are used by the `strict_` methods on integers.</span>
+<span class="ln" data-n="4"> </span>
+<span class="ln" data-n="5">#[cold]</span>
+<span class="ln" data-n="6">#[track_caller]</span>
+<span class="ln" data-n="7">pub(in crate::num) const fn add() -&gt; ! {</span>
+<span class="ln" data-n="8">    panic!(&quot;attempt to add with overflow&quot;)</span>
+<span class="ln" data-n="9">}</span>
+<span class="ln" data-n="10"> </span>
+<span class="ln" data-n="11">#[cold]</span>
+<span class="ln" data-n="12">#[track_caller]</span>
+<span class="ln" data-n="13">pub(in crate::num) const fn sub() -&gt; ! {</span>
+<span class="ln" data-n="14">    panic!(&quot;attempt to subtract with overflow&quot;)</span>
+<span class="ln" data-n="15">}</span>
+<span class="ln" data-n="16"> </span>
+<span class="ln" data-n="17">#[cold]</span>
+<span class="ln" data-n="18">#[track_caller]</span>
+<span class="ln" data-n="19">pub(in crate::num) const fn mul() -&gt; ! {</span>
+<span class="ln" data-n="20">    panic!(&quot;attempt to multiply with overflow&quot;)</span>
+<span class="ln" data-n="21">}</span>
+<span class="ln" data-n="22"> </span>
+<span class="ln" data-n="23">#[cold]</span>
+<span class="ln" data-n="24">#[track_caller]</span>
+<span class="ln" data-n="25">pub(in crate::num) const fn div() -&gt; ! {</span>
+<span class="ln" data-n="26">    panic!(&quot;attempt to divide with overflow&quot;)</span>
+<span class="ln" data-n="27">}</span>
+<span class="ln" data-n="28"> </span>
+<span class="ln" data-n="29">#[cold]</span>
+<span class="ln" data-n="30">#[track_caller]</span>
+<span class="ln" data-n="31">pub(in crate::num) const fn rem() -&gt; ! {</span>
+<span class="ln" data-n="32">    panic!(&quot;attempt to calculate the remainder with overflow&quot;)</span>
+<span class="ln" data-n="33">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">9</span>
+          <h3>trim: 복사하지 않고 원본의 안쪽을 가리킨다</h3>
+          <a class="read-where" href="#src=std/core/src/str/mod.rs:2154" title="소스 뷰어에서 열기"><code>std/core/src/str/mod.rs</code> 2154–2173 ↗</a>
+          <span class="read-syms"><a href="#sym=trim"><code>trim</code></a><a href="#sym=trim_matches"><code>trim_matches</code></a></span>
+        </div>
+        <div class="read-text"><p>2.1의 <code>let line = line.trim();</code>("  help  "가 "help"로)와 2.4의 <code>let line = line.trim();</code>가 부르는 메서드다. 2171–2173행: <code>pub fn trim(&amp;self) -&gt; &amp;str</code>, 본문은 <code>self.trim_matches(char::is_whitespace)</code>이다. 2156–2157행의 문서대로 공백이란 유니코드의 White_Space이고 줄바꿈을 포함한다.</p><p>반환 타입이 <code>&amp;str</code>이다. 새 <code>String</code>을 만드는 것이 아니라 원본에서 빌린 슬라이스라는 뜻이다. 그래서 섀도잉한 뒤의 <code>line</code>은 이름은 같지만 타입이 <code>String</code>에서 <code>&amp;str</code>로 바뀐다. 어떻게 원본의 일부만 가리킬 수 있는지는 다음 항목에, 왜 그것이 안전한지는 <a href="../w04/index.html#analysis-w04">4주차 소스 분석</a>에 나온다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2154–2173 · 20줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/mod.rs" data-from="2154" data-to="2173"><code><span class="ln" data-n="2154">    /// Returns a string slice with leading and trailing whitespace removed.</span>
+<span class="ln" data-n="2155">    ///</span>
+<span class="ln" data-n="2156">    /// 'Whitespace' is defined according to the terms of the Unicode Derived</span>
+<span class="ln" data-n="2157">    /// Core Property `White_Space`, which includes newlines.</span>
+<span class="ln" data-n="2158">    ///</span>
+<span class="ln" data-n="2159">    /// # Examples</span>
+<span class="ln" data-n="2160">    ///</span>
+<span class="ln" data-n="2161">    /// ```</span>
+<span class="ln" data-n="2162">    /// let s = &quot;\n Hello\tworld\t\n&quot;;</span>
+<span class="ln" data-n="2163">    ///</span>
+<span class="ln" data-n="2164">    /// assert_eq!(&quot;Hello\tworld&quot;, s.trim());</span>
+<span class="ln" data-n="2165">    /// ```</span>
+<span class="ln" data-n="2166">    #[inline]</span>
+<span class="ln" data-n="2167">    #[must_use = &quot;this returns the trimmed string as a slice, \</span>
+<span class="ln" data-n="2168">                  without modifying the original&quot;]</span>
+<span class="ln" data-n="2169">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="2170">    #[rustc_diagnostic_item = &quot;str_trim&quot;]</span>
+<span class="ln" data-n="2171">    pub fn trim(&amp;self) -&gt; &amp;str {</span>
+<span class="ln" data-n="2172">        self.trim_matches(char::is_whitespace)</span>
+<span class="ln" data-n="2173">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">10</span>
+          <h3>trim_matches: 앞과 뒤에서 처음으로 아닌 글자를 찾아 그 사이를 잘라 낸다</h3>
+          <a class="read-where" href="#src=std/core/src/str/mod.rs:2362" title="소스 뷰어에서 열기"><code>std/core/src/str/mod.rs</code> 2362–2379 ↗</a>
+          <span class="read-syms"><a href="#sym=trim_matches"><code>trim_matches</code></a><a href="#sym=next_reject"><code>next_reject</code></a><a href="#sym=next_reject_back"><code>next_reject_back</code></a></span>
+        </div>
+        <div class="read-text"><p>2368행 <code>let mut matcher = pat.into_searcher(self);</code>로 검색기를 만든다. 2369–2373행은 <code>matcher.next_reject()</code>로 앞쪽에서 처음으로 패턴에 맞지 <em>않는</em> 위치 <code>(a, b)</code>를 찾아 <code>i</code>로 삼고, 2374–2376행은 <code>next_reject_back()</code>으로 뒤쪽에서 같은 일을 해 <code>j</code>를 정한다. 2378행 <code>unsafe { self.get_unchecked(i..j) }</code>가 <code>i..j</code> 부분 슬라이스를 돌려준다. 원소를 하나도 옮기지 않는다.</p><p>2.4에서 입력 줄 <code>"add 2 40\n"</code>에 <code>trim()</code>을 하면 줄 끝의 줄바꿈이 이 경계 계산으로 떨어져 나간다. <code>unsafe</code>는 <code>Searcher</code>가 글자 경계에 맞는 인덱스만 돌려준다는 사실(2377행 주석)에 의존한다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2362–2379 · 18줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/mod.rs" data-from="2362" data-to="2379"><code><span class="ln" data-n="2362">    pub fn trim_matches&lt;P: Pattern&gt;(&amp;self, pat: P) -&gt; &amp;str</span>
+<span class="ln" data-n="2363">    where</span>
+<span class="ln" data-n="2364">        for&lt;'a&gt; P::Searcher&lt;'a&gt;: DoubleEndedSearcher&lt;'a&gt;,</span>
+<span class="ln" data-n="2365">    {</span>
+<span class="ln" data-n="2366">        let mut i = 0;</span>
+<span class="ln" data-n="2367">        let mut j = 0;</span>
+<span class="ln" data-n="2368">        let mut matcher = pat.into_searcher(self);</span>
+<span class="ln" data-n="2369">        if let Some((a, b)) = matcher.next_reject() {</span>
+<span class="ln" data-n="2370">            i = a;</span>
+<span class="ln" data-n="2371">            j = b; // Remember earliest known match, correct it below if</span>
+<span class="ln" data-n="2372">            // last match is different</span>
+<span class="ln" data-n="2373">        }</span>
+<span class="ln" data-n="2374">        if let Some((_, b)) = matcher.next_reject_back() {</span>
+<span class="ln" data-n="2375">            j = b;</span>
+<span class="ln" data-n="2376">        }</span>
+<span class="ln" data-n="2377">        // SAFETY: `Searcher` is known to return valid indices.</span>
+<span class="ln" data-n="2378">        unsafe { self.get_unchecked(i..j) }</span>
+<span class="ln" data-n="2379">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">11</span>
+          <h3>split_whitespace: Split 반복자에 Filter를 겹친 것</h3>
+          <a class="read-where" href="#src=std/core/src/str/mod.rs:1190" title="소스 뷰어에서 열기"><code>std/core/src/str/mod.rs</code> 1190–1197 ↗</a>
+          <span class="read-syms"><a href="#sym=split_whitespace"><code>split_whitespace</code></a><a href="#sym=IsWhitespace"><code>IsWhitespace</code></a><a href="#sym=IsNotEmpty"><code>IsNotEmpty</code></a></span>
+        </div>
+        <div class="read-text"><p>2.4의 <code>line.split_whitespace()</code>가 부르는 함수다. 본문(1195–1197행)은 구조체 하나를 만든다: <code>SplitWhitespace { inner: self.split(IsWhitespace).filter(IsNotEmpty) }</code>. <code>IsWhitespace</code>는 <a href="#src=std/core/src/str/mod.rs:3213">3213–3216행</a>에서 <code>c.is_whitespace()</code>이고, <code>IsNotEmpty</code>는 3223–3226행에서 <code>!s.is_empty()</code>다. 공백마다 자른 뒤 빈 조각을 버린다는 뜻이다. 그래서 <code>"add  2 40"</code>처럼 공백이 여러 개여도 <code>["add", "2", "40"]</code>이 나온다.</p><p>반환 타입 <code>SplitWhitespace&lt;'_&gt;</code>의 <code>'_</code>는 원본 줄에서 빌렸다는 표시다. 조각 하나하나가 원본 <code>String</code> 안의 슬라이스다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1190–1197 · 8줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/mod.rs" data-from="1190" data-to="1197"><code><span class="ln" data-n="1190">    #[must_use = &quot;this returns the split string as an iterator, \</span>
+<span class="ln" data-n="1191">                  without modifying the original&quot;]</span>
+<span class="ln" data-n="1192">    #[stable(feature = &quot;split_whitespace&quot;, since = &quot;1.1.0&quot;)]</span>
+<span class="ln" data-n="1193">    #[rustc_diagnostic_item = &quot;str_split_whitespace&quot;]</span>
+<span class="ln" data-n="1194">    #[inline]</span>
+<span class="ln" data-n="1195">    pub fn split_whitespace(&amp;self) -&gt; SplitWhitespace&lt;'_&gt; {</span>
+<span class="ln" data-n="1196">        SplitWhitespace { inner: self.split(IsWhitespace).filter(IsNotEmpty) }</span>
+<span class="ln" data-n="1197">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">12</span>
+          <h3>SplitWhitespace::next — 반복자는 next() 하나가 전부다</h3>
+          <a class="read-where" href="#src=std/core/src/str/iter.rs:1298" title="소스 뷰어에서 열기"><code>std/core/src/str/iter.rs</code> 1298–1316 ↗</a>
+          <span class="read-syms"><a href="#sym=SplitWhitespace"><code>SplitWhitespace</code></a><a href="#sym=next"><code>next</code></a><a href="#sym=size_hint"><code>size_hint</code></a></span>
+        </div>
+        <div class="read-text"><p>구조체 정의(<a href="#src=std/core/src/str/iter.rs:1268">1268–1270행</a>)는 필드 하나다: <code>inner: Filter&lt;Split&lt;'a, IsWhitespace&gt;, IsNotEmpty&gt;</code>. 앞 항목의 겹침이 그대로 타입에 보인다.</p><p>1299행 <code>impl&lt;'a&gt; Iterator for SplitWhitespace&lt;'a&gt;</code>, 1300행 <code>type Item = &amp;'a str;</code>, 1303–1305행 <code>fn next(&amp;mut self) -&gt; Option&lt;&amp;'a str&gt; { self.inner.next() }</code>. 2.4의 <code>words.next()</code>가 부르는 메서드가 이 <code>next</code> 하나이고, <code>for word in line.split_whitespace()</code>를 쓰면 루프가 매번 이것을 부른다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1298–1316 · 19줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/iter.rs" data-from="1298" data-to="1316"><code><span class="ln" data-n="1298">#[stable(feature = &quot;split_whitespace&quot;, since = &quot;1.1.0&quot;)]</span>
+<span class="ln" data-n="1299">impl&lt;'a&gt; Iterator for SplitWhitespace&lt;'a&gt; {</span>
+<span class="ln" data-n="1300">    type Item = &amp;'a str;</span>
+<span class="ln" data-n="1301"> </span>
+<span class="ln" data-n="1302">    #[inline]</span>
+<span class="ln" data-n="1303">    fn next(&amp;mut self) -&gt; Option&lt;&amp;'a str&gt; {</span>
+<span class="ln" data-n="1304">        self.inner.next()</span>
+<span class="ln" data-n="1305">    }</span>
+<span class="ln" data-n="1306"> </span>
+<span class="ln" data-n="1307">    #[inline]</span>
+<span class="ln" data-n="1308">    fn size_hint(&amp;self) -&gt; (usize, Option&lt;usize&gt;) {</span>
+<span class="ln" data-n="1309">        self.inner.size_hint()</span>
+<span class="ln" data-n="1310">    }</span>
+<span class="ln" data-n="1311"> </span>
+<span class="ln" data-n="1312">    #[inline]</span>
+<span class="ln" data-n="1313">    fn last(mut self) -&gt; Option&lt;&amp;'a str&gt; {</span>
+<span class="ln" data-n="1314">        self.next_back()</span>
+<span class="ln" data-n="1315">    }</span>
+<span class="ln" data-n="1316">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">13</span>
+          <h3>Iterator 트레이트: next() -&gt; Option&lt;Self::Item&gt;</h3>
+          <a class="read-where" href="#src=std/core/src/iter/traits/iterator.rs:42" title="소스 뷰어에서 열기"><code>std/core/src/iter/traits/iterator.rs</code> 42–78 ↗</a>
+          <span class="read-syms"><a href="#sym=Iterator"><code>Iterator</code></a><a href="#sym=next"><code>next</code></a></span>
+        </div>
+        <div class="read-text"><p>42행 <code>pub const trait Iterator</code> — 1.97.1의 core는 트레이트를 <code>const trait</code>으로 선언한다. 46행 <code>type Item;</code>이 원소 타입이고, 76–78행 <code>#[lang = "next"]</code> <code>fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;</code>이 반복자가 구현해야 하는 유일한 메서드다. 48–50행의 문서: "Advances the iterator and returns the next value. Returns None when iteration is finished."</p><p>반복이 끝났음을 알리는 방법이 반환 타입 안에 있다. 특별한 예외도, 끝을 뜻하는 값도 없다. <code>None</code>이 끝이다. 이것이 5주차에 <code>Option</code>이 등장하는 첫 자리다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 42–78 · 37줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/iter/traits/iterator.rs" data-from="42" data-to="78"><code><span class="ln" data-n="42">pub const trait Iterator {</span>
+<span class="ln" data-n="43">    /// The type of the elements being iterated over.</span>
+<span class="ln" data-n="44">    #[rustc_diagnostic_item = &quot;IteratorItem&quot;]</span>
+<span class="ln" data-n="45">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="46">    type Item;</span>
+<span class="ln" data-n="47"> </span>
+<span class="ln" data-n="48">    /// Advances the iterator and returns the next value.</span>
+<span class="ln" data-n="49">    ///</span>
+<span class="ln" data-n="50">    /// Returns [`None`] when iteration is finished. Individual iterator</span>
+<span class="ln" data-n="51">    /// implementations may choose to resume iteration, and so calling `next()`</span>
+<span class="ln" data-n="52">    /// again may or may not eventually start returning [`Some(Item)`] again at some</span>
+<span class="ln" data-n="53">    /// point.</span>
+<span class="ln" data-n="54">    ///</span>
+<span class="ln" data-n="55">    /// [`Some(Item)`]: Some</span>
+<span class="ln" data-n="56">    ///</span>
+<span class="ln" data-n="57">    /// # Examples</span>
+<span class="ln" data-n="58">    ///</span>
+<span class="ln" data-n="59">    /// ```</span>
+<span class="ln" data-n="60">    /// let a = [1, 2, 3];</span>
+<span class="ln" data-n="61">    ///</span>
+<span class="ln" data-n="62">    /// let mut iter = a.into_iter();</span>
+<span class="ln" data-n="63">    ///</span>
+<span class="ln" data-n="64">    /// // A call to next() returns the next value...</span>
+<span class="ln" data-n="65">    /// assert_eq!(Some(1), iter.next());</span>
+<span class="ln" data-n="66">    /// assert_eq!(Some(2), iter.next());</span>
+<span class="ln" data-n="67">    /// assert_eq!(Some(3), iter.next());</span>
+<span class="ln" data-n="68">    ///</span>
+<span class="ln" data-n="69">    /// // ... and then None once it's over.</span>
+<span class="ln" data-n="70">    /// assert_eq!(None, iter.next());</span>
+<span class="ln" data-n="71">    ///</span>
+<span class="ln" data-n="72">    /// // More calls may or may not return `None`. Here, they always will.</span>
+<span class="ln" data-n="73">    /// assert_eq!(None, iter.next());</span>
+<span class="ln" data-n="74">    /// assert_eq!(None, iter.next());</span>
+<span class="ln" data-n="75">    /// ```</span>
+<span class="ln" data-n="76">    #[lang = &quot;next&quot;]</span>
+<span class="ln" data-n="77">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="78">    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">14</span>
+          <h3>words.next().unwrap_or(&quot;&quot;): None에는 기본값</h3>
+          <a class="read-where" href="#src=std/core/src/option.rs:1017" title="소스 뷰어에서 열기"><code>std/core/src/option.rs</code> 1017–1043 ↗</a>
+          <span class="read-syms"><a href="#sym=unwrap_or"><code>unwrap_or</code></a><a href="#sym=unwrap_or_else"><code>unwrap_or_else</code></a></span>
+        </div>
+        <div class="read-text"><p>1035–1043행이 전부다. <code>match self { Some(x) =&gt; x, None =&gt; default }</code>. 2.4의 <code>let name = words.next().unwrap_or("");</code>는 단어가 더 없으면 빈 문자열을 쓰라는 뜻이고, 이 <code>match</code>가 그 뜻을 그대로 적은 것이다.</p><p>1019–1021행의 문서는 주의를 하나 준다. <code>unwrap_or</code>의 인자는 항상 먼저 계산되고(eagerly evaluated), 함수 호출 결과를 넘긴다면 계산을 미루는 <code>unwrap_or_else</code>를 쓰라고 한다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1017–1043 · 27줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/option.rs" data-from="1017" data-to="1043"><code><span class="ln" data-n="1017">    /// Returns the contained [`Some`] value or a provided default.</span>
+<span class="ln" data-n="1018">    ///</span>
+<span class="ln" data-n="1019">    /// Arguments passed to `unwrap_or` are eagerly evaluated; if you are passing</span>
+<span class="ln" data-n="1020">    /// the result of a function call, it is recommended to use [`unwrap_or_else`],</span>
+<span class="ln" data-n="1021">    /// which is lazily evaluated.</span>
+<span class="ln" data-n="1022">    ///</span>
+<span class="ln" data-n="1023">    /// [`unwrap_or_else`]: Option::unwrap_or_else</span>
+<span class="ln" data-n="1024">    ///</span>
+<span class="ln" data-n="1025">    /// # Examples</span>
+<span class="ln" data-n="1026">    ///</span>
+<span class="ln" data-n="1027">    /// ```</span>
+<span class="ln" data-n="1028">    /// assert_eq!(Some(&quot;car&quot;).unwrap_or(&quot;bike&quot;), &quot;car&quot;);</span>
+<span class="ln" data-n="1029">    /// assert_eq!(None.unwrap_or(&quot;bike&quot;), &quot;bike&quot;);</span>
+<span class="ln" data-n="1030">    /// ```</span>
+<span class="ln" data-n="1031">    #[inline]</span>
+<span class="ln" data-n="1032">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="1033">    #[rustc_allow_const_fn_unstable(const_precise_live_drops)]</span>
+<span class="ln" data-n="1034">    #[rustc_const_unstable(feature = &quot;const_option_ops&quot;, issue = &quot;143956&quot;)]</span>
+<span class="ln" data-n="1035">    pub const fn unwrap_or(self, default: T) -&gt; T</span>
+<span class="ln" data-n="1036">    where</span>
+<span class="ln" data-n="1037">        T: [const] Destruct,</span>
+<span class="ln" data-n="1038">    {</span>
+<span class="ln" data-n="1039">        match self {</span>
+<span class="ln" data-n="1040">            Some(x) =&gt; x,</span>
+<span class="ln" data-n="1041">            None =&gt; default,</span>
+<span class="ln" data-n="1042">        }</span>
+<span class="ln" data-n="1043">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">15</span>
+          <h3>0..n은 Range&lt;u32&gt; 구조체다</h3>
+          <a class="read-where" href="#src=std/core/src/ops/range.rs:77" title="소스 뷰어에서 열기"><code>std/core/src/ops/range.rs</code> 77–89 ↗</a>
+          <span class="read-syms"><a href="#sym=Range"><code>Range</code></a></span>
+        </div>
+        <div class="read-text"><p>2.4의 <code>for _ in 0..n</code>에서 <code>0..n</code>은 값 하나다. 77행 <code>#[lang = "Range"]</code>, 82–89행 <code>pub struct Range&lt;Idx&gt; { pub start: Idx, pub end: Idx }</code>. <code>n: u32</code>이므로 <code>Range&lt;u32&gt; { start: 0, end: n }</code>이다. 85행·88행의 주석대로 <code>start</code>는 포함, <code>end</code>는 제외이다.</p><p>범위는 순회용만이 아니다. <a href="#src=std/core/src/ops/range.rs:70">70–75행</a>의 예처럼 <code>arr[1..3]</code>의 인덱스로도 쓰이는데, 그 일은 4주차의 슬라이스에서 본다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 77–89 · 13줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/ops/range.rs" data-from="77" data-to="89"><code><span class="ln" data-n="77">#[lang = &quot;Range&quot;]</span>
+<span class="ln" data-n="78">#[doc(alias = &quot;..&quot;)]</span>
+<span class="ln" data-n="79">#[derive(Eq, Hash)]</span>
+<span class="ln" data-n="80">#[derive_const(Clone, Default, PartialEq)] // not Copy -- see #27186</span>
+<span class="ln" data-n="81">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="82">pub struct Range&lt;Idx&gt; {</span>
+<span class="ln" data-n="83">    /// The lower bound of the range (inclusive).</span>
+<span class="ln" data-n="84">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="85">    pub start: Idx,</span>
+<span class="ln" data-n="86">    /// The upper bound of the range (exclusive).</span>
+<span class="ln" data-n="87">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="88">    pub end: Idx,</span>
+<span class="ln" data-n="89">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">16</span>
+          <h3>Range::next: start가 end보다 작으면 값을 주고 start를 하나 늘린다</h3>
+          <a class="read-where" href="#src=std/core/src/iter/range.rs:897" title="소스 뷰어에서 열기"><code>std/core/src/iter/range.rs</code> 897–908 ↗</a>
+          <span class="read-syms"><a href="#sym=spec_next"><code>spec_next</code></a><a href="#sym=Step"><code>Step</code></a></span>
+        </div>
+        <div class="read-text"><p>897행 <code>impl&lt;T: TrustedStep&gt; RangeIteratorImpl for ops::Range&lt;T&gt;</code>의 <code>spec_next</code>다. 900행 <code>if self.start &lt; self.end</code>이면 901행에서 <code>old</code>를 저장하고 903행에서 <code>self.start</code>를 하나 앞으로 옮긴 뒤 904행 <code>Some(old)</code>을 돌려준다. 아니면 906행 <code>None</code>. <code>impl&lt;A: Step&gt; Iterator for ops::Range&lt;A&gt;</code>(<a href="#src=std/core/src/iter/range.rs:979">979–986행</a>)의 <code>next</code>가 이 함수를 부른다.</p><p>앞의 두 항목(<code>Iterator::next</code>, <code>Range</code>)을 여기서 합치면 <code>for</code> 루프가 된다. 0부터 n−1까지 <code>Some</code>을 n 번 돌려주고 <code>start == end</code>가 되면 <code>None</code>을 돌려주어 루프가 끝난다. 2.4의 <code>repeat 3 hi</code>가 <code>hi</code>를 세 번 찍는 까닭이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 897–908 · 12줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/iter/range.rs" data-from="897" data-to="908"><code><span class="ln" data-n="897">impl&lt;T: TrustedStep&gt; RangeIteratorImpl for ops::Range&lt;T&gt; {</span>
+<span class="ln" data-n="898">    #[inline]</span>
+<span class="ln" data-n="899">    fn spec_next(&amp;mut self) -&gt; Option&lt;T&gt; {</span>
+<span class="ln" data-n="900">        if self.start &lt; self.end {</span>
+<span class="ln" data-n="901">            let old = self.start;</span>
+<span class="ln" data-n="902">            // SAFETY: just checked precondition</span>
+<span class="ln" data-n="903">            self.start = unsafe { Step::forward_unchecked(old, 1) };</span>
+<span class="ln" data-n="904">            Some(old)</span>
+<span class="ln" data-n="905">        } else {</span>
+<span class="ln" data-n="906">            None</span>
+<span class="ln" data-n="907">        }</span>
+<span class="ln" data-n="908">    }</span></code></pre>
+        </details>
+      </article>
+    </section>
     <article class="notes" id="notes-w02">
       <h2 class="notes-title">2주차 Session 2 · minikv의 첫 명령 루프</h2>
-
 <h2>이론과 실습의 연결</h2>
 <table>
 <thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
@@ -332,9 +970,26 @@
 <p><code>src/bin/</code> 아래의 파일 하나가 실행 파일 하나입니다. <code>errors/</code>의 파일은 패키지에 속하지 않아 <code>cargo build</code>를 깨뜨리지 않습니다.</p>
 <h2>다음 주로 이어지는 질문</h2>
 <p>2.4의 명령 루프에서 입력한 줄들을 <code>Vec&lt;String&gt;</code>에 모아 <code>history</code> 명령을 만들려면 무엇이 문제일까요? 줄을 벡터에 넣은 뒤에도 그 줄을 계속 쓸 수 있을까요?</p>
-
     </article>
   </div>
+  <div id="code-modal" hidden>
+    <div class="code-win" role="dialog" aria-modal="true" aria-label="소스 뷰어">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="code-title">src/</span>
+        <span id="code-meta"></span>
+        <button id="code-close" class="ghost-btn" type="button" aria-label="닫기">✕ 닫기</button>
+      </div>
+      <div class="code-main">
+        <div id="code-scroll"><pre id="code-body"></pre></div>
+        <aside id="sym-panel" hidden>
+          <header><b id="sym-name"></b><button id="sym-close" class="ghost-btn" type="button" aria-label="닫기">✕</button></header>
+          <div id="sym-body"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
   <script src="../js/lab.js"></script>
+  <script src="../js/codeview.js"></script>
 </body>
 </html>

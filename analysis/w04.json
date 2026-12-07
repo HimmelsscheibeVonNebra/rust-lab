@@ -1,0 +1,133 @@
+{
+  "class": "w04",
+  "title": { "ko": "소스 분석 — 참조자, 대여, 슬라이스" },
+  "intro": { "ko": "<p>4주차의 질문은 \"소유권을 넘기지 않고 값을 잠깐 빌려 쓰게 하려면 어떤 규칙이 필요한가\"이다. 실습이 지나가는 길을 소스에서 따라간다. (1) 참조자 <code>&amp;T</code>·<code>&amp;mut T</code>가 무엇이고, \"읽기 대여는 여럿, 가변 대여는 하나\"가 어디 적혀 있는가. (2) <code>&amp;Vec&lt;String&gt;</code>이 <code>&amp;[String]</code>으로, <code>&amp;String</code>이 <code>&amp;str</code>로 저절로 바뀌는 규칙. (3) <code>&amp;line[..i]</code> 슬라이싱과 글자 경계에서 나는 패닉. (4) E0502이 막는 일이 실제로 어떻게 일어나는가.</p><p>오류 E0502·E0106 자체는 컴파일러가 만드는 것이라 표준 라이브러리 소스에는 없다. 소스에서 볼 수 있는 것은 그 오류가 지켜 주는 약속이다.</p>" },
+  "reading": [
+    {
+      "title": { "ko": "참조자: \"a reference represents a borrow of some owned value\"" },
+      "text": { "ko": "<p><code>&amp;T</code>와 <code>&amp;mut T</code>의 공식 설명이다. 1506행 \"A reference represents a borrow of some owned value.\" 1510–1511행은 포인터를 아는 사람을 위한 설명이다: 참조자는 \"정렬되어 있고, 널이 아니며, 유효한 T 값을 가리킨다고 가정되는 포인터\"일 뿐이다. 실습 <a href=\"#ex=s1_borrow_read\">2.1</a>의 <code>let a = &amp;history; let b = &amp;history;</code>는 포인터 두 개이고, 소유권은 그대로 <code>main</code>에 남는다. 마지막 줄이 <code>history.len()</code>을 출력할 수 있는 까닭이다.</p><p>1524–1529행이 수명이다. \"References have a lifetime attached to them, which represents the scope for which the borrow is valid.\" <code>'static</code>은 프로그램 전체이고, 문자열 리터럴이 <code>'static</code>인 까닭은 글자가 실행 파일 안에 박혀 있기 때문이라고 적는다. 2.3의 <code>let mut best = \"\";</code>가 그 리터럴이다.</p>" },
+      "file": "std/core/src/primitive_docs.rs",
+      "lines": "1500-1532",
+      "symbols": ["Copy", "Deref", "PartialEq"]
+    },
+    {
+      "title": { "ko": "&T는 Copy, &mut T는 Copy가 아니다 — \"&mut 하나\" 규칙의 출처" },
+      "text": { "ko": "<p>1560–1566행: 모든 <code>&amp;T</code>가 구현하는 트레이트 목록에 <code>Copy</code>와 <code>Clone</code>이 있다. 참조자를 복사해도 같은 값을 가리키는 포인터가 하나 늘 뿐이라는 뜻이다. 그래서 2.1에서 <code>a</code>와 <code>b</code>를 동시에 넘기고, <code>print_history(a)</code> 뒤에도 <code>a</code>를 쓸 수 있다.</p><p>1571–1572행이 핵심이다. \"<code>&amp;mut T</code> references get all of the above except <code>Copy</code> and <code>Clone</code> (to prevent creating multiple simultaneous mutable borrows).\" 가변 참조자를 복사할 수 있으면 가변 대여가 둘 이상 생기므로, 아예 복사를 못 하게 한 것이다. 2.2의 <code>record(&amp;mut history, …)</code>가 한 번에 하나인 까닭이 이 괄호 안에 있다.</p><p>1626–1629행은 메서드 호출의 역할을 적는다: deref 변환 때문에 트레이트 메서드는 참조자에도 값처럼 동작한다.</p>" },
+      "file": "std/core/src/primitive_docs.rs",
+      "lines": "1558-1579",
+      "symbols": ["Copy", "Clone", "DerefMut"]
+    },
+    {
+      "title": { "ko": "Deref: &T가 &U로 바뀌는 규칙" },
+      "text": { "ko": "<p>27–33행이 규칙이다. <code>T</code>가 <code>Deref&lt;Target = U&gt;</code>를 구현하면 (1) <code>*v</code>는 <code>*Deref::deref(&amp;v)</code>와 같고, (2) <code>&amp;T</code> 값은 <code>&amp;U</code> 값으로 강제 변환되고(coerced), (3) <code>T</code>는 <code>U</code>의 <code>&amp;self</code> 메서드를 모두 물려받는다. 13행의 경고 \"The compiler will silently insert calls to <code>Deref::deref</code>.\"가 이 변환이 눈에 보이지 않는 이유다.</p><p>트레이트 자체는 <a href=\"#src=std/core/src/ops/deref.rs:139\">139–150행</a>에 있다: <code>type Target</code>과 <code>fn deref(&amp;self) -&gt; &amp;Self::Target</code>. 변환이 <em>참조자를</em> 바꾸고 값은 그대로라는 것을 반환 타입이 말해 준다. 67–73행은 실례로 <code>String</code>(<code>Target = str</code>)과 <code>Vec&lt;T&gt;</code>(<code>[T]</code>로 역참조)를 든다. 다음 두 항목이 그 구현이다.</p>" },
+      "file": "std/core/src/ops/deref.rs",
+      "lines": "3-37",
+      "symbols": ["Deref", "DerefMut", "deref"]
+    },
+    {
+      "title": { "ko": "impl Deref for String: Target = str" },
+      "text": { "ko": "<p>2831–2838행이 전부다. <code>type Target = str;</code>, <code>fn deref(&amp;self) -&gt; &amp;str { self.as_str() }</code>. <code>as_str</code>(<a href=\"#src=std/alloc/src/string.rs:1061\">1061행</a>)은 3주차에서 본 <code>String { vec: Vec&lt;u8&gt; }</code> 안의 바이트를 유효한 UTF-8로서 <code>&amp;str</code> 하나로 내보내는 함수다.</p><p>2.3의 <code>best = line;</code>(6행)에서 <code>line</code>은 <code>&amp;String</code>, <code>best</code>는 <code>&amp;str</code>이다. 타입이 다른데 대입이 되는 것은 이 구현 덕분이다. 같은 파일의 <code>Display for String</code>(2722–2727행)도 본문이 <code>fmt::Display::fmt(&amp;**self, f)</code>인데, <code>**self</code>가 바로 <code>str</code>이다.</p>" },
+      "file": "std/alloc/src/string.rs",
+      "lines": "2830-2838",
+      "symbols": ["Deref", "deref", "as_str"]
+    },
+    {
+      "title": { "ko": "impl Deref for Vec<T, A>: Target = [T]" },
+      "text": { "ko": "<p>3782–3789행. <code>type Target = [T];</code>, <code>fn deref(&amp;self) -&gt; &amp;[T] { self.as_slice() }</code>. 실습 2.1의 호출 <code>print_history(a)</code>에서 <code>a</code>는 <code>&amp;Vec&lt;String&gt;</code>이고 매개변수는 <code>&amp;[String]</code>이다. 이 두 줄이 그 차이를 메운다. 복사가 없다. 같은 버퍼를 슬라이스로 한 번 더 볼 뿐이다.</p><p>왜 <code>&amp;Vec&lt;String&gt;</code> 대신 <code>&amp;[String]</code>을 받는가. 슬라이스는 벡터뿐 아니라 배열의 일부도 될 수 있고, 받은 쪽이 <code>push</code>처럼 벡터를 고치는 메서드에 접근할 수 없다. 읽기만 하는 함수의 약속이 타입에 쓰여 있는 셈이다.</p>" },
+      "file": "std/alloc/src/vec/mod.rs",
+      "lines": "3780-3789",
+      "symbols": ["Deref", "deref", "as_slice"]
+    },
+    {
+      "title": { "ko": "슬라이스: 포인터와 길이가 함께 있는 \"보기\"" },
+      "text": { "ko": "<p>837행 \"A dynamically-sized view into a contiguous sequence\". 844–845행 \"Slices are a view into a block of memory represented as a pointer and a length.\" 855–856행 \"The shared slice type is <code>&amp;[T]</code>, while the mutable slice type is <code>&amp;mut [T]</code>.\" 848–850행의 예가 실습과 같은 모양이다: <code>let vec = vec![1, 2, 3]; let int_slice = &amp;vec[..];</code></p><p>길이를 함께 들고 다니므로 슬라이스의 크기는 포인터의 두 배다(<a href=\"#src=std/core/src/primitive_docs.rs:888\">888–899행</a>). 32비트 게스트에서 <code>&amp;[String]</code>는 8바이트이고, 3주차에 본 <code>String</code> 자체의 12바이트가 (포인터, 길이, 용량)이었던 것과 비교하면 된다.</p>" },
+      "file": "std/core/src/primitive_docs.rs",
+      "lines": "833-856",
+      "symbols": []
+    },
+    {
+      "title": { "ko": "for line in history: IntoIterator for &[T]" },
+      "text": { "ko": "<p><code>for</code> 루프는 <code>IntoIterator::into_iter</code>를 부른다. <code>history: &amp;[String]</code>에 적용되는 구현이 19–26행이다. <code>type Item = &amp;'a T;</code> — 원소 하나하나의 <em>참조자</em>를 돌려주고, <code>into_iter</code>는 그냥 <code>self.iter()</code>이다. 2.1의 <code>total_len</code>이 <code>for line in history</code>로 길이만 더하고 끝나는 까닭이다. 원소의 소유권은 처음부터 끝까지 <code>main</code>에 있다.</p><p>15–16행 <code>impl&lt;T&gt; !Iterator for [T] {}</code>은 슬라이스 자신은 반복자가 아니라는 선언이다. 반복자는 <code>iter()</code>가 따로 만든다.</p>" },
+      "file": "std/core/src/slice/iter.rs",
+      "lines": "15-36",
+      "symbols": ["IntoIterator", "into_iter", "iter"]
+    },
+    {
+      "title": { "ko": ".iter().enumerate(): (번호, 원소) 쌍을 만드는 반복자" },
+      "text": { "ko": "<p><code>Enumerate&lt;I&gt;</code>는 안쪽 반복자 <code>iter</code>와 카운터 <code>count</code>를 가진 구조체다(<a href=\"#src=std/core/src/iter/adapters/enumerate.rs:18\">18–21행</a>). <code>next</code>(79–84행)는 네 줄이다. 안쪽에서 하나 꺼내고(<code>?</code>로 끝나면 <code>None</code>), 번호를 저장하고, 카운터를 하나 늘리고, <code>Some((i, a))</code>를 돌려준다. 66행 <code>type Item = (usize, &lt;I as Iterator&gt;::Item);</code>가 2.1의 <code>for (i, line) in history.iter().enumerate()</code>에서 튜플 패턴으로 풀리는 까닭이다.</p><p>68–72행의 문서는 카운터가 넘칠 수 있다고 경고하고, 78행의 <code>#[rustc_inherit_overflow_checks]</code>는 2주차 <code>Add</code>와 같은 뜻이다.</p>" },
+      "file": "std/core/src/iter/adapters/enumerate.rs",
+      "lines": "60-84",
+      "symbols": ["Enumerate", "next"]
+    },
+    {
+      "title": { "ko": "Index 트레이트: container[index]는 *container.index(index)의 설탕" },
+      "text": { "ko": "<p>파일 머리 <a href=\"#src=std/core/src/ops/index.rs:1\">1–6행</a>의 문서가 먼저 답을 준다. <code>container[index]</code>는 사실 <code>*container.index(index)</code>의 편한 문법이라는 것이다. 트레이트는 49행 <code>#[lang = \"index\"]</code>, 59행 <code>pub const trait Index&lt;Idx: ?Sized&gt;</code>, 63행 <code>type Output: ?Sized;</code>, 73행 <code>fn index(&amp;self, index: Idx) -&gt; &amp;Self::Output;</code>.</p><p>반환 타입이 <em>참조자</em>라는 점이 4주차와 연결된다. 2.2의 <code>let first = &amp;history[0];</code>는 <code>Index::index</code>가 돌려준 <code>&amp;String</code>을 그대로 빌린 것이고, 인덱싱이 원소를 복사하지 않는다는 뜻이다. 67–69행의 문서 \"May panic if the index is out of bounds.\"는 7주차의 <code>panic_points index</code>다.</p>" },
+      "file": "std/core/src/ops/index.rs",
+      "lines": "49-74",
+      "symbols": ["Index", "index"]
+    },
+    {
+      "title": { "ko": "usize로 슬라이스 인덱싱: get은 Option, index는 컴파일러의 경계 검사" },
+      "text": { "ko": "<p><code>impl&lt;T&gt; const SliceIndex&lt;[T]&gt; for usize</code>(214행)의 두 메서드를 비교한다. <code>get</code>(218–225행)은 <code>if self &lt; slice.len()</code>이면 <code>Some(&amp;원소)</code>, 아니면 <code>None</code>을 돌려준다. <code>index</code>(270–273행)는 주석 \"use intrinsic indexing\"대로 <code>&amp;(*slice)[self]</code> 한 줄이고, 경계 검사는 컴파일러가 기계어에 넣는다.</p><p>그 검사가 실패했을 때 불리는 함수가 <code>panic_bounds_check</code>다(<a href=\"#src=std/core/src/panicking.rs:262\">core/src/panicking.rs 262–272행</a>): <code>index out of bounds: the len is {len} but the index is {index}</code>. 같은 질문을 값으로 다루는 <code>get</code>과 패닉으로 다루는 <code>[]</code>의 쌍이 7주차 실습 2.1의 주제고, 6주차의 <code>args[1]</code>과 <code>args.get(1)</code>도 이곳에서 갈린다.</p>" },
+      "file": "std/core/src/slice/index.rs",
+      "lines": "211-280",
+      "symbols": ["SliceIndex", "get", "index"]
+    },
+    {
+      "title": { "ko": "str의 인덱싱: Index<I> for str은 SliceIndex<str>을 구현하는 I만 받는다" },
+      "text": { "ko": "<p>55–57행 <code>impl&lt;I&gt; const ops::Index&lt;I&gt; for str where I: [const] SliceIndex&lt;str&gt;</code>. <code>str</code>을 인덱싱할 수 있는 <code>I</code>는 <code>SliceIndex&lt;str&gt;</code>를 구현한 타입뿐이다. 그 목록에는 <code>Range&lt;usize&gt;</code>(158행)·<code>RangeFrom&lt;usize&gt;</code>·<code>RangeFull</code>(93행) 같은 범위만 있고 <code>usize</code>는 없다. 그래서 6주차 실습의 <code>text[0]</code>은 컴파일 오류(E0277)이고 2.4의 <code>&amp;line[..i]</code>는 된다.</p><p>62–64행 <code>fn index(&amp;self, index: I) -&gt; &amp;I::Output { index.index(self) }</code>는 일을 다시 인덱스 쪽의 <code>SliceIndex</code> 구현에 넘긴다. 다음 항목이 그 <code>Range&lt;usize&gt;</code> 구현이다.</p>" },
+      "file": "std/core/src/str/traits.rs",
+      "lines": "53-65",
+      "symbols": ["Index", "SliceIndex", "index"]
+    },
+    {
+      "title": { "ko": "&line[..i]: Range<usize>의 get은 세 가지를 검사한다" },
+      "text": { "ko": "<p>158행 <code>unsafe impl const SliceIndex&lt;str&gt; for ops::Range&lt;usize&gt;</code>. <code>get</code>(161–173행)의 조건은 셋이다: <code>self.start &lt;= self.end</code>, <code>slice.is_char_boundary(self.start)</code>, <code>slice.is_char_boundary(self.end)</code>. 셋 다 참이면 <code>Some</code>, 하나라도 아니면 <code>None</code>. 132–136행의 문서는 이 조건이 깨졌을 때 패닉한다고 적는다.</p><p>2.4의 <code>(&amp;line[..i], line[i + 1..].trim_start())</code>에서 <code>i</code>는 <code>find(' ')</code>가 돌려준 글자 경계이므로 늘 참이다. 반면 <code>boundary</code> 모드의 <code>&amp;value[..1]</code>은 둘째 조건이 거짓이다.</p><p><code>index</code>(<a href=\"#src=std/core/src/str/traits.rs:237\">237–243행</a>)는 그 <code>get</code>의 결과를 펼친다: <code>Some(s) =&gt; s, None =&gt; super::slice_error_fail(slice, start, end)</code>. 값(<code>get</code>)으로 다룰지 패닉(<code>[]</code>)으로 다룰지가 여기서 갈린다. 앞 항목의 <code>usize</code>와 같은 구조다.</p>" },
+      "file": "std/core/src/str/traits.rs",
+      "lines": "156-173",
+      "symbols": ["SliceIndex", "get", "is_char_boundary", "slice_error_fail"]
+    },
+    {
+      "title": { "ko": "is_char_boundary: 그 바이트가 글자의 첫 바이트인가" },
+      "text": { "ko": "<p>373–396행이 전부다. 378–380행: 인덱스 0은 언제나 경계. 382–392행: 인덱스가 길이와 같으면(빈 뒤쪽 조각) 참, 더 크면 거짓. 394행: <code>self.as_bytes()[index].is_utf8_char_boundary()</code> — 그 바이트가 UTF-8 글자의 시작으로 올 수 있는 바이트인지 본다. UTF-8에서 뒤따르는 바이트는 10xxxxxx 꼴이고 첫 바이트는 그 꼴이 아니므로 한 바이트만 보고 판단할 수 있다.</p><p>346–347행의 문서 \"Checks that index-th byte is the first byte in a UTF-8 code point sequence or the end of the string.\"이 정의다. 363행의 예 <code>assert!(!s.is_char_boundary(2));</code>는 2바이트 글자 ö의 둘째 바이트다. 6주차 <code>strlen</code>의 <code>홍길동</code>(9바이트, 3글자)에서는 0·3·6·9만 참이다.</p>" },
+      "file": "std/core/src/str/mod.rs",
+      "lines": "346-396",
+      "symbols": ["is_char_boundary", "is_utf8_char_boundary"]
+    },
+    {
+      "title": { "ko": "find(' '): 돌려주는 숫자는 바이트 위치다" },
+      "text": { "ko": "<p>1437–1438행의 문서 \"Returns the byte index of the first character of this string slice that matches the pattern.\" 본문(1481–1483행)은 <code>pat.into_searcher(self).next_match().map(|(i, _)| i)</code>이다. 패턴을 검색기로 바꿔 첫 일치 <code>(시작, 끝)</code>를 받고 시작만 돌려준다.</p><p>2.4의 <code>line.find(' ')</code>가 <code>Some(i)</code>를 줄 때 <code>i</code>는 글자 수가 아니라 바이트 수다. <code>\"set 이름 홍길동\"</code>에서 첫 공백은 3번째 바이트다. 그래서 바로 <code>&amp;line[..i]</code>에 쓸 수 있다. <code>' '</code> 같은 <code>char</code> 패턴의 구현은 <a href=\"#src=std/core/src/str/pattern.rs:562\">pattern.rs 562–572행</a>(글자를 UTF-8 바이트로 인코딩해 둔다)과 <a href=\"#src=std/core/src/str/pattern.rs:434\">434–474행</a>(<code>memchr</code>로 마지막 바이트를 찾은 뒤 앞의 바이트를 비교한다)에 있다.</p>" },
+      "file": "std/core/src/str/mod.rs",
+      "lines": "1437-1483",
+      "symbols": ["find", "Pattern", "into_searcher", "next_match"]
+    },
+    {
+      "title": { "ko": "패닉 메시지의 출처: slice_error_fail_rt" },
+      "text": { "ko": "<p>실습 2.4의 <code>boundary</code> 모드가 출력한 문장은 <code>end byte index 1 is not a char boundary; it is inside '홍' (bytes 0..3 of string)</code>이다. 그대로 있는 곳이 118–119행이다. 113행 <code>if !s.is_char_boundary(end)</code>에서 114–116행으로 그 글자의 범위를 찾고 117행으로 글자를 꺼낸다. 102–110행은 시작 인덱스가 경계가 아닌 경우, 87–99행은 범위를 벗어나거나 거꾸로인 경우다.</p><p>82행의 <code>#[track_caller]</code> 덕분에 패닉 위치는 이 파일이 아니라 <code>s4_slices.rs:22:30</code>으로 찍힌다. 앞 항목의 <code>get</code>이 <code>None</code>을 돌려주고 <code>index</code>가 이 함수를 부르는 순서였다. 슬라이스가 \"언제나 유효한 UTF-8\"이라는 약속을 지키는 방법이 잘못된 값을 만들지 않고 패닉하는 것이다.</p>" },
+      "file": "std/core/src/str/mod.rs",
+      "lines": "82-128",
+      "symbols": ["slice_error_fail_rt", "slice_error_fail", "is_char_boundary", "floor_char_boundary"]
+    },
+    {
+      "title": { "ko": "split_once: 표준 라이브러리가 같은 일을 하는 방법" },
+      "text": { "ko": "<p>실습 2.4의 <code>split_command</code>는 <code>find</code>로 위치를 찾아 두 조각으로 자른다. 표준 라이브러리의 <code>split_once</code>(1970–1974행)가 같은 논리를 네 줄로 적는다. 검색기로 첫 일치 <code>(start, end)</code>를 얻고, <code>?</code>로 없으면 <code>None</code>을 돌려주고, 있으면 <code>self.get_unchecked(..start)</code>와 <code>get_unchecked(end..)</code>로 앞뒤 조각을 돌려준다. 반환 타입 <code>Option&lt;(&amp;'_ str, &amp;'_ str)&gt;</code>다. 두 조각 모두 원본에서 빌린 것이다.</p><p>1963–1966행의 예에서 <code>\"cfg=foo=bar\".split_once('=')</code>가 <code>Some((\"cfg\", \"foo=bar\"))</code>인 것은 첫 일치에서만 자르기 때문이다. 7주차 <code>load</code>의 <code>line.split_once('\\t')</code>이 이 함수를 쓴다.</p>" },
+      "file": "std/core/src/str/mod.rs",
+      "lines": "1957-1974",
+      "symbols": ["split_once", "next_match", "get_unchecked"]
+    },
+    {
+      "title": { "ko": "E0502이 막는 일: push가 버퍼를 다른 곳으로 옮긴다" },
+      "text": { "ko": "<p>실습 2.2의 오류 파일 <code>e0502_push_while_borrowed.rs</code>는 <code>let first = &amp;history[0];</code> 뒤에 <code>history.push(…)</code>를 부른다. 그때 일어나는 일이 3주차(<a href=\"../w03/index.html#analysis-w03\">3주차 소스 분석</a>)의 이 함수다. 용량이 꽉 차면 522행이 새 용량을 정하고 528행이 <code>finish_grow</code>를 부른다. <a href=\"#src=std/alloc/src/raw_vec/mod.rs:550\">550–559행</a>에서 할당자에게 더 큰 메모리를 요청하고, 자리에서 늘려 주지 못하면 새 메모리를 잡아 원소를 옮기고 옛 버퍼는 해제된다. <code>first</code>는 그 옛 버퍼를 가리키고 있었다.</p><p>컴파일러는 이 순서를 E0502로 거부한다. 그 덕분에 <code>Index::index</code>가 돌려주는 참조자가 살아 있는 동안 가리키는 메모리가 사라지지 않는다고 보장할 수 있고, 1·2번 항목의 \"참조자는 유효한 값을 가리킨다\"는 가정이 성립한다. 실습 코드의 순서(<code>println!</code>으로 <code>first</code>를 다 쓴 뒤 <code>record</code>)에서는 대여가 끝난 뒤이므로 허용된다.</p>" },
+      "file": "std/alloc/src/raw_vec/mod.rs",
+      "lines": "497-533",
+      "symbols": ["grow_amortized", "finish_grow", "set_ptr_and_cap"]
+    },
+    {
+      "title": { "ko": "str 원시 타입: &str은 포인터와 길이, 그리고 항상 유효한 UTF-8" },
+      "text": { "ko": "<p>952–954행: <code>str</code>은 보통 빌린 모양 <code>&amp;str</code>로 만나고, 문자열 리터럴의 타입 <code>&amp;'static str</code>이기도 하다. 973–976행: <code>&amp;str</code>은 두 부분, 포인터와 길이로 이루어진다. 6주차에 <code>len()</code>이 세는 것이 이 길이, 곧 바이트 수다.</p><p>1010–1016행이 이번 주 읽기의 결론이다. \"Rust libraries may assume that string slices are always valid UTF-8.\" <code>trim</code>·<code>find</code>·슬라이싱이 참조자만 주고받을 수 있는 것은 모든 <code>&amp;str</code>이 이 약속을 지킨다고 믿기 때문이고, 앞의 두 항목(경계 검사, 패닉)이 그 약속을 지키는 방법이다.</p>" },
+      "file": "std/core/src/primitive_docs.rs",
+      "lines": "947-1018",
+      "symbols": []
+    }
+  ]
+}

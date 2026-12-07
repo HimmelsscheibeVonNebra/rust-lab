@@ -1,0 +1,62 @@
+{
+  "class": "w01",
+  "title": { "ko": "소스 분석 — println! 한 줄과 숫자 맞히기가 거치는 곳" },
+  "intro": { "ko": "<p>1주차 실습은 도구 확인과 첫 프로그램이다. 여기서는 <code>println!</code> 한 줄과 숫자 맞히기 게임이 표준 라이브러리 1.97.1의 어디를 거쳐 도는지 읽는다. \"매크로는 함수가 아니다\", \"<code>main</code>은 누가 부르는가\", \"<code>parse</code>는 왜 <code>trim</code>과 함께 쓰는가\" 세 가지가 이번 주 읽기의 질문이다.</p><p>실습 <a href=\"#ex=s1_move_error\">2.1</a>의 오류 E0382는 컴파일러(rustc)가 만드는 것이라 표준 라이브러리 소스에는 없다. 소스에서 볼 수 있는 것은 <code>vec!</code>이 어떤 코드로 펼쳐지는가까지다(마지막 항목).</p>" },
+  "reading": [
+    {
+      "title": { "ko": "println!: 함수가 아니라 매크로다" },
+      "text": { "ko": "<p>실습 <a href=\"#ex=s2_tools\">2.2</a>의 <code>println!(\"Hello, world!\")</code>에서 <code>!</code>는 매크로 호출을 뜻한다. 141행의 <code>macro_rules! println</code>은 두 가지 모양을 받는다. 인자가 없으면 <code>$crate::print!(\"\\n\")</code>(142–144행), 인자가 있으면 <code>$crate::io::_print($crate::format_args_nl!(...))</code>(145–147행)으로 펼쳐진다. <code>$crate</code>는 이 매크로가 속한 크레이트, 곧 <code>std</code>를 가리킨다.</p><p>119–121행은 쓰기가 실패하면 패닉이라고 적는다. <a href=\"#src=std/std/src/macros.rs:99\">99–100행</a>은 호출할 때마다 표준 출력을 잠그므로 반복문 안에서 많이 부르면 <code>io::stdout().lock()</code>을 쓰라고 권한다.</p>" },
+      "file": "std/std/src/macros.rs",
+      "lines": "99-148",
+      "symbols": ["println", "print"]
+    },
+    {
+      "title": { "ko": "_print와 print_to: 결국 stdout의 write_fmt" },
+      "text": { "ko": "<p><code>println!</code>이 부르는 <code>io::_print</code>는 <a href=\"#src=std/std/src/io/stdio.rs:1275\">1275–1277행</a>의 세 줄짜리 함수다. <code>print_to(args, stdout, \"stdout\")</code>에 넘기기만 한다.</p><p><code>print_to</code>(1156행)는 1165행에서 <code>stdout().write_fmt(args)</code>로 이미 만들어 둔 서식 인자를 쓰고, 실패하면 1166행에서 <code>failed printing to stdout: …</code>로 패닉한다. 앞 항목의 \"Panics if writing to io::stdout fails\"가 이 줄이다.</p>" },
+      "file": "std/std/src/io/stdio.rs",
+      "lines": "1156-1168",
+      "symbols": ["print_to", "panic"]
+    },
+    {
+      "title": { "ko": "main은 누가 부르는가: lang_start" },
+      "text": { "ko": "<p><code>fn main()</code>은 프로그램의 가장 바깥 시작점이 아니다. 197–198행의 <code>#[lang = \"start\"] fn lang_start</code>가 런타임의 시작점이고, 200행의 첫 매개변수로 우리의 <code>main</code> 함수를 값으로 받는다(<code>main: fn() -&gt; T</code>). 205–210행에서 그 함수를 <a href=\"#src=std/std/src/rt.rs:152\"><code>lang_start_internal</code></a>에 넘겨 실행을 맡긴다.</p><p><code>lang_start_internal</code>(152행)의 173행은 <code>init</code>, 175행은 <code>catch_unwind(main)</code>, 187행은 <code>cleanup</code>이다. 175–184행은 <code>main</code>이 패닉으로 끝났을 때 종료 코드 101을 돌려준다.</p>" },
+      "file": "std/std/src/rt.rs",
+      "lines": "152-211",
+      "symbols": ["lang_start", "lang_start_internal"]
+    },
+    {
+      "title": { "ko": "Ordering: 값 세 개를 가진 열거형" },
+      "text": { "ko": "<p>실습 <a href=\"#ex=s4_guess\">2.4</a>의 <code>match guess.cmp(&amp;secret_number)</code>가 받는 값의 타입이 405행의 <code>Ordering</code>이다. variant는 <code>Less = -1</code>, <code>Equal = 0</code>, <code>Greater = 1</code> 세 개다. 404행의 <code>#[repr(i8)]</code>은 메모리에서 1바이트 정수로 놓인다는 뜻이고, 400–402행의 주석은 세 값이 각각 -1, 0, 1이어야 한다고 못박는다.</p><p>정수의 <code>cmp</code>는 <a href=\"#src=std/core/src/cmp.rs:2006\">2006–2013행</a>의 <code>Ord</code> 구현 하나다. 본문은 <code>intrinsics::three_way_compare(*self, *other)</code> 한 줄이다. match의 세 갈래가 이 함수가 돌려주는 세 값이다.</p>" },
+      "file": "std/core/src/cmp.rs",
+      "lines": "384-415",
+      "symbols": ["Ordering"]
+    },
+    {
+      "title": { "ko": "str::parse: FromStr를 찾아 일을 맡긴다" },
+      "text": { "ko": "<p><code>guess.trim().parse()</code>에서 <code>parse</code>의 본문은 2766행 한 줄이다. <code>FromStr::from_str(self)</code>에 넘기고 반환 타입은 <code>Result&lt;F, F::Err&gt;</code>이다. 그래서 게임 코드가 <code>Ok(num) =&gt; num, Err(_) =&gt; continue</code>로 두 경우를 나눌 수 있다. 2748–2754행은 <code>parse::&lt;u32&gt;()</code>처럼 타입을 직접 적는 turbofish의 예다.</p><p><code>FromStr</code> 트레이트는 <a href=\"#src=std/core/src/str/traits.rs:883\">str/traits.rs 883행</a>에 있다. 연관 타입 <code>Err</code>(886행)와 메서드 <code>from_str</code>(908행)가 전부다.</p>" },
+      "file": "std/core/src/str/mod.rs",
+      "lines": "2748-2767",
+      "symbols": ["parse", "FromStr"]
+    },
+    {
+      "title": { "ko": "정수의 from_str: 10진법으로 넘기고, 뒤의 공백은 오류" },
+      "text": { "ko": "<p>정수 타입의 <code>FromStr</code> 구현은 <a href=\"#src=std/core/src/num/mod.rs:1585\">1585행</a>의 <code>from_str_int_impl!</code> 매크로가 만든다. <code>from_str</code>(1626–1628행)는 <code>from_str_radix(src, 10)</code>에 넘기기만 한다.</p><p>1619–1624행의 문서가 중요하다. \"Trailing space returns error\", 곧 <code>from_str(\"1 \")</code>처럼 숫자 뒤에 공백이 있으면 오류다. <code>read_line</code>은 줄 끝의 줄바꿈까지 버퍼에 넣으므로(다음 항목) <code>trim()</code> 없이 <code>parse</code>하면 이 오류를 만난다. 게임 코드가 <code>trim().parse()</code>를 쓰는 까닭이다.</p>" },
+      "file": "std/core/src/num/mod.rs",
+      "lines": "1619-1628",
+      "symbols": ["from_str", "from_str_radix"]
+    },
+    {
+      "title": { "ko": "read_line: 줄바꿈까지 읽고 읽은 바이트 수를 돌려준다" },
+      "text": { "ko": "<p><code>io::stdin().read_line(&amp;mut guess)</code>의 문서다. 2567–2570행: 줄바꿈 바이트(<code>0xA</code>)나 EOF를 만날 때까지 읽고, 줄바꿈을 <em>포함해</em> <code>buf</code>에 덧붙인다. 그래서 읽은 문자열 끝에는 <code>\\n</code>이 남는다. 2572–2574행: 돌려값은 읽은 바이트 수이고 <code>Ok(0)</code>이면 입력이 끝난 것이다.</p><p>게임 코드의 <code>if … read_line(&amp;mut guess) … == 0 { break; }</code>가 이 두 문장을 그대로 쓴 것이다. 본문은 <a href=\"#src=std/std/src/io/mod.rs:2625\">2625–2630행</a>에 있다.</p>" },
+      "file": "std/std/src/io/mod.rs",
+      "lines": "2561-2574"
+    },
+    {
+      "title": { "ko": "vec!: 세 가지 모양을 가진 매크로" },
+      "text": { "ko": "<p>실습 2.1의 <code>vec![String::from(\"alice\"), String::from(\"bob\")]</code>이 세 번째 모양으로 들어가는 매크로다. 42행의 <code>macro_rules! vec</code>은 세 가지를 받는다. 43–45행 <code>vec![]</code>은 <code>Vec::new()</code>, 46–48행 <code>vec![elem; n]</code>은 <code>Vec::from_elem</code>, 49–61행 <code>vec![a, b, …]</code>은 배열을 박스에 넣었다가 <code>Vec</code>으로 바꾸는 코드로 펼쳐진다. 매크로는 컴파일 전에 이 코드로 바뀌므로 <code>names</code>의 타입은 <code>Vec&lt;String&gt;</code>이 된다.</p>" },
+      "file": "std/alloc/src/macros.rs",
+      "lines": "37-62",
+      "symbols": ["vec"]
+    }
+  ]
+}

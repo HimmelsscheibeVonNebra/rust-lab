@@ -1,78 +1,84 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-title-en="Ownership · Rust Lab" data-title-ko="소유권 · Rust Lab">
+<html lang="ko" data-lang="ko" data-langs="ko" data-lang-key="rust-lab-lang" data-title-en="Ownership · Rust Lab" data-title-ko="소유권 · Rust Lab">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ownership · Rust Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <title>소유권 · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ffffff'%3Ers%3C/text%3E%3C/svg%3E">
   <script src="../js/lang.js"></script>
   <link rel="stylesheet" href="../css/style.css">
+<style>:root{--logo-bg: #b7410e; --logo-fg: #ffffff; --accent: #b7410e; --accent-strong: #8f3107; --accent-soft: #f8e9e1; --accent-text: #ffffff; --mark: #f5a44a; --mark-ink: #2b1600;}@media (prefers-color-scheme: dark){:root{--accent: #f0895f; --accent-strong: #f5a785; --accent-soft: #33201a; --accent-text: #0d1520;}}</style>
   <link rel="stylesheet" href="../vendor/xterm/xterm.css">
   <script src="../vendor/xterm/xterm.js"></script>
   <script src="../build/libv86.js"></script>
+  <script src="../js/vm.js"></script>
 </head>
-<body data-root="../" data-lab-dir="w03">
+<body data-root="../" data-site="{&quot;sourceRoot&quot;:&quot;src&quot;,&quot;langs&quot;:[&quot;ko&quot;]}" data-vm="{&quot;memoryMb&quot;:512,&quot;vgaMemoryMb&quot;:2,&quot;display&quot;:&quot;serial&quot;,&quot;kernel&quot;:&quot;images/bzImage&quot;,&quot;initrd&quot;:&quot;images/rootfs.cpio.gz&quot;,&quot;cmdline&quot;:&quot;console=ttyS0 rdinit=/init loglevel=1&quot;,&quot;dirArg&quot;:&quot;lab.dir={dir}&quot;,&quot;home&quot;:&quot;/home/student&quot;,&quot;cd&quot;:&quot;cd ~/{dir}&quot;,&quot;filesystem&quot;:{&quot;basefs&quot;:&quot;images/9p/fs.json&quot;,&quot;baseurl&quot;:&quot;images/9p/base/&quot;},&quot;ready&quot;:&quot;Lab -- &quot;,&quot;prompt&quot;:&quot;student@rust-lab:[^\\n]*\\$ $&quot;,&quot;termBar&quot;:&quot;student@rust-lab&quot;,&quot;bootSeconds&quot;:&quot;5–15&quot;,&quot;dir&quot;:&quot;w03&quot;}">
   <div class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">rs</span><span>Rust Lab</span></a>
       <details class="toc">
-        <summary><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <summary><span class="toc-num">03</span>소유권<span class="toc-caret" aria-hidden="true">▾</span></summary>
         <ol class="toc-menu">
-          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
-          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
-          <li><a href="../w03/index.html" aria-current="page"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
-          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
-          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
-          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
-          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
-          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
-          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+          <li><a href="../w01/index.html"><span class="toc-num">01</span>Rust 시작하기: 도구와 첫 프로그램</a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span>변수, 타입, 함수, 제어 흐름</a></li>
+          <li><a href="../w03/index.html" aria-current="page"><span class="toc-num">03</span>소유권</a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span>참조자, 대여, 슬라이스</a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span>구조체, 열거형, 패턴 매칭</a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span>모듈과 컬렉션</a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span>오류 처리</a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span>자유 실습</a></li>
         </ol>
       </details>
-      <nav class="chapnav" aria-label="Chapters / 장">
-        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
-        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
-        <a href="../w03/index.html" aria-current="page" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
-        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
-        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
-        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
-        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
-        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      <details class="toc src-toc" id="srctoc">
+        <summary>표준 라이브러리 소스<span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <div class="toc-menu src-menu">
+          <input id="src-search" type="search" placeholder="심볼·파일 검색 (예: do_fork, fork.c)" autocomplete="off" spellcheck="false" aria-label="소스 검색">
+          <ol id="src-menu"></ol>
+        </div>
+      </details>
+      <nav class="chapnav" aria-label="장 바로가기">
+        <a href="../w01/index.html" title="Rust 시작하기: 도구와 첫 프로그램">1주 도구</a>
+        <a href="../w02/index.html" title="변수, 타입, 함수, 제어 흐름">2주 기본 문법</a>
+        <a href="../w03/index.html" aria-current="page" title="소유권">3주 소유권</a>
+        <a href="../w04/index.html" title="참조자, 대여, 슬라이스">4주 대여</a>
+        <a href="../w05/index.html" title="구조체, 열거형, 패턴 매칭">5주 구조체</a>
+        <a href="../w06/index.html" title="모듈과 컬렉션">6주 모듈</a>
+        <a href="../w07/index.html" title="오류 처리">7주 오류 처리</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language / 언어">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
-      </div>
+
     </div>
   </div>
   <div class="page">
   <header class="page-head">
     <div class="page-head-top">
-      <span class="eyebrow"><span lang="en">Week 03 · 4 examples</span><span lang="ko">03주차 · 예제 4개</span></span>
-      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름">← 02 <span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a><a class="next" href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스">04 <span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span> →</a></nav>
+      <span class="eyebrow">03장 · 예제 4개</span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w02/index.html" title="변수, 타입, 함수, 제어 흐름">← 02 2주 기본 문법</a><a class="next" href="../w04/index.html" title="참조자, 대여, 슬라이스">04 4주 대여 →</a></nav>
     </div>
-    <h1><span lang="en">Ownership</span><span lang="ko">소유권</span></h1>
-    <p class="lead">String의 버퍼가 옮겨 다니는 것, 값이 버려지는 순간, 이동과 복사를 직접 출력해 확인합니다. <a href="#notes-w03"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+    <h1>소유권</h1>
+    <div class="lead"><p>String의 버퍼가 옮겨 다니는 것, 값이 버려지는 순간, 이동과 복사를 직접 출력해 확인합니다. <span class="muted">·</span> <a href="#analysis-w03">소스 분석 ↓</a> · <a href="#notes-w03">강의 내용 ↓</a></p></div>
   </header>
   <main>
     <section class="machine">
       <div class="toolbar">
-        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
-        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <button id="reset" type="button">재부팅</button>
+        <label class="upload">파일 올리기<input id="upload" type="file" multiple hidden></label>
         <form id="download-form" class="download">
           <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
-          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+          <button type="submit">받기</button>
         </form>
-        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+        <span id="status" role="status">준비 중…</span>
       </div>
       <div class="term-window">
         <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
         <div class="terminal-wrap"><div id="terminal"></div></div>
       </div>
-      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+      <div class="hint">편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 뒤 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 수십 초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</div>
+      <div class="hint">예제 코드는 모두 가상 머신의 홈 디렉터리에 있습니다. 이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 머신에서 그 디렉터리로 이동하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅).</div>
     </section>
     <aside class="guide">
       <nav class="ex-picker" aria-label="Examples / 예제">
-        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+        <h2>예제</h2>
       <div class="ex-group">
         <div class="ex-buttons">
           <button type="button" data-pick="s1_string" aria-pressed="true">s1_string</button>
@@ -85,7 +91,7 @@
       <section class="ex-panel" data-ex="s1_string" data-dir="w03">
         <h2>s1_string <span class="muted">~/w03</span></h2>
         <p>2.1 String 들여다보기 — 스택의 (포인터, 길이, 용량)과 힙의 버퍼.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s1_string" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s1_string">▶</button><code>cargo run --bin s1_string</code></div>
@@ -96,7 +102,7 @@
       <section class="ex-panel" data-ex="s2_drop" data-dir="w03" hidden>
         <h2>s2_drop <span class="muted">~/w03</span></h2>
         <p>2.2 값이 사라지는 순간 — 스코프가 끝나면 선언의 반대 순서로 drop됩니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s2_drop" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s2_drop">▶</button><code>cargo run --bin s2_drop</code></div>
@@ -107,7 +113,7 @@
       <section class="ex-panel" data-ex="s3_history" data-dir="w03" hidden>
         <h2>s3_history <span class="muted">~/w03</span></h2>
         <p>2.3 history: 이동과 복사 — push는 소유권을 가져갑니다. clone은 복제, 정수는 Copy.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s3_history" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s3_history">▶</button><code>cargo run --bin s3_history</code></div>
@@ -121,20 +127,21 @@
       <section class="ex-panel" data-ex="s4_give_back" data-dir="w03" hidden>
         <h2>s4_give_back <span class="muted">~/w03</span></h2>
         <p>2.4 넘겼다가 돌려받기 — 소유권을 받은 함수가 반환값으로 돌려줍니다. 번거롭다는 것을 느끼는 것이 목표입니다 (다음 주: 참조자).</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s4_give_back" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s4_give_back">▶</button><code>cargo run --bin s4_give_back</code></div>
         </li>
       </ol>
       </section>
+
     </aside>
   </main>
   <section class="sources">
-    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <h2>소스</h2>
     <div class="ex-sources" data-ex="s1_string">
     <details class="source" open data-path="/home/student/w03/src/bin/s1_string.rs">
-      <summary>src/bin/s1_string.rs <span class="muted src-lines" data-lines="21"><span lang="en">21 lines</span><span lang="ko">21줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s1_string.rs <span class="muted src-lines" data-lines="21">21줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 3주차 2.1 -- String 들여다보기: 스택의 (포인터, 길이, 용량)과 힙의 버퍼</span>
 <span class="ln">fn main() {</span>
 <span class="ln">    let mut s = String::new();</span>
@@ -160,7 +167,7 @@
     </div>
     <div class="ex-sources" data-ex="s2_drop" hidden>
     <details class="source" open data-path="/home/student/w03/src/bin/s2_drop.rs">
-      <summary>src/bin/s2_drop.rs <span class="muted src-lines" data-lines="20"><span lang="en">20 lines</span><span lang="ko">20줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s2_drop.rs <span class="muted src-lines" data-lines="20">20줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 3주차 2.2 -- 값이 사라지는 순간: 스코프가 끝나면 drop 이 불린다</span>
 <span class="ln">struct Noisy(&amp;'static str);</span>
 <span class="ln"> </span>
@@ -185,7 +192,7 @@
     </div>
     <div class="ex-sources" data-ex="s3_history" hidden>
     <details class="source" open data-path="/home/student/w03/src/bin/s3_history.rs">
-      <summary>src/bin/s3_history.rs <span class="muted src-lines" data-lines="18"><span lang="en">18 lines</span><span lang="ko">18줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s3_history.rs <span class="muted src-lines" data-lines="18">18줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 3주차 2.3 -- history: 이동(move)과 복사(clone, Copy)</span>
 <span class="ln">fn main() {</span>
 <span class="ln">    let mut history: Vec&lt;String&gt; = Vec::new();</span>
@@ -206,7 +213,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/w03/errors/e0382_push.rs">
-      <summary>errors/e0382_push.rs <span class="muted src-lines" data-lines="8"><span lang="en">8 lines</span><span lang="ko">8줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>errors/e0382_push.rs <span class="muted src-lines" data-lines="8">8줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// E0382: push 가 line 의 소유권을 가져간 뒤에는 line 을 쓸 수 없다.</span>
 <span class="ln">// 고치기: history.push(line.clone());  또는 println! 을 push 앞으로.</span>
 <span class="ln">fn main() {</span>
@@ -219,7 +226,7 @@
     </div>
     <div class="ex-sources" data-ex="s4_give_back" hidden>
     <details class="source" open data-path="/home/student/w03/src/bin/s4_give_back.rs">
-      <summary>src/bin/s4_give_back.rs <span class="muted src-lines" data-lines="21"><span lang="en">21 lines</span><span lang="ko">21줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s4_give_back.rs <span class="muted src-lines" data-lines="21">21줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 3주차 2.4 -- 넘겼다가 돌려받기: 소유권을 받은 함수가 반환값으로 돌려준다</span>
 <span class="ln">fn record(mut history: Vec&lt;String&gt;, line: String) -&gt; Vec&lt;String&gt; {</span>
 <span class="ln">    history.push(line);</span>
@@ -244,9 +251,390 @@
     </details>
     </div>
   </section>
+    <section class="analysis" id="analysis-w03">
+      <h2>소스 분석 — Vec·String의 버퍼와 drop</h2>
+      <div class="analysis-intro"><p>3주차의 질문은 "가비지 컬렉터도 없고 <code>free</code>도 부르지 않는데 메모리는 누가 언제 정리하는가"이다. 여기서는 표준 라이브러리 1.97.1의 <code>Vec</code>과 <code>String</code>이 힙 버퍼를 어떻게 늘리고 어떻게 풀어 주는지 소스에서 직접 읽는다. 실습 <a href="#ex=s1_string">2.1</a>이 출력한 <code>len</code>, <code>cap</code>, <code>ptr</code>이 소스의 어느 줄에서 나오는지 찾는 것이 이번 주 읽기의 목표다.</p></div>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">1</span>
+          <h3>Vec&lt;T&gt;의 정의와 new(): 필드 두 개, 할당 없음</h3>
+          <a class="read-where" href="#src=std/alloc/src/vec/mod.rs:433" title="소스 뷰어에서 열기"><code>std/alloc/src/vec/mod.rs</code> 433–465 ↗</a>
+          <span class="read-syms"><a href="#sym=Vec"><code>Vec</code></a><a href="#sym=new"><code>new</code></a><a href="#sym=RawVec"><code>RawVec</code></a></span>
+        </div>
+        <div class="read-text"><p><code>Vec</code>의 필드는 두 개다(439–440행). <code>buf</code>는 힙 버퍼를 뜻하는 <code>RawVec</code>이고 <code>len</code>은 지금 들어 있는 원소 수다. 강의에서 말한 (포인터, 길이, 용량) 가운데 포인터와 용량은 <code>buf</code> 안에 있고 길이만 <code>Vec</code>에 직접 있다.</p><p><code>new</code>의 본문은 <code>Vec { buf: RawVec::new(), len: 0 }</code> 한 줄이다(464행). 450행의 주석 "The vector will not allocate until elements are pushed onto it."이 그대로 뜻이다. 비어 있는 <code>Vec</code>은 힙 메모리를 쓰지 않는다. 실습 2.1의 마지막 줄이 출력하는 <code>String 자체의 크기</code>는 이 필드들이 스택에서 차지하는 크기다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 433–465 · 33줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/vec/mod.rs" data-from="433" data-to="465"><code><span class="ln" data-n="433">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="434">#[rustc_diagnostic_item = &quot;Vec&quot;]</span>
+<span class="ln" data-n="435">#[rustc_insignificant_dtor]</span>
+<span class="ln" data-n="436">#[doc(alias = &quot;list&quot;)]</span>
+<span class="ln" data-n="437">#[doc(alias = &quot;vector&quot;)]</span>
+<span class="ln" data-n="438">pub struct Vec&lt;T, #[unstable(feature = &quot;allocator_api&quot;, issue = &quot;32838&quot;)] A: Allocator = Global&gt; {</span>
+<span class="ln" data-n="439">    buf: RawVec&lt;T, A&gt;,</span>
+<span class="ln" data-n="440">    len: usize,</span>
+<span class="ln" data-n="441">}</span>
+<span class="ln" data-n="442"> </span>
+<span class="ln" data-n="443">////////////////////////////////////////////////////////////////////////////////</span>
+<span class="ln" data-n="444">// Inherent methods</span>
+<span class="ln" data-n="445">////////////////////////////////////////////////////////////////////////////////</span>
+<span class="ln" data-n="446"> </span>
+<span class="ln" data-n="447">impl&lt;T&gt; Vec&lt;T&gt; {</span>
+<span class="ln" data-n="448">    /// Constructs a new, empty `Vec&lt;T&gt;`.</span>
+<span class="ln" data-n="449">    ///</span>
+<span class="ln" data-n="450">    /// The vector will not allocate until elements are pushed onto it.</span>
+<span class="ln" data-n="451">    ///</span>
+<span class="ln" data-n="452">    /// # Examples</span>
+<span class="ln" data-n="453">    ///</span>
+<span class="ln" data-n="454">    /// ```</span>
+<span class="ln" data-n="455">    /// # #![allow(unused_mut)]</span>
+<span class="ln" data-n="456">    /// let mut vec: Vec&lt;i32&gt; = Vec::new();</span>
+<span class="ln" data-n="457">    /// ```</span>
+<span class="ln" data-n="458">    #[inline]</span>
+<span class="ln" data-n="459">    #[rustc_const_stable(feature = &quot;const_vec_new&quot;, since = &quot;1.39.0&quot;)]</span>
+<span class="ln" data-n="460">    #[rustc_diagnostic_item = &quot;vec_new&quot;]</span>
+<span class="ln" data-n="461">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="462">    #[must_use]</span>
+<span class="ln" data-n="463">    pub const fn new() -&gt; Self {</span>
+<span class="ln" data-n="464">        Vec { buf: RawVec::new(), len: 0 }</span>
+<span class="ln" data-n="465">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">2</span>
+          <h3>push: 힙 버퍼 끝에 원소를 옮겨 쓰고 len을 하나 늘린다</h3>
+          <a class="read-where" href="#src=std/alloc/src/vec/mod.rs:994" title="소스 뷰어에서 열기"><code>std/alloc/src/vec/mod.rs</code> 994–1050 ↗</a>
+          <span class="read-syms"><a href="#sym=push"><code>push</code></a><a href="#sym=push_mut"><code>push_mut</code></a><a href="#sym=grow_one"><code>grow_one</code></a></span>
+        </div>
+        <div class="read-text"><p><code>push</code>(1003행)는 곧바로 <code>push_mut</code>(1035행)에 일을 맡긴다. <code>push_mut</code>는 1.95.0에 더해진 메서드라 옛 자료에는 보이지 않는다.</p><ul><li>1040–1042행: <code>len</code>과 용량이 같으면 버퍼가 꽉 찬 것이므로 <code>grow_one</code>으로 늘린다.</li><li>1044–1046행: 끝 주소를 구해 그곳에 <code>value</code>를 <code>ptr::write</code>로 쓰고 <code>len</code>을 하나 늘린다. 실습 <a href="#ex=s3_history">2.3</a>에서 <code>history.push(line)</code> 뒤에 <code>line</code>을 다시 쓸 수 없게 되는 까닭이 이 줄이다. <code>value</code>는 복사되는 것이 아니라 힙 버퍼 안으로 옮겨 간다.</li></ul><p>994–999행의 주석은 이 작업이 "amortized O(1)"임을 설명한다. 꽉 찼을 때만 원소를 전부 더 큰 메모리로 옮기는 비용(O(capacity))이 들고, 그 비용을 그 뒤로 따르는 값싼 push 여러 번이 나눠 부담한다는 뜻이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 994–1050 · 57줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/vec/mod.rs" data-from="994" data-to="1050"><code><span class="ln" data-n="994">    /// # Time complexity</span>
+<span class="ln" data-n="995">    ///</span>
+<span class="ln" data-n="996">    /// Takes amortized *O*(1) time. If the vector's length would exceed its</span>
+<span class="ln" data-n="997">    /// capacity after the push, *O*(*capacity*) time is taken to copy the</span>
+<span class="ln" data-n="998">    /// vector's elements to a larger allocation. This expensive operation is</span>
+<span class="ln" data-n="999">    /// offset by the *capacity* *O*(1) insertions it allows.</span>
+<span class="ln" data-n="1000">    #[inline]</span>
+<span class="ln" data-n="1001">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="1002">    #[rustc_confusables(&quot;push_back&quot;, &quot;put&quot;, &quot;append&quot;)]</span>
+<span class="ln" data-n="1003">    pub fn push(&amp;mut self, value: T) {</span>
+<span class="ln" data-n="1004">        let _ = self.push_mut(value);</span>
+<span class="ln" data-n="1005">    }</span>
+<span class="ln" data-n="1006"> </span>
+<span class="ln" data-n="1007">    /// Appends an element to the back of a collection, returning a reference to it.</span>
+<span class="ln" data-n="1008">    ///</span>
+<span class="ln" data-n="1009">    /// # Panics</span>
+<span class="ln" data-n="1010">    ///</span>
+<span class="ln" data-n="1011">    /// Panics if the new capacity exceeds `isize::MAX` _bytes_.</span>
+<span class="ln" data-n="1012">    ///</span>
+<span class="ln" data-n="1013">    /// # Examples</span>
+<span class="ln" data-n="1014">    ///</span>
+<span class="ln" data-n="1015">    /// ```</span>
+<span class="ln" data-n="1016">    /// let mut vec = vec![1, 2];</span>
+<span class="ln" data-n="1017">    /// let last = vec.push_mut(3);</span>
+<span class="ln" data-n="1018">    /// assert_eq!(*last, 3);</span>
+<span class="ln" data-n="1019">    /// assert_eq!(vec, [1, 2, 3]);</span>
+<span class="ln" data-n="1020">    ///</span>
+<span class="ln" data-n="1021">    /// let last = vec.push_mut(3);</span>
+<span class="ln" data-n="1022">    /// *last += 1;</span>
+<span class="ln" data-n="1023">    /// assert_eq!(vec, [1, 2, 3, 4]);</span>
+<span class="ln" data-n="1024">    /// ```</span>
+<span class="ln" data-n="1025">    ///</span>
+<span class="ln" data-n="1026">    /// # Time complexity</span>
+<span class="ln" data-n="1027">    ///</span>
+<span class="ln" data-n="1028">    /// Takes amortized *O*(1) time. If the vector's length would exceed its</span>
+<span class="ln" data-n="1029">    /// capacity after the push, *O*(*capacity*) time is taken to copy the</span>
+<span class="ln" data-n="1030">    /// vector's elements to a larger allocation. This expensive operation is</span>
+<span class="ln" data-n="1031">    /// offset by the *capacity* *O*(1) insertions it allows.</span>
+<span class="ln" data-n="1032">    #[inline]</span>
+<span class="ln" data-n="1033">    #[stable(feature = &quot;push_mut&quot;, since = &quot;1.95.0&quot;)]</span>
+<span class="ln" data-n="1034">    #[must_use = &quot;if you don't need a reference to the value, use `Vec::push` instead&quot;]</span>
+<span class="ln" data-n="1035">    pub fn push_mut(&amp;mut self, value: T) -&gt; &amp;mut T {</span>
+<span class="ln" data-n="1036">        // Inform codegen that the length does not change across grow_one().</span>
+<span class="ln" data-n="1037">        let len = self.len;</span>
+<span class="ln" data-n="1038">        // This will panic or abort if we would allocate &gt; isize::MAX bytes</span>
+<span class="ln" data-n="1039">        // or if the length increment would overflow for zero-sized types.</span>
+<span class="ln" data-n="1040">        if len == self.buf.capacity() {</span>
+<span class="ln" data-n="1041">            self.buf.grow_one();</span>
+<span class="ln" data-n="1042">        }</span>
+<span class="ln" data-n="1043">        unsafe {</span>
+<span class="ln" data-n="1044">            let end = self.as_mut_ptr().add(len);</span>
+<span class="ln" data-n="1045">            ptr::write(end, value);</span>
+<span class="ln" data-n="1046">            self.len = len + 1;</span>
+<span class="ln" data-n="1047">            // SAFETY: We just wrote a value to the pointer that will live the lifetime of the reference.</span>
+<span class="ln" data-n="1048">            &amp;mut *end</span>
+<span class="ln" data-n="1049">        }</span>
+<span class="ln" data-n="1050">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">3</span>
+          <h3>grow_amortized: 새 용량은 max(두 배, 필요한 만큼)</h3>
+          <a class="read-where" href="#src=std/alloc/src/raw_vec/mod.rs:497" title="소스 뷰어에서 열기"><code>std/alloc/src/raw_vec/mod.rs</code> 497–533 ↗</a>
+          <span class="read-syms"><a href="#sym=grow_amortized"><code>grow_amortized</code></a><a href="#sym=finish_grow"><code>finish_grow</code></a><a href="#sym=set_ptr_and_cap"><code>set_ptr_and_cap</code></a><a href="#sym=min_non_zero_cap"><code>min_non_zero_cap</code></a></span>
+        </div>
+        <div class="read-text"><p><code>grow_amortized</code>는 세 단계로 새 용량을 정한다.</p><ul><li>518행: 필요한 최소 용량 <code>required_cap</code>은 현재 길이에 더 필요한 개수를 더한 값이다(<code>checked_add</code>).</li><li>522행: <code>cap = cmp::max(self.cap * 2, required_cap)</code>. 520–521행의 주석 "This guarantees exponential growth"가 두 배로 늘리는 규칙이다.</li><li>523행: 다시 <code>min_non_zero_cap</code>과 비교해 지나치게 작은 버퍼를 막는다. 그 함수는 <a href="#src=std/alloc/src/raw_vec/mod.rs:153">같은 파일 153–166행</a>에 있다. 원소 크기가 1바이트면 8, 1024바이트 이하면 4, 그 밖에는 1이 최소 용량이다(154–155행: 할당자는 어차피 8바이트 미만을 8바이트로 올려 잡는다).</li></ul><p>그다음 528행의 <code>finish_grow</code>가 메모리를 실제로 늘리고, 531행의 <code>set_ptr_and_cap</code>이 포인터와 용량을 새 값으로 바꾼다. 실습 2.1에서 용량이 두 배씩 늘어 보이는 까닭이 522행이고, 원소가 <code>u8</code>인 <code>String</code>의 첫 용량이 8인 까닭이 523행이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 497–533 · 37줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/raw_vec/mod.rs" data-from="497" data-to="533"><code><span class="ln" data-n="497">    /// # Safety</span>
+<span class="ln" data-n="498">    /// - `elem_layout` must be valid for `self`, i.e. it must be the same `elem_layout` used to</span>
+<span class="ln" data-n="499">    ///   initially construct `self`</span>
+<span class="ln" data-n="500">    /// - `elem_layout`'s size must be a multiple of its alignment</span>
+<span class="ln" data-n="501">    /// - The sum of `len` and `additional` must be greater than the current capacity</span>
+<span class="ln" data-n="502">    unsafe fn grow_amortized(</span>
+<span class="ln" data-n="503">        &amp;mut self,</span>
+<span class="ln" data-n="504">        len: usize,</span>
+<span class="ln" data-n="505">        additional: usize,</span>
+<span class="ln" data-n="506">        elem_layout: Layout,</span>
+<span class="ln" data-n="507">    ) -&gt; Result&lt;(), TryReserveError&gt; {</span>
+<span class="ln" data-n="508">        // This is ensured by the calling contexts.</span>
+<span class="ln" data-n="509">        debug_assert!(additional &gt; 0);</span>
+<span class="ln" data-n="510"> </span>
+<span class="ln" data-n="511">        if elem_layout.size() == 0 {</span>
+<span class="ln" data-n="512">            // Since we return a capacity of `usize::MAX` when `elem_size` is</span>
+<span class="ln" data-n="513">            // 0, getting to here necessarily means the `RawVec` is overfull.</span>
+<span class="ln" data-n="514">            return Err(CapacityOverflow.into());</span>
+<span class="ln" data-n="515">        }</span>
+<span class="ln" data-n="516"> </span>
+<span class="ln" data-n="517">        // Nothing we can really do about these checks, sadly.</span>
+<span class="ln" data-n="518">        let required_cap = len.checked_add(additional).ok_or(CapacityOverflow)?;</span>
+<span class="ln" data-n="519"> </span>
+<span class="ln" data-n="520">        // This guarantees exponential growth. The doubling cannot overflow</span>
+<span class="ln" data-n="521">        // because `cap &lt;= isize::MAX` and the type of `cap` is `usize`.</span>
+<span class="ln" data-n="522">        let cap = cmp::max(self.cap.as_inner() * 2, required_cap);</span>
+<span class="ln" data-n="523">        let cap = cmp::max(min_non_zero_cap(elem_layout.size()), cap);</span>
+<span class="ln" data-n="524"> </span>
+<span class="ln" data-n="525">        // SAFETY:</span>
+<span class="ln" data-n="526">        // - cap &gt;= len + additional</span>
+<span class="ln" data-n="527">        // - other preconditions passed to caller</span>
+<span class="ln" data-n="528">        let ptr = unsafe { self.finish_grow(cap, elem_layout)? };</span>
+<span class="ln" data-n="529"> </span>
+<span class="ln" data-n="530">        // SAFETY: `finish_grow` would have failed if `cap &gt; isize::MAX`</span>
+<span class="ln" data-n="531">        unsafe { self.set_ptr_and_cap(ptr, cap) };</span>
+<span class="ln" data-n="532">        Ok(())</span>
+<span class="ln" data-n="533">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">4</span>
+          <h3>finish_grow: 있던 메모리를 늘리거나, 새로 잡는다</h3>
+          <a class="read-where" href="#src=std/alloc/src/raw_vec/mod.rs:535" title="소스 뷰어에서 열기"><code>std/alloc/src/raw_vec/mod.rs</code> 535–567 ↗</a>
+          <span class="read-syms"><a href="#sym=finish_grow"><code>finish_grow</code></a><a href="#sym=current_memory"><code>current_memory</code></a><a href="#sym=grow"><code>grow</code></a></span>
+        </div>
+        <div class="read-text"><p><code>finish_grow</code>는 550행의 <code>current_memory</code>로 지금 버퍼가 있는지를 묻는다. 있으면 556행에서 할당자의 <code>grow</code>에 옛 포인터와 옛·새 <code>Layout</code>을 넘겨 <em>있던 메모리를 늘려 달라</em>고 하고, 없으면 559행에서 새로 <code>allocate</code>한다.</p><p><code>Global</code> 할당자의 <code>grow</code>는 <a href="#src=std/alloc/src/alloc.rs:236">alloc/src/alloc.rs 236행</a>의 <code>grow_impl_runtime</code>으로 이어지고, 정렬이 같으면 259행에서 <code>realloc</code>을 부른다. <code>realloc</code>은 자리에서 늘려 줄 수도 있고 새 자리를 잡아 옮겨 줄 수도 있다. 그래서 실습 2.1의 <code>ptr</code>은 늘어날 때마다 반드시 바뀌는 것이 아니라 바뀌기도 하고 그대로이기도 하다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 535–567 · 33줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/raw_vec/mod.rs" data-from="535" data-to="567"><code><span class="ln" data-n="535">    /// # Safety</span>
+<span class="ln" data-n="536">    /// - `elem_layout` must be valid for `self`, i.e. it must be the same `elem_layout` used to</span>
+<span class="ln" data-n="537">    ///   initially construct `self`</span>
+<span class="ln" data-n="538">    /// - `elem_layout`'s size must be a multiple of its alignment</span>
+<span class="ln" data-n="539">    /// - `cap` must be greater than the current capacity</span>
+<span class="ln" data-n="540">    // not marked inline(never) since we want optimizers to be able to observe the specifics of this</span>
+<span class="ln" data-n="541">    // function, see tests/codegen-llvm/vec-reserve-extend.rs.</span>
+<span class="ln" data-n="542">    #[cold]</span>
+<span class="ln" data-n="543">    unsafe fn finish_grow(</span>
+<span class="ln" data-n="544">        &amp;self,</span>
+<span class="ln" data-n="545">        cap: usize,</span>
+<span class="ln" data-n="546">        elem_layout: Layout,</span>
+<span class="ln" data-n="547">    ) -&gt; Result&lt;NonNull&lt;[u8]&gt;, TryReserveError&gt; {</span>
+<span class="ln" data-n="548">        let new_layout = layout_array(cap, elem_layout)?;</span>
+<span class="ln" data-n="549"> </span>
+<span class="ln" data-n="550">        let memory = if let Some((ptr, old_layout)) = unsafe { self.current_memory(elem_layout) } {</span>
+<span class="ln" data-n="551">            // FIXME(const-hack): switch to `debug_assert_eq`</span>
+<span class="ln" data-n="552">            debug_assert!(old_layout.align() == new_layout.align());</span>
+<span class="ln" data-n="553">            unsafe {</span>
+<span class="ln" data-n="554">                // The allocator checks for alignment equality</span>
+<span class="ln" data-n="555">                hint::assert_unchecked(old_layout.align() == new_layout.align());</span>
+<span class="ln" data-n="556">                self.alloc.grow(ptr, old_layout, new_layout)</span>
+<span class="ln" data-n="557">            }</span>
+<span class="ln" data-n="558">        } else {</span>
+<span class="ln" data-n="559">            self.alloc.allocate(new_layout)</span>
+<span class="ln" data-n="560">        };</span>
+<span class="ln" data-n="561"> </span>
+<span class="ln" data-n="562">        // FIXME(const-hack): switch back to `map_err`</span>
+<span class="ln" data-n="563">        match memory {</span>
+<span class="ln" data-n="564">            Ok(memory) =&gt; Ok(memory),</span>
+<span class="ln" data-n="565">            Err(_) =&gt; Err(AllocError { layout: new_layout, non_exhaustive: () }.into()),</span>
+<span class="ln" data-n="566">        }</span>
+<span class="ln" data-n="567">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">5</span>
+          <h3>String은 Vec&lt;u8&gt; 하나다</h3>
+          <a class="read-where" href="#src=std/alloc/src/string.rs:1090" title="소스 뷰어에서 열기"><code>std/alloc/src/string.rs</code> 1090–1112 ↗</a>
+          <span class="read-syms"><a href="#sym=push_str"><code>push_str</code></a><a href="#sym=extend_from_slice"><code>extend_from_slice</code></a></span>
+        </div>
+        <div class="read-text"><p><code>String</code>의 정의는 <a href="#src=std/alloc/src/string.rs:353">353–355행</a>의 <code>pub struct String { vec: Vec&lt;u8&gt; }</code>이 전부다. <code>String::new</code>도 <code>String { vec: Vec::new() }</code>일 뿐이다(447행).</p><p>실습 2.1이 부르는 <code>push_str</code>은 1111행의 <code>self.vec.extend_from_slice(string.as_bytes())</code>로 끝난다. 글자를 붙이는 일은 곧 <code>Vec&lt;u8&gt;</code>에 바이트를 더하는 일이다. 그 길은 <code>extend_from_slice</code> → <code>append_elements</code>(vec/mod.rs 2930행, 2932행에서 <code>reserve</code>) → <code>buf.reserve</code>(1471행) → 앞 항목의 <code>grow_amortized</code>이다. 그래서 <code>String</code>의 용량과 주소가 <code>Vec</code>과 같은 방식으로 변한다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1090–1112 · 23줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/string.rs" data-from="1090" data-to="1112"><code><span class="ln" data-n="1090">    /// Appends a given string slice onto the end of this `String`.</span>
+<span class="ln" data-n="1091">    ///</span>
+<span class="ln" data-n="1092">    /// # Panics</span>
+<span class="ln" data-n="1093">    ///</span>
+<span class="ln" data-n="1094">    /// Panics if the new capacity exceeds `isize::MAX` _bytes_.</span>
+<span class="ln" data-n="1095">    ///</span>
+<span class="ln" data-n="1096">    /// # Examples</span>
+<span class="ln" data-n="1097">    ///</span>
+<span class="ln" data-n="1098">    /// ```</span>
+<span class="ln" data-n="1099">    /// let mut s = String::from(&quot;foo&quot;);</span>
+<span class="ln" data-n="1100">    ///</span>
+<span class="ln" data-n="1101">    /// s.push_str(&quot;bar&quot;);</span>
+<span class="ln" data-n="1102">    ///</span>
+<span class="ln" data-n="1103">    /// assert_eq!(&quot;foobar&quot;, s);</span>
+<span class="ln" data-n="1104">    /// ```</span>
+<span class="ln" data-n="1105">    #[cfg(not(no_global_oom_handling))]</span>
+<span class="ln" data-n="1106">    #[inline]</span>
+<span class="ln" data-n="1107">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="1108">    #[rustc_confusables(&quot;append&quot;, &quot;push&quot;)]</span>
+<span class="ln" data-n="1109">    #[rustc_diagnostic_item = &quot;string_push_str&quot;]</span>
+<span class="ln" data-n="1110">    pub fn push_str(&amp;mut self, string: &amp;str) {</span>
+<span class="ln" data-n="1111">        self.vec.extend_from_slice(string.as_bytes())</span>
+<span class="ln" data-n="1112">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">6</span>
+          <h3>Drop for Vec: 원소를 먼저 버리고, 메모리는 RawVec이 푼다</h3>
+          <a class="read-where" href="#src=std/alloc/src/vec/mod.rs:4278" title="소스 뷰어에서 열기"><code>std/alloc/src/vec/mod.rs</code> 4278–4289 ↗</a>
+          <span class="read-syms"><a href="#sym=drop"><code>drop</code></a><a href="#sym=drop_in_place"><code>drop_in_place</code></a></span>
+        </div>
+        <div class="read-text"><p>4279행의 <code>Drop for Vec</code>이 하는 일은 4285행 하나다. 원소 <code>len</code>개짜리 슬라이스를 만들어 <code>ptr::drop_in_place</code>로 각 원소의 drop을 부른다. 4287행의 주석 "RawVec handles deallocation"대로 버퍼 자체를 풀어 주는 일은 필드 <code>buf</code>의 drop, 곧 <a href="#src=std/alloc/src/raw_vec/mod.rs:420">raw_vec/mod.rs 420행</a>이 맡는다. 그곳의 주석(421행)은 반대로 "Frees the memory owned by the RawVec <em>without</em> trying to drop its contents"라고 적어 두었다. 일을 둘로 나누어 아무것도 두 번 drop하지 않게 한 것이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 4278–4289 · 12줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/vec/mod.rs" data-from="4278" data-to="4289"><code><span class="ln" data-n="4278">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="4279">unsafe impl&lt;#[may_dangle] T, A: Allocator&gt; Drop for Vec&lt;T, A&gt; {</span>
+<span class="ln" data-n="4280">    fn drop(&amp;mut self) {</span>
+<span class="ln" data-n="4281">        unsafe {</span>
+<span class="ln" data-n="4282">            // use drop for [T]</span>
+<span class="ln" data-n="4283">            // use a raw slice to refer to the elements of the vector as weakest necessary type;</span>
+<span class="ln" data-n="4284">            // could avoid questions of validity in certain cases</span>
+<span class="ln" data-n="4285">            ptr::drop_in_place(ptr::slice_from_raw_parts_mut(self.as_mut_ptr(), self.len))</span>
+<span class="ln" data-n="4286">        }</span>
+<span class="ln" data-n="4287">        // RawVec handles deallocation</span>
+<span class="ln" data-n="4288">    }</span>
+<span class="ln" data-n="4289">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">7</span>
+          <h3>mem::drop: 본문이 빈 함수</h3>
+          <a class="read-where" href="#src=std/core/src/mem/mod.rs:996" title="소스 뷰어에서 열기"><code>std/core/src/mem/mod.rs</code> 996–1004 ↗</a>
+          <span class="read-syms"><a href="#sym=drop"><code>drop</code></a></span>
+        </div>
+        <div class="read-text"><p>실습 <a href="#ex=s2_drop">2.2</a>에서 쓴 <code>drop(c)</code>가 1000행의 함수다. 본문 <code>{ }</code>에 아무 일도 없다. 값을 <code>_x</code>라는 매개변수로 <em>소유권째</em> 받았고, 함수가 끝날 때 <code>_x</code>가 스코프를 벗어나면서 그 값의 drop이 불린다. <code>drop</code>이 특별한 문법이 아니라 소유권을 받아 아무것도 하지 않는 함수일 뿐이라는 강의 내용이 이 아홉 줄에 그대로 있다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 996–1004 · 9줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/mem/mod.rs" data-from="996" data-to="1004"><code><span class="ln" data-n="996">#[inline]</span>
+<span class="ln" data-n="997">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="998">#[rustc_const_unstable(feature = &quot;const_destruct&quot;, issue = &quot;133214&quot;)]</span>
+<span class="ln" data-n="999">#[rustc_diagnostic_item = &quot;mem_drop&quot;]</span>
+<span class="ln" data-n="1000">pub const fn drop&lt;T&gt;(_x: T)</span>
+<span class="ln" data-n="1001">where</span>
+<span class="ln" data-n="1002">    T: [const] Destruct,</span>
+<span class="ln" data-n="1003">{</span>
+<span class="ln" data-n="1004">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">8</span>
+          <h3>Drop 트레이트 문서: drop되는 순서</h3>
+          <a class="read-where" href="#src=std/core/src/ops/drop.rs:87" title="소스 뷰어에서 열기"><code>std/core/src/ops/drop.rs</code> 87–137 ↗</a>
+          <span class="read-syms"><a href="#sym=Drop"><code>Drop</code></a></span>
+        </div>
+        <div class="read-text"><p><code>Drop</code> 트레이트의 문서다. 87–93행은 구조체의 필드가 선언한 순서로 drop된다고 적는다("first <code>one</code>, then <code>two</code>"). 95행은 그와 달리 "local variables are dropped in reverse order", 곧 지역 변수는 선언의 반대 순서로 drop된다고 적는다. 실습 2.2에서 <code>drop c → end of block → drop b → drop a → end of main → drop outer</code>로 출력된 순서가 이 규칙이다.</p><p>같은 문서의 <a href="#src=std/core/src/ops/drop.rs:131">131–136행</a>은 <code>Copy</code>와 <code>Drop</code>을 한 타입에 함께 구현할 수 없다고 적는다. 213행은 <code>Drop::drop</code>을 직접 부를 수 없고(E0040) <code>mem::drop</code>을 쓰라 안내한다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 87–137 · 51줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/ops/drop.rs" data-from="87" data-to="137"><code><span class="ln" data-n="87">/// ## Drop order</span>
+<span class="ln" data-n="88">///</span>
+<span class="ln" data-n="89">/// Which of our two `HasDrop` drops first, though? For structs, it's the same</span>
+<span class="ln" data-n="90">/// order that they're declared: first `one`, then `two`. If you'd like to try</span>
+<span class="ln" data-n="91">/// this yourself, you can modify `HasDrop` above to contain some data, like an</span>
+<span class="ln" data-n="92">/// integer, and then use it in the `println!` inside of `Drop`. This behavior is</span>
+<span class="ln" data-n="93">/// guaranteed by the language.</span>
+<span class="ln" data-n="94">///</span>
+<span class="ln" data-n="95">/// Unlike for structs, local variables are dropped in reverse order:</span>
+<span class="ln" data-n="96">///</span>
+<span class="ln" data-n="97">/// ```rust</span>
+<span class="ln" data-n="98">/// struct Foo;</span>
+<span class="ln" data-n="99">///</span>
+<span class="ln" data-n="100">/// impl Drop for Foo {</span>
+<span class="ln" data-n="101">///     fn drop(&amp;mut self) {</span>
+<span class="ln" data-n="102">///         println!(&quot;Dropping Foo!&quot;)</span>
+<span class="ln" data-n="103">///     }</span>
+<span class="ln" data-n="104">/// }</span>
+<span class="ln" data-n="105">///</span>
+<span class="ln" data-n="106">/// struct Bar;</span>
+<span class="ln" data-n="107">///</span>
+<span class="ln" data-n="108">/// impl Drop for Bar {</span>
+<span class="ln" data-n="109">///     fn drop(&amp;mut self) {</span>
+<span class="ln" data-n="110">///         println!(&quot;Dropping Bar!&quot;)</span>
+<span class="ln" data-n="111">///     }</span>
+<span class="ln" data-n="112">/// }</span>
+<span class="ln" data-n="113">///</span>
+<span class="ln" data-n="114">/// fn main() {</span>
+<span class="ln" data-n="115">///     let _foo = Foo;</span>
+<span class="ln" data-n="116">///     let _bar = Bar;</span>
+<span class="ln" data-n="117">/// }</span>
+<span class="ln" data-n="118">/// ```</span>
+<span class="ln" data-n="119">///</span>
+<span class="ln" data-n="120">/// This will print</span>
+<span class="ln" data-n="121">///</span>
+<span class="ln" data-n="122">/// ```text</span>
+<span class="ln" data-n="123">/// Dropping Bar!</span>
+<span class="ln" data-n="124">/// Dropping Foo!</span>
+<span class="ln" data-n="125">/// ```</span>
+<span class="ln" data-n="126">///</span>
+<span class="ln" data-n="127">/// Please see [the reference] for the full rules.</span>
+<span class="ln" data-n="128">///</span>
+<span class="ln" data-n="129">/// [the reference]: https://doc.rust-lang.org/reference/destructors.html</span>
+<span class="ln" data-n="130">///</span>
+<span class="ln" data-n="131">/// ## `Copy` and `Drop` are exclusive</span>
+<span class="ln" data-n="132">///</span>
+<span class="ln" data-n="133">/// You cannot implement both [`Copy`] and `Drop` on the same type. Types that</span>
+<span class="ln" data-n="134">/// are `Copy` get implicitly duplicated by the compiler, making it very</span>
+<span class="ln" data-n="135">/// hard to predict when, and how often destructors will be executed. As such,</span>
+<span class="ln" data-n="136">/// these types cannot have destructors.</span>
+<span class="ln" data-n="137">///</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">9</span>
+          <h3>Copy와 Clone: 트레이트 문서가 말하는 차이</h3>
+          <a class="read-where" href="#src=std/core/src/marker.rs:351" title="소스 뷰어에서 열기"><code>std/core/src/marker.rs</code> 351–365 ↗</a>
+          <span class="read-syms"><a href="#sym=Copy"><code>Copy</code></a><a href="#sym=Clone"><code>Clone</code></a></span>
+        </div>
+        <div class="read-text"><p><code>Copy</code> 트레이트 문서의 한 단락이다. 353–354행: <code>Copy</code>의 복사는 대입 등에서 저절로 일어나고 그 동작은 바꿀 수 없으며 항상 단순한 비트 단위 복사다. 356–361행: <code>Clone</code>은 <code>x.clone()</code>이라고 명시적으로 부르는 일이고, <code>String</code>의 <code>Clone</code> 구현은 힙에 있는 문자열 버퍼까지 복사해야 한다. <code>String</code>을 비트 단위로만 복사하면 포인터만 겹쳐서 나중에 이중 해제가 난다. 그래서 360–361행의 결론은 <code>String</code>이 <code>Clone</code>이지만 <code>Copy</code>는 아니라는 것이다.</p><p>실습 2.3에서 <code>history.push(line.clone())</code>은 이 힙 복사를 부르는 줄이다(<a href="#src=std/alloc/src/string.rs:2363">string.rs 2363행</a>). 정수 <code>count</code>를 <code>copied</code>에 넣은 뒤에도 <code>count</code>가 살아 있는 까닭은 471–481행의 목록에 정수 타입이 <code>Copy</code>로 적혀 있기 때문이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 351–365 · 15줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/marker.rs" data-from="351" data-to="365"><code><span class="ln" data-n="351">/// ## What's the difference between `Copy` and `Clone`?</span>
+<span class="ln" data-n="352">///</span>
+<span class="ln" data-n="353">/// Copies happen implicitly, for example as part of an assignment `y = x`. The behavior of</span>
+<span class="ln" data-n="354">/// `Copy` is not overloadable; it is always a simple bit-wise copy.</span>
+<span class="ln" data-n="355">///</span>
+<span class="ln" data-n="356">/// Cloning is an explicit action, `x.clone()`. The implementation of [`Clone`] can</span>
+<span class="ln" data-n="357">/// provide any type-specific behavior necessary to duplicate values safely. For example,</span>
+<span class="ln" data-n="358">/// the implementation of [`Clone`] for [`String`] needs to copy the pointed-to string</span>
+<span class="ln" data-n="359">/// buffer in the heap. A simple bitwise copy of [`String`] values would merely copy the</span>
+<span class="ln" data-n="360">/// pointer, leading to a double free down the line. For this reason, [`String`] is [`Clone`]</span>
+<span class="ln" data-n="361">/// but not `Copy`.</span>
+<span class="ln" data-n="362">///</span>
+<span class="ln" data-n="363">/// [`Clone`] is a supertrait of `Copy`, so everything which is `Copy` must also implement</span>
+<span class="ln" data-n="364">/// [`Clone`]. If a type is `Copy` then its [`Clone`] implementation only needs to return `*self`</span>
+<span class="ln" data-n="365">/// (see the example above).</span></code></pre>
+        </details>
+      </article>
+    </section>
     <article class="notes" id="notes-w03">
       <h2 class="notes-title">3주차 Session 2 · 소유권을 눈으로 보기</h2>
-
 <h2>이론과 실습의 연결</h2>
 <table>
 <thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
@@ -276,9 +664,26 @@
 <p>지역 변수는 선언의 <strong>반대 순서</strong>로 버려집니다. <code>drop(c)</code>는 특별한 문법이 아니라 소유권을 받아서 아무것도 하지 않는 함수입니다.</p>
 <h2>다음 주로 이어지는 질문</h2>
 <p>2.4의 <code>total_len</code>은 벡터를 받았다가 튜플로 돌려줍니다. 읽기만 할 함수가 소유권까지 받아야 할까요?</p>
-
     </article>
   </div>
+  <div id="code-modal" hidden>
+    <div class="code-win" role="dialog" aria-modal="true" aria-label="소스 뷰어">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="code-title">src/</span>
+        <span id="code-meta"></span>
+        <button id="code-close" class="ghost-btn" type="button" aria-label="닫기">✕ 닫기</button>
+      </div>
+      <div class="code-main">
+        <div id="code-scroll"><pre id="code-body"></pre></div>
+        <aside id="sym-panel" hidden>
+          <header><b id="sym-name"></b><button id="sym-close" class="ghost-btn" type="button" aria-label="닫기">✕</button></header>
+          <div id="sym-body"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
   <script src="../js/lab.js"></script>
+  <script src="../js/codeview.js"></script>
 </body>
 </html>

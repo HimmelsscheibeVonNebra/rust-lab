@@ -1,78 +1,84 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-title-en="Structs, Enums, Pattern Matching · Rust Lab" data-title-ko="구조체, 열거형, 패턴 매칭 · Rust Lab">
+<html lang="ko" data-lang="ko" data-langs="ko" data-lang-key="rust-lab-lang" data-title-en="Structs, Enums, Pattern Matching · Rust Lab" data-title-ko="구조체, 열거형, 패턴 매칭 · Rust Lab">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Structs, Enums, Pattern Matching · Rust Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <title>구조체, 열거형, 패턴 매칭 · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ffffff'%3Ers%3C/text%3E%3C/svg%3E">
   <script src="../js/lang.js"></script>
   <link rel="stylesheet" href="../css/style.css">
+<style>:root{--logo-bg: #b7410e; --logo-fg: #ffffff; --accent: #b7410e; --accent-strong: #8f3107; --accent-soft: #f8e9e1; --accent-text: #ffffff; --mark: #f5a44a; --mark-ink: #2b1600;}@media (prefers-color-scheme: dark){:root{--accent: #f0895f; --accent-strong: #f5a785; --accent-soft: #33201a; --accent-text: #0d1520;}}</style>
   <link rel="stylesheet" href="../vendor/xterm/xterm.css">
   <script src="../vendor/xterm/xterm.js"></script>
   <script src="../build/libv86.js"></script>
+  <script src="../js/vm.js"></script>
 </head>
-<body data-root="../" data-lab-dir="w05">
+<body data-root="../" data-site="{&quot;sourceRoot&quot;:&quot;src&quot;,&quot;langs&quot;:[&quot;ko&quot;]}" data-vm="{&quot;memoryMb&quot;:512,&quot;vgaMemoryMb&quot;:2,&quot;display&quot;:&quot;serial&quot;,&quot;kernel&quot;:&quot;images/bzImage&quot;,&quot;initrd&quot;:&quot;images/rootfs.cpio.gz&quot;,&quot;cmdline&quot;:&quot;console=ttyS0 rdinit=/init loglevel=1&quot;,&quot;dirArg&quot;:&quot;lab.dir={dir}&quot;,&quot;home&quot;:&quot;/home/student&quot;,&quot;cd&quot;:&quot;cd ~/{dir}&quot;,&quot;filesystem&quot;:{&quot;basefs&quot;:&quot;images/9p/fs.json&quot;,&quot;baseurl&quot;:&quot;images/9p/base/&quot;},&quot;ready&quot;:&quot;Lab -- &quot;,&quot;prompt&quot;:&quot;student@rust-lab:[^\\n]*\\$ $&quot;,&quot;termBar&quot;:&quot;student@rust-lab&quot;,&quot;bootSeconds&quot;:&quot;5–15&quot;,&quot;dir&quot;:&quot;w05&quot;}">
   <div class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">rs</span><span>Rust Lab</span></a>
       <details class="toc">
-        <summary><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <summary><span class="toc-num">05</span>구조체, 열거형, 패턴 매칭<span class="toc-caret" aria-hidden="true">▾</span></summary>
         <ol class="toc-menu">
-          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
-          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
-          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
-          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
-          <li><a href="../w05/index.html" aria-current="page"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
-          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
-          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
-          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
-          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+          <li><a href="../w01/index.html"><span class="toc-num">01</span>Rust 시작하기: 도구와 첫 프로그램</a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span>변수, 타입, 함수, 제어 흐름</a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span>소유권</a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span>참조자, 대여, 슬라이스</a></li>
+          <li><a href="../w05/index.html" aria-current="page"><span class="toc-num">05</span>구조체, 열거형, 패턴 매칭</a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span>모듈과 컬렉션</a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span>오류 처리</a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span>자유 실습</a></li>
         </ol>
       </details>
-      <nav class="chapnav" aria-label="Chapters / 장">
-        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
-        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
-        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
-        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
-        <a href="../w05/index.html" aria-current="page" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
-        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
-        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
-        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      <details class="toc src-toc" id="srctoc">
+        <summary>표준 라이브러리 소스<span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <div class="toc-menu src-menu">
+          <input id="src-search" type="search" placeholder="심볼·파일 검색 (예: do_fork, fork.c)" autocomplete="off" spellcheck="false" aria-label="소스 검색">
+          <ol id="src-menu"></ol>
+        </div>
+      </details>
+      <nav class="chapnav" aria-label="장 바로가기">
+        <a href="../w01/index.html" title="Rust 시작하기: 도구와 첫 프로그램">1주 도구</a>
+        <a href="../w02/index.html" title="변수, 타입, 함수, 제어 흐름">2주 기본 문법</a>
+        <a href="../w03/index.html" title="소유권">3주 소유권</a>
+        <a href="../w04/index.html" title="참조자, 대여, 슬라이스">4주 대여</a>
+        <a href="../w05/index.html" aria-current="page" title="구조체, 열거형, 패턴 매칭">5주 구조체</a>
+        <a href="../w06/index.html" title="모듈과 컬렉션">6주 모듈</a>
+        <a href="../w07/index.html" title="오류 처리">7주 오류 처리</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language / 언어">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
-      </div>
+
     </div>
   </div>
   <div class="page">
   <header class="page-head">
     <div class="page-head-top">
-      <span class="eyebrow"><span lang="en">Week 05 · 4 examples</span><span lang="ko">05주차 · 예제 4개</span></span>
-      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스">← 04 <span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a><a class="next" href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션">06 <span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span> →</a></nav>
+      <span class="eyebrow">05장 · 예제 4개</span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w04/index.html" title="참조자, 대여, 슬라이스">← 04 4주 대여</a><a class="next" href="../w06/index.html" title="모듈과 컬렉션">06 6주 모듈 →</a></nav>
     </div>
-    <h1><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></h1>
-    <p class="lead">키-값 저장소를 구조체로, 명령을 열거형으로 만들고 match로 빠짐없이 처리합니다. <a href="#notes-w05"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+    <h1>구조체, 열거형, 패턴 매칭</h1>
+    <div class="lead"><p>키-값 저장소를 구조체로, 명령을 열거형으로 만들고 match로 빠짐없이 처리합니다. <span class="muted">·</span> <a href="#analysis-w05">소스 분석 ↓</a> · <a href="#notes-w05">강의 내용 ↓</a></p></div>
   </header>
   <main>
     <section class="machine">
       <div class="toolbar">
-        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
-        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <button id="reset" type="button">재부팅</button>
+        <label class="upload">파일 올리기<input id="upload" type="file" multiple hidden></label>
         <form id="download-form" class="download">
           <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
-          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+          <button type="submit">받기</button>
         </form>
-        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+        <span id="status" role="status">준비 중…</span>
       </div>
       <div class="term-window">
         <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
         <div class="terminal-wrap"><div id="terminal"></div></div>
       </div>
-      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+      <div class="hint">편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 뒤 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 수십 초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</div>
+      <div class="hint">예제 코드는 모두 가상 머신의 홈 디렉터리에 있습니다. 이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 머신에서 그 디렉터리로 이동하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅).</div>
     </section>
     <aside class="guide">
       <nav class="ex-picker" aria-label="Examples / 예제">
-        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+        <h2>예제</h2>
       <div class="ex-group">
         <div class="ex-buttons">
           <button type="button" data-pick="s1_entry_store" aria-pressed="true">s1_entry_store</button>
@@ -85,7 +91,7 @@
       <section class="ex-panel" data-ex="s1_entry_store" data-dir="w05">
         <h2>s1_entry_store <span class="muted">~/w05</span></h2>
         <p>2.1 Entry와 Store — 구조체 정의와 생성, 필드 접근, #[derive(Debug)].</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s1_entry_store" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s1_entry_store">▶</button><code>cargo run --bin s1_entry_store</code></div>
@@ -96,7 +102,7 @@
       <section class="ex-panel" data-ex="s2_set_len" data-dir="w05" hidden>
         <h2>s2_set_len <span class="muted">~/w05</span></h2>
         <p>2.2 set과 len — impl 블록, 연관 함수 new, &amp;self와 &amp;mut self.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s2_set_len" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s2_set_len">▶</button><code>cargo run --bin s2_set_len</code></div>
@@ -107,7 +113,7 @@
       <section class="ex-panel" data-ex="s3_get_del" data-dir="w05" hidden>
         <h2>s3_get_del <span class="muted">~/w05</span></h2>
         <p>2.3 get과 del: Option — 없을 수도 있는 값을 타입으로 표현하고 match / if let / unwrap_or로 꺼냅니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s3_get_del" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s3_get_del">▶</button><code>cargo run --bin s3_get_del</code></div>
@@ -117,10 +123,10 @@
       <section class="ex-panel" data-ex="s4_command" data-dir="w05" hidden>
         <h2>s4_command <span class="muted">~/w05</span></h2>
         <p>2.4 Command와 match — 문자열 비교의 나열을 열거형으로 바꾸면 컴파일러가 빠진 경우를 찾아 줍니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
-          <div class="cmd"><button type="button" data-cmd="printf 'set name Alice\nget name\ndel name\nget name\nfly\nquit\n' | cargo run -q --bin s4_command" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'set name Alice\nget name\ndel name\nget name\nfly\nquit\n' | cargo run -q --bin s4_command">▶</button><code>printf 'set name Alice\nget name\ndel name\nget name\nfly\nquit\n' | cargo run -q --bin s4_command</code></div>
+          <div class="cmd"><button type="button" data-cmd="printf &apos;set name Alice\nget name\ndel name\nget name\nfly\nquit\n&apos; | cargo run -q --bin s4_command" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf &apos;set name Alice\nget name\ndel name\nget name\nfly\nquit\n&apos; | cargo run -q --bin s4_command">▶</button><code>printf 'set name Alice\nget name\ndel name\nget name\nfly\nquit\n' | cargo run -q --bin s4_command</code></div>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="rustc errors/e0004_match.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc errors/e0004_match.rs">▶</button><code>rustc errors/e0004_match.rs</code></div>
@@ -132,13 +138,14 @@
         </li>
       </ol>
       </section>
+
     </aside>
   </main>
   <section class="sources">
-    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <h2>소스</h2>
     <div class="ex-sources" data-ex="s1_entry_store">
     <details class="source" open data-path="/home/student/w05/src/bin/s1_entry_store.rs">
-      <summary>src/bin/s1_entry_store.rs <span class="muted src-lines" data-lines="25"><span lang="en">25 lines</span><span lang="ko">25줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s1_entry_store.rs <span class="muted src-lines" data-lines="25">25줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 5주차 2.1 -- Entry 와 Store: 구조체 정의, 생성, 필드 접근, derive(Debug)</span>
 <span class="ln">#[derive(Debug)]</span>
 <span class="ln">struct Entry {</span>
@@ -168,7 +175,7 @@
     </div>
     <div class="ex-sources" data-ex="s2_set_len" hidden>
     <details class="source" open data-path="/home/student/w05/src/bin/s2_set_len.rs">
-      <summary>src/bin/s2_set_len.rs <span class="muted src-lines" data-lines="43"><span lang="en">43 lines</span><span lang="ko">43줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s2_set_len.rs <span class="muted src-lines" data-lines="43">43줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 5주차 2.2 -- set 과 len: impl 블록, &amp;self 와 &amp;mut self</span>
 <span class="ln">#[derive(Debug)]</span>
 <span class="ln">struct Entry {</span>
@@ -216,7 +223,7 @@
     </div>
     <div class="ex-sources" data-ex="s3_get_del" hidden>
     <details class="source" open data-path="/home/student/w05/src/bin/s3_get_del.rs">
-      <summary>src/bin/s3_get_del.rs <span class="muted src-lines" data-lines="77"><span lang="en">77 lines</span><span lang="ko">77줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s3_get_del.rs <span class="muted src-lines" data-lines="77">77줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 5주차 2.3 -- get 과 del: Option&lt;T&gt;, match, if let</span>
 <span class="ln">#[derive(Debug)]</span>
 <span class="ln">struct Entry {</span>
@@ -298,7 +305,7 @@
     </div>
     <div class="ex-sources" data-ex="s4_command" hidden>
     <details class="source" open data-path="/home/student/w05/src/bin/s4_command.rs">
-      <summary>src/bin/s4_command.rs <span class="muted src-lines" data-lines="123"><span lang="en">123 lines</span><span lang="ko">123줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s4_command.rs <span class="muted src-lines" data-lines="123">123줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 5주차 2.4 -- Command 와 match: 열거형으로 명령을 표현하고 빠짐없이 처리한다</span>
 <span class="ln">use std::io::{self, Write};</span>
 <span class="ln"> </span>
@@ -424,7 +431,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/w05/errors/e0004_match.rs">
-      <summary>errors/e0004_match.rs <span class="muted src-lines" data-lines="19"><span lang="en">19 lines</span><span lang="ko">19줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>errors/e0004_match.rs <span class="muted src-lines" data-lines="19">19줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// E0004: match 는 모든 variant 를 다뤄야 한다. Del 이 빠졌다.</span>
 <span class="ln">// 고치기: `Command::Del(k) =&gt; { ... }` 를 추가하거나 `_ =&gt; ...` 로 나머지를 받는다.</span>
 <span class="ln">enum Command {</span>
@@ -447,9 +454,205 @@
     </details>
     </div>
   </section>
+    <section class="analysis" id="analysis-w05">
+      <h2>5주차 소스 분석 — Option, Debug, Vec, String</h2>
+      <div class="analysis-intro"><p>5주차 실습은 구조체(<code>Entry</code>, <code>Store</code>), <code>impl</code> 블록, <code>Option</code>, 열거형과 <code>match</code>이다. 이 중 표준 라이브러리 소스에서 직접 읽을 수 있는 것은 넷이다. (1) <code>Option</code>은 변형 두 개짜리 열거형이고 <code>unwrap</code>·<code>unwrap_or</code>는 그 위의 <code>match</code> 몇 줄이다. (2) <code>#[derive(Debug)]</code>의 출력은 <code>Debug</code> 포맷터가 만들고, <code>{:#?}</code>의 차이는 플래그 하나다. (3) <code>Vec::push</code>와 <code>len</code>. (4) <code>String</code>이 <code>str</code>과 같은지 어떻게 비교하고 <code>{}</code>로 어떻게 찍히는가.</p><p>구조체 필드, <code>impl</code> 블록, <code>self</code>·<code>&amp;self</code>·<code>&amp;mut self</code>, 그리고 <code>match</code>가 경우를 빠짐없이 봤는지 검사하는 것(<code>errors/e0004_match.rs</code>의 E0004)은 컴파일러가 만드는 규칙이라 표준 라이브러리 소스에는 없다.</p></div>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">1</span>
+          <h3>Option은 변형 두 개짜리 열거형이다: None, Some(T)</h3>
+          <a class="read-where" href="#src=std/core/src/option.rs:597" title="소스 뷰어에서 열기"><code>std/core/src/option.rs</code> 597–606 ↗</a>
+          <span class="read-syms"><a href="#sym=Option"><code>Option</code></a></span>
+        </div>
+        <div class="read-text"><p>실습 <a href="#ex=s3_get_del">2.3</a>의 <code>get</code>이 돌려주는 값의 타입은 597행의 열거형이다. 변형은 둘이다: 601행 <code>None</code>(값 없음), 605행 <code>Some(T)</code>(값 있음). 2.4에서 만드는 <code>Command</code> 열거형과 같은 모양이고, 변형마다 값을 하나 더 들 수 있다는 점까지 같다.</p><p>599행·603행의 <code>#[lang = "None"]</code>, <code>#[lang = "Some"]</code>은 컴파일러가 이 변형을 특별히 알아보는 표시다. 2.3의 <code>if let Some(value) = store.get("lang")</code>이 대조하는 이름이 바로 이것이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 597–606 · 10줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/option.rs" data-from="597" data-to="606"><code><span class="ln" data-n="597">pub enum Option&lt;T&gt; {</span>
+<span class="ln" data-n="598">    /// No value.</span>
+<span class="ln" data-n="599">    #[lang = &quot;None&quot;]</span>
+<span class="ln" data-n="600">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="601">    None,</span>
+<span class="ln" data-n="602">    /// Some value of type `T`.</span>
+<span class="ln" data-n="603">    #[lang = &quot;Some&quot;]</span>
+<span class="ln" data-n="604">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="605">    Some(#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)] T),</span>
+<span class="ln" data-n="606">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">2</span>
+          <h3>unwrap: match 하나가 전부 — None이면 unwrap_failed</h3>
+          <a class="read-where" href="#src=std/core/src/option.rs:1010" title="소스 뷰어에서 열기"><code>std/core/src/option.rs</code> 1010–1015 ↗</a>
+          <span class="read-syms"><a href="#sym=unwrap"><code>unwrap</code></a><a href="#sym=unwrap_failed"><code>unwrap_failed</code></a></span>
+        </div>
+        <div class="read-text"><p><code>unwrap</code>의 본문은 다섯 줄이다. 1012행 <code>Some(val) =&gt; val</code>은 값을 꺼내 돌려주고, 1013행 <code>None =&gt; unwrap_failed()</code>은 2247행의 함수로 가서 2248행 <code>panic("called `Option::unwrap()` on a `None` value")</code>을 부른다. 7주차 2.1에서 보게 될 그 문장이 여기서 나온다.</p><p>즉 <code>unwrap</code>은 "없으면 죽인다"를 선택한 편의 메서드일 뿐 언어의 특별한 기능이 아니다. 2.3에서 <code>None</code>일 때 다른 일을 하도록 여러분이 쓴 <code>match</code>와 뼈대가 같다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1010–1015 · 6줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/option.rs" data-from="1010" data-to="1015"><code><span class="ln" data-n="1010">    pub const fn unwrap(self) -&gt; T {</span>
+<span class="ln" data-n="1011">        match self {</span>
+<span class="ln" data-n="1012">            Some(val) =&gt; val,</span>
+<span class="ln" data-n="1013">            None =&gt; unwrap_failed(),</span>
+<span class="ln" data-n="1014">        }</span>
+<span class="ln" data-n="1015">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">3</span>
+          <h3>unwrap_or: None이면 넘겨받은 기본값</h3>
+          <a class="read-where" href="#src=std/core/src/option.rs:1035" title="소스 뷰어에서 열기"><code>std/core/src/option.rs</code> 1035–1043 ↗</a>
+          <span class="read-syms"><a href="#sym=unwrap_or"><code>unwrap_or</code></a></span>
+        </div>
+        <div class="read-text"><p>2.3의 마지막 줄 <code>store.get("lang").unwrap_or("unknown")</code>이 쓰는 메서드다. 1039–1042행의 <code>match</code> 하나: <code>Some(x)</code>면 그 값, <code>None</code>이면 1041행에서 인자로 받은 <code>default</code>를 돌려준다. 패닉이 없다 — 값이 없다는 사실을 "다른 값으로 바꿔" 처리한 것이다.</p><p>1037행 <code>T: [const] Destruct</code>는 이 함수가 <code>const fn</code>이라서 붙은 제약이다: <code>match</code>로 흘러간 쪽의 값을 이 함수 안에서 버릴 수 있어야 한다는 뜻이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1035–1043 · 9줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/option.rs" data-from="1035" data-to="1043"><code><span class="ln" data-n="1035">    pub const fn unwrap_or(self, default: T) -&gt; T</span>
+<span class="ln" data-n="1036">    where</span>
+<span class="ln" data-n="1037">        T: [const] Destruct,</span>
+<span class="ln" data-n="1038">    {</span>
+<span class="ln" data-n="1039">        match self {</span>
+<span class="ln" data-n="1040">            Some(x) =&gt; x,</span>
+<span class="ln" data-n="1041">            None =&gt; default,</span>
+<span class="ln" data-n="1042">        }</span>
+<span class="ln" data-n="1043">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">4</span>
+          <h3>#[derive(Debug)]가 부르는 것: debug_struct(이름).field(…).finish()</h3>
+          <a class="read-where" href="#src=std/core/src/fmt/mod.rs:2448" title="소스 뷰어에서 열기"><code>std/core/src/fmt/mod.rs</code> 2448–2450 ↗</a>
+          <span class="read-syms"><a href="#sym=debug_struct"><code>debug_struct</code></a><a href="#sym=Debug"><code>Debug</code></a></span>
+        </div>
+        <div class="read-text"><p>2.1의 <code>#[derive(Debug)]</code>는 <code>Entry</code>를 위한 <code>impl Debug for Entry</code>를 컴파일러가 대신 만들어 주는 것이다. 그 본문은 2448행 <code>debug_struct</code>로 구조체 이름을 등록하고, 필드마다 <code>.field(…)</code>를 부르고, 마지막에 <code>.finish()</code>를 부른다. <code>{:?}</code>로 찍힌 <code>Entry { key: …, value: … }</code> 모양은 여러분의 코드가 아니라 이 포맷터가 정한다.</p><p>트레이트 자체는 같은 파일 1053행 <code>pub trait Debug</code>이고, 구현할 메서드는 <code>fmt(&amp;self, f: &amp;mut Formatter)</code> 하나다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2448–2450 · 3줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/fmt/mod.rs" data-from="2448" data-to="2450"><code><span class="ln" data-n="2448">    pub fn debug_struct&lt;'b&gt;(&amp;'b mut self, name: &amp;str) -&gt; DebugStruct&lt;'b, 'a&gt; {</span>
+<span class="ln" data-n="2449">        builders::debug_struct_new(self, name)</span>
+<span class="ln" data-n="2450">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">5</span>
+          <h3>{:#?}가 여러 줄로 찍히는 이유: alternate() 플래그 하나</h3>
+          <a class="read-where" href="#src=std/core/src/fmt/builders.rs:244" title="소스 뷰어에서 열기"><code>std/core/src/fmt/builders.rs</code> 244–255 ↗</a>
+          <span class="read-syms"><a href="#sym=finish"><code>finish</code></a><a href="#sym=alternate"><code>alternate</code></a></span>
+        </div>
+        <div class="read-text"><p>2.1에서 <code>{:?}</code>와 <code>{:#?}</code>의 출력이 다른 이유는 253–254행 <code>is_pretty</code> 한 곳에 있다. 포맷 문자열의 <code>#</code>는 <code>Formatter</code>의 <code>alternate()</code> 플래그(fmt/mod.rs 2372행)를 켠다. 247행은 닫는 중괄호 앞에 공백을 넣을지(<code> }</code>) 바로 붙일지(<code>}</code>)를 이 플래그로 고른다. 필드를 찍는 쪽에서도 같은 플래그로 줄 바꿈과 들여쓰기를 넣는다.</p><p>값이 달라진 것이 아니라 이 플래그 하나가 달라진 것이다. 여러분이 <code>impl fmt::Display</code>를 직접 쓰는 7주차 2.4에서도 <code>f.alternate()</code>를 읽어 같은 짓을 할 수 있다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 244–255 · 12줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/fmt/builders.rs" data-from="244" data-to="255"><code><span class="ln" data-n="244">    pub fn finish(&amp;mut self) -&gt; fmt::Result {</span>
+<span class="ln" data-n="245">        if self.has_fields {</span>
+<span class="ln" data-n="246">            self.result = self.result.and_then(|_| {</span>
+<span class="ln" data-n="247">                if self.is_pretty() { self.fmt.write_str(&quot;}&quot;) } else { self.fmt.write_str(&quot; }&quot;) }</span>
+<span class="ln" data-n="248">            });</span>
+<span class="ln" data-n="249">        }</span>
+<span class="ln" data-n="250">        self.result</span>
+<span class="ln" data-n="251">    }</span>
+<span class="ln" data-n="252"> </span>
+<span class="ln" data-n="253">    fn is_pretty(&amp;self) -&gt; bool {</span>
+<span class="ln" data-n="254">        self.fmt.alternate()</span>
+<span class="ln" data-n="255">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">6</span>
+          <h3>Vec::push와 len: 저장소의 속</h3>
+          <a class="read-where" href="#src=std/alloc/src/vec/mod.rs:1003" title="소스 뷰어에서 열기"><code>std/alloc/src/vec/mod.rs</code> 1003–1005 ↗</a>
+          <span class="read-syms"><a href="#sym=push"><code>push</code></a><a href="#sym=push_mut"><code>push_mut</code></a><a href="#sym=len"><code>len</code></a></span>
+        </div>
+        <div class="read-text"><p>2.2의 <code>set</code>은 새 <code>Entry</code>를 <code>Vec</code>에 넣는다. <code>push</code>는 1004행에서 <code>push_mut</code>에 그대로 넘기고, 자리를 늘리고 값을 쓰는 일은 <code>push_mut</code> 쪽이 한다. 길이는 <code>len</code>(같은 파일 3053행)이 <code>self.len</code> 필드 하나를 돌려주므로, 2.2의 <code>store.len()</code>도 결국 이 필드를 읽는 셈이다.</p><p>같은 키로 두 번 <code>set</code>했을 때 항목 수가 늘지 않고 덮어써지는 것은 <code>Vec</code>의 기능이 아니라 여러분의 <code>set</code>이 먼저 찾아 보기 때문이다 — 6주차에 <code>HashMap</code>으로 바꾸면 그 찾기가 메서드 하나로 줄어든다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1003–1005 · 3줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/vec/mod.rs" data-from="1003" data-to="1005"><code><span class="ln" data-n="1003">    pub fn push(&amp;mut self, value: T) {</span>
+<span class="ln" data-n="1004">        let _ = self.push_mut(value);</span>
+<span class="ln" data-n="1005">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">7</span>
+          <h3>String == &quot;quit&quot;: impl_eq! 매크로가 비교를 만든다</h3>
+          <a class="read-where" href="#src=std/alloc/src/string.rs:2674" title="소스 뷰어에서 열기"><code>std/alloc/src/string.rs</code> 2674–2703 ↗</a>
+          <span class="read-syms"><a href="#sym=PartialEq"><code>PartialEq</code></a><a href="#sym=String"><code>String</code></a></span>
+        </div>
+        <div class="read-text"><p>2.4의 입력 조각은 <code>&amp;str</code>이고 저장된 값은 <code>String</code>이다. 타입이 다른 둘을 <code>==</code>로 비교할 수 있는 것은 2702–2703행의 <code>impl_eq!</code> 호출 덕분이다(<code>String</code> 대 <code>str</code>, <code>String</code> 대 <code>&amp;str</code>). 매크로 본문(2674–2700행)은 두 방향의 <code>PartialEq</code>를 만들고, 2680행에서 둘 다 <code>&amp;self[..]</code>, <code>&amp;other[..]</code>로 슬라이스를 내려 글자 내용을 비교한다.</p><p>문자열 비교의 나열을 열거형 <code>Command</code>의 <code>match</code>로 바꾸면 이 비교는 입력을 분석하는 함수 한 곳에만 남는다 — 그래서 나중에 명령을 더할 때 고칠 자리가 하나다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2674–2703 · 30줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/string.rs" data-from="2674" data-to="2703"><code><span class="ln" data-n="2674">macro_rules! impl_eq {</span>
+<span class="ln" data-n="2675">    ($lhs:ty, $rhs: ty) =&gt; {</span>
+<span class="ln" data-n="2676">        #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="2677">        impl PartialEq&lt;$rhs&gt; for $lhs {</span>
+<span class="ln" data-n="2678">            #[inline]</span>
+<span class="ln" data-n="2679">            fn eq(&amp;self, other: &amp;$rhs) -&gt; bool {</span>
+<span class="ln" data-n="2680">                PartialEq::eq(&amp;self[..], &amp;other[..])</span>
+<span class="ln" data-n="2681">            }</span>
+<span class="ln" data-n="2682">            #[inline]</span>
+<span class="ln" data-n="2683">            fn ne(&amp;self, other: &amp;$rhs) -&gt; bool {</span>
+<span class="ln" data-n="2684">                PartialEq::ne(&amp;self[..], &amp;other[..])</span>
+<span class="ln" data-n="2685">            }</span>
+<span class="ln" data-n="2686">        }</span>
+<span class="ln" data-n="2687"> </span>
+<span class="ln" data-n="2688">        #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="2689">        impl PartialEq&lt;$lhs&gt; for $rhs {</span>
+<span class="ln" data-n="2690">            #[inline]</span>
+<span class="ln" data-n="2691">            fn eq(&amp;self, other: &amp;$lhs) -&gt; bool {</span>
+<span class="ln" data-n="2692">                PartialEq::eq(&amp;self[..], &amp;other[..])</span>
+<span class="ln" data-n="2693">            }</span>
+<span class="ln" data-n="2694">            #[inline]</span>
+<span class="ln" data-n="2695">            fn ne(&amp;self, other: &amp;$lhs) -&gt; bool {</span>
+<span class="ln" data-n="2696">                PartialEq::ne(&amp;self[..], &amp;other[..])</span>
+<span class="ln" data-n="2697">            }</span>
+<span class="ln" data-n="2698">        }</span>
+<span class="ln" data-n="2699">    };</span>
+<span class="ln" data-n="2700">}</span>
+<span class="ln" data-n="2701"> </span>
+<span class="ln" data-n="2702">impl_eq! { String, str }</span>
+<span class="ln" data-n="2703">impl_eq! { String, &amp;str }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">8</span>
+          <h3>String의 Display: 하는 일은 str에게 넘기기</h3>
+          <a class="read-where" href="#src=std/alloc/src/string.rs:2722" title="소스 뷰어에서 열기"><code>std/alloc/src/string.rs</code> 2722–2727 ↗</a>
+          <span class="read-syms"><a href="#sym=Display"><code>Display</code></a><a href="#sym=String"><code>String</code></a></span>
+        </div>
+        <div class="read-text"><p><code>println!("{}", value)</code>에서 <code>String</code>이 찍히는 까닭은 2722행 <code>impl fmt::Display for String</code>이다. 본문 2725행은 <code>&amp;**self</code>, 즉 가리키는 <code>str</code> 슬라이스의 <code>Display</code>에 일을 넘긴다(같은 트레이트의 <code>impl Display for str</code>, fmt/mod.rs 2965행). <code>String</code>은 힙에 든 버퍼일 뿐 글자를 그리는 법은 <code>str</code>과 같다.</p><p>7주차 2.4의 <code>impl fmt::Display for KvError</code>가 하는 일도 이 트레이트의 <code>fmt</code> 하나를 여러분이 직접 쓰는 것이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2722–2727 · 6줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/string.rs" data-from="2722" data-to="2727"><code><span class="ln" data-n="2722">impl fmt::Display for String {</span>
+<span class="ln" data-n="2723">    #[inline]</span>
+<span class="ln" data-n="2724">    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {</span>
+<span class="ln" data-n="2725">        fmt::Display::fmt(&amp;**self, f)</span>
+<span class="ln" data-n="2726">    }</span>
+<span class="ln" data-n="2727">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">9</span>
+          <h3>to_string(): Display를 가진 무엇이나 String이 된다</h3>
+          <a class="read-where" href="#src=std/alloc/src/string.rs:2904" title="소스 뷰어에서 열기"><code>std/alloc/src/string.rs</code> 2904–2909 ↗</a>
+          <span class="read-syms"><a href="#sym=ToString"><code>ToString</code></a><a href="#sym=to_string"><code>to_string</code></a></span>
+        </div>
+        <div class="read-text"><p><code>&amp;str</code> 조각을 <code>String</code>으로 만드는 <code>to_string()</code>은 2904행 <code>impl&lt;T: fmt::Display + ?Sized&gt; ToString for T</code>이다. 제약이 <code>Display</code> 하나다 — <code>{}</code>로 찍을 수 있는 타입은 그 출력을 그대로 <code>String</code>으로 돌려받는다. 그래서 <code>&amp;str</code>뿐 아니라 숫자에도 <code>to_string()</code>을 쓸 수 있다.</p><p>바꿔 말하면 여러분의 <code>Entry</code>에 <code>to_string()</code>이 없는 이유는 <code>Display</code>를 구현하지 않았기 때문이다(<code>Debug</code>만 있다).</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2904–2909 · 6줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/string.rs" data-from="2904" data-to="2909"><code><span class="ln" data-n="2904">impl&lt;T: fmt::Display + ?Sized&gt; ToString for T {</span>
+<span class="ln" data-n="2905">    #[inline]</span>
+<span class="ln" data-n="2906">    fn to_string(&amp;self) -&gt; String {</span>
+<span class="ln" data-n="2907">        &lt;Self as SpecToString&gt;::spec_to_string(self)</span>
+<span class="ln" data-n="2908">    }</span>
+<span class="ln" data-n="2909">}</span></code></pre>
+        </details>
+      </article>
+    </section>
     <article class="notes" id="notes-w05">
       <h2 class="notes-title">5주차 Session 2 · Store와 Command</h2>
-
 <h2>이론과 실습의 연결</h2>
 <table>
 <thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
@@ -483,9 +686,26 @@
 </ul>
 <h2>열거형으로 명령 표현하기</h2>
 <p>2주차의 <code>if name == "help" { ... } else if ...</code>는 문자열을 잘못 쳐도 컴파일됩니다. <code>Command</code> 열거형으로 바꾸면 (1) 파싱과 실행이 분리되고 (2) <code>match</code>가 빠진 variant를 E0004로 알려 줍니다. 명령을 하나 추가하면 고쳐야 할 곳을 컴파일러가 전부 짚어 줍니다.</p>
-
     </article>
   </div>
+  <div id="code-modal" hidden>
+    <div class="code-win" role="dialog" aria-modal="true" aria-label="소스 뷰어">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="code-title">src/</span>
+        <span id="code-meta"></span>
+        <button id="code-close" class="ghost-btn" type="button" aria-label="닫기">✕ 닫기</button>
+      </div>
+      <div class="code-main">
+        <div id="code-scroll"><pre id="code-body"></pre></div>
+        <aside id="sym-panel" hidden>
+          <header><b id="sym-name"></b><button id="sym-close" class="ghost-btn" type="button" aria-label="닫기">✕</button></header>
+          <div id="sym-body"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
   <script src="../js/lab.js"></script>
+  <script src="../js/codeview.js"></script>
 </body>
 </html>

@@ -1,116 +1,121 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-title-en="Playground · Rust Lab" data-title-ko="자유 실습 · Rust Lab">
+<html lang="ko" data-lang="ko" data-langs="ko" data-lang-key="rust-lab-lang" data-title-en="자유 실습 · Rust Lab" data-title-ko="자유 실습 · Rust Lab">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Playground · Rust Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <title>자유 실습 · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ffffff'%3Ers%3C/text%3E%3C/svg%3E">
   <script src="js/lang.js"></script>
   <link rel="stylesheet" href="css/style.css">
+<style>:root{--logo-bg: #b7410e; --logo-fg: #ffffff; --accent: #b7410e; --accent-strong: #8f3107; --accent-soft: #f8e9e1; --accent-text: #ffffff; --mark: #f5a44a; --mark-ink: #2b1600;}@media (prefers-color-scheme: dark){:root{--accent: #f0895f; --accent-strong: #f5a785; --accent-soft: #33201a; --accent-text: #0d1520;}}</style>
   <link rel="stylesheet" href="vendor/xterm/xterm.css">
   <script src="vendor/xterm/xterm.js"></script>
   <script src="build/libv86.js"></script>
+  <script src="js/vm.js"></script>
 </head>
-<body data-root="">
+<body data-root="" data-site="{&quot;sourceRoot&quot;:&quot;src&quot;,&quot;langs&quot;:[&quot;ko&quot;]}" data-vm="{&quot;memoryMb&quot;:512,&quot;vgaMemoryMb&quot;:2,&quot;display&quot;:&quot;serial&quot;,&quot;kernel&quot;:&quot;images/bzImage&quot;,&quot;initrd&quot;:&quot;images/rootfs.cpio.gz&quot;,&quot;cmdline&quot;:&quot;console=ttyS0 rdinit=/init loglevel=1&quot;,&quot;dirArg&quot;:&quot;lab.dir={dir}&quot;,&quot;home&quot;:&quot;/home/student&quot;,&quot;cd&quot;:&quot;cd ~/{dir}&quot;,&quot;filesystem&quot;:{&quot;basefs&quot;:&quot;images/9p/fs.json&quot;,&quot;baseurl&quot;:&quot;images/9p/base/&quot;},&quot;ready&quot;:&quot;Lab -- &quot;,&quot;prompt&quot;:&quot;student@rust-lab:[^\\n]*\\$ $&quot;,&quot;termBar&quot;:&quot;student@rust-lab&quot;,&quot;bootSeconds&quot;:&quot;5–15&quot;,&quot;dir&quot;:&quot;&quot;}">
   <div class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">rs</span><span>Rust Lab</span></a>
       <details class="toc">
-        <summary><span lang="en">Chapters</span><span lang="ko">목차</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <summary>목차<span class="toc-caret" aria-hidden="true">▾</span></summary>
         <ol class="toc-menu">
-          <li><a href="w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
-          <li><a href="w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
-          <li><a href="w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
-          <li><a href="w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
-          <li><a href="w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
-          <li><a href="w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
-          <li><a href="w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
-          <li class="toc-extra"><a href="playground.html" aria-current="page"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
-          <li class="toc-extra"><a href="setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+          <li><a href="w01/index.html"><span class="toc-num">01</span>Rust 시작하기: 도구와 첫 프로그램</a></li>
+          <li><a href="w02/index.html"><span class="toc-num">02</span>변수, 타입, 함수, 제어 흐름</a></li>
+          <li><a href="w03/index.html"><span class="toc-num">03</span>소유권</a></li>
+          <li><a href="w04/index.html"><span class="toc-num">04</span>참조자, 대여, 슬라이스</a></li>
+          <li><a href="w05/index.html"><span class="toc-num">05</span>구조체, 열거형, 패턴 매칭</a></li>
+          <li><a href="w06/index.html"><span class="toc-num">06</span>모듈과 컬렉션</a></li>
+          <li><a href="w07/index.html"><span class="toc-num">07</span>오류 처리</a></li>
+          <li class="toc-extra"><a href="playground.html" aria-current="page"><span class="toc-num">&gt;_</span>자유 실습</a></li>
         </ol>
       </details>
-      <nav class="chapnav" aria-label="Chapters / 장">
-        <a href="w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
-        <a href="w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
-        <a href="w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
-        <a href="w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
-        <a href="w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
-        <a href="w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
-        <a href="w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
-        <a href="setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      <details class="toc src-toc" id="srctoc">
+        <summary>표준 라이브러리 소스<span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <div class="toc-menu src-menu">
+          <input id="src-search" type="search" placeholder="심볼·파일 검색 (예: do_fork, fork.c)" autocomplete="off" spellcheck="false" aria-label="소스 검색">
+          <ol id="src-menu"></ol>
+        </div>
+      </details>
+      <nav class="chapnav" aria-label="장 바로가기">
+        <a href="w01/index.html" title="Rust 시작하기: 도구와 첫 프로그램">1주 도구</a>
+        <a href="w02/index.html" title="변수, 타입, 함수, 제어 흐름">2주 기본 문법</a>
+        <a href="w03/index.html" title="소유권">3주 소유권</a>
+        <a href="w04/index.html" title="참조자, 대여, 슬라이스">4주 대여</a>
+        <a href="w05/index.html" title="구조체, 열거형, 패턴 매칭">5주 구조체</a>
+        <a href="w06/index.html" title="모듈과 컬렉션">6주 모듈</a>
+        <a href="w07/index.html" title="오류 처리">7주 오류 처리</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language / 언어">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
-      </div>
+
     </div>
   </div>
   <div class="page">
   <header class="page-head">
-    <h1><span lang="en">Playground</span><span lang="ko">자유 실습</span></h1>
-    <p><span lang="en">Write a <code>.rs</code> file in an editor and compile it with <code>rustc</code>, or work in a Cargo project. You can also upload files from your computer.</span><span lang="ko">편집기로 <code>.rs</code> 파일을 만들어 <code>rustc</code>로 컴파일하거나, Cargo 프로젝트에서 작업합니다. 내 컴퓨터의 파일을 올릴 수도 있습니다.</span></p>
+    <h1>자유 실습</h1>
+    <div class="lead">편집기로 <code>.rs</code> 파일을 만들어 <code>rustc</code>로 컴파일하거나, Cargo 프로젝트에서 작업합니다. 내 컴퓨터의 파일을 올릴 수도 있습니다.</div>
   </header>
   <main>
     <section class="machine">
       <div class="toolbar">
-        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
-        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <button id="reset" type="button">재부팅</button>
+        <label class="upload">파일 올리기<input id="upload" type="file" multiple hidden></label>
         <form id="download-form" class="download">
           <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
-          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+          <button type="submit">받기</button>
         </form>
-        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+        <span id="status" role="status">준비 중…</span>
       </div>
       <div class="term-window">
         <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
         <div class="terminal-wrap"><div id="terminal"></div></div>
       </div>
-      <p class="hint"><span lang="en">Starts as user <code>student</code> in <code>/home/student</code>, where all the example code is (<code>ls</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko"><code>student</code> 사용자로 <code>/home/student</code>에서 시작합니다. 예제 코드가 모두 여기에 있습니다 (<code>ls</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+      <div class="hint">편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 뒤 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 수십 초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</div>
     </section>
     <aside class="guide">
       <details open>
-        <summary><span lang="en">01 · The tools</span><span lang="ko">01 · 도구 확인</span></summary>
-        <p><span lang="en">Check the compiler and Cargo, then compile and run one file.</span><span lang="ko">컴파일러와 Cargo를 확인하고, 파일 하나를 컴파일해 실행합니다.</span></p>
+        <summary>01 · 도구 확인</summary>
+        <p>컴파일러와 Cargo를 확인하고, 파일 하나를 컴파일해 실행합니다.</p>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="rustc --version" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc --version">▶</button><code>rustc --version</code></div>
-          <p><span lang="en">The compiler (the first run downloads it: wait a moment)</span><span lang="ko">컴파일러 (처음 실행할 때 내려받습니다. 잠시 기다리세요)</span></p>
+          <p>컴파일러 (처음 실행할 때 내려받습니다. 잠시 기다리세요)</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo --version" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo --version">▶</button><code>cargo --version</code></div>
-          <p><span lang="en">Cargo: the build tool and package manager</span><span lang="ko">Cargo: 빌드 도구이자 패키지 관리자</span></p>
+          <p>Cargo: 빌드 도구이자 패키지 관리자</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="rustc hello.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc hello.rs">▶</button><code>rustc hello.rs</code></div>
-          <p><span lang="en">Compiles hello.rs into the program ./hello</span><span lang="ko">hello.rs를 컴파일해 실행 파일 ./hello를 만듭니다</span></p>
+          <p>hello.rs를 컴파일해 실행 파일 ./hello를 만듭니다</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="./hello" title="Run in the terminal / 터미널에서 실행" aria-label="Run: ./hello">▶</button><code>./hello</code></div>
-          <p><span lang="en">Type your name in the terminal and press Enter</span><span lang="ko">터미널에 이름을 입력하고 Enter</span></p>
+          <p>터미널에 이름을 입력하고 Enter</p>
         </li>
       </ol>
       </details>
       <details>
-        <summary><span lang="en">02 · A Cargo project</span><span lang="ko">02 · Cargo 프로젝트</span></summary>
-        <p><span lang="en">Create a project, build and run it. This is how every lab after week 1 works.</span><span lang="ko">프로젝트를 만들고 빌드·실행합니다. 2주차부터의 실습은 모두 이 방식입니다.</span></p>
+        <summary>02 · Cargo 프로젝트</summary>
+        <p>프로젝트를 만들고 빌드·실행합니다. 2주차부터의 실습은 모두 이 방식입니다.</p>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo new --vcs none my_app" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo new --vcs none my_app">▶</button><code>cargo new --vcs none my_app</code></div>
-          <p><span lang="en">Creates my_app/Cargo.toml and my_app/src/main.rs</span><span lang="ko">my_app/Cargo.toml과 my_app/src/main.rs가 생깁니다</span></p>
+          <p>my_app/Cargo.toml과 my_app/src/main.rs가 생깁니다</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="cd my_app" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cd my_app">▶</button><code>cd my_app</code></div>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run">▶</button><code>cargo run</code></div>
-          <p><span lang="en">Build, then run (10–20 s the first time)</span><span lang="ko">빌드한 뒤 실행 (처음에는 10~20초)</span></p>
+          <p>빌드한 뒤 실행 (처음에는 수십 초)</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="nano src/main.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: nano src/main.rs">▶</button><code>nano src/main.rs</code></div>
-          <p><span lang="en">Edit the code; save with Ctrl+O, quit with Ctrl+X</span><span lang="ko">코드를 고칩니다. 저장 Ctrl+O, 종료 Ctrl+X</span></p>
+          <p>코드를 고칩니다. 저장 Ctrl+O, 종료 Ctrl+X</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo check" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo check">▶</button><code>cargo check</code></div>
-          <p><span lang="en">Only checks for errors: much faster than a build</span><span lang="ko">오류만 검사: 빌드보다 훨씬 빠릅니다</span></p>
+          <p>오류만 검사: 빌드보다 훨씬 빠릅니다</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="cd ~" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cd ~">▶</button><code>cd ~</code></div>
@@ -118,47 +123,47 @@
       </ol>
       </details>
       <details>
-        <summary><span lang="en">03 · A longer example</span><span lang="ko">03 · 조금 긴 예제</span></summary>
-        <p><span lang="en">grades.rs uses a struct, a vector, iterators and file output. Its source is below.</span><span lang="ko">grades.rs는 구조체·벡터·반복자·파일 쓰기를 씁니다. 소스는 아래에 있습니다.</span></p>
+        <summary>03 · 조금 긴 예제</summary>
+        <p>grades.rs는 구조체·벡터·반복자·파일 쓰기를 씁니다. 소스는 아래에 있습니다.</p>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="rustc grades.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc grades.rs">▶</button><code>rustc grades.rs</code></div>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="./grades" title="Run in the terminal / 터미널에서 실행" aria-label="Run: ./grades">▶</button><code>./grades</code></div>
-          <p><span lang="en">Prints the table and writes grades.csv</span><span lang="ko">표를 출력하고 grades.csv를 씁니다</span></p>
+          <p>표를 출력하고 grades.csv를 씁니다</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="cat grades.csv" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cat grades.csv">▶</button><code>cat grades.csv</code></div>
-          <p><span lang="en">The file the program wrote</span><span lang="ko">프로그램이 쓴 파일의 내용</span></p>
+          <p>프로그램이 쓴 파일의 내용</p>
         </li>
       </ol>
       </details>
       <details>
-        <summary><span lang="en">04 · Exchanging files</span><span lang="ko">04 · 파일 주고받기</span></summary>
-        <p><span lang="en">Upload .rs files from your computer, compile them, and download what you wrote here.</span><span lang="ko">내 컴퓨터의 .rs 파일을 올려 컴파일하고, 여기서 고친 파일을 다시 받습니다.</span></p>
+        <summary>04 · 파일 주고받기</summary>
+        <p>내 컴퓨터의 .rs 파일을 올려 컴파일하고, 여기서 고친 파일을 다시 받습니다.</p>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="ls -l /mnt/host" title="Run in the terminal / 터미널에서 실행" aria-label="Run: ls -l /mnt/host">▶</button><code>ls -l /mnt/host</code></div>
-          <p><span lang="en">Files you upload appear here</span><span lang="ko">파일 올리기로 올린 파일이 여기에 나타납니다</span></p>
+          <p>파일 올리기로 올린 파일이 여기에 나타납니다</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="cp /mnt/host/*.rs ." title="Run in the terminal / 터미널에서 실행" aria-label="Run: cp /mnt/host/*.rs .">▶</button><code>cp /mnt/host/*.rs .</code></div>
-          <p><span lang="en">Copy them home, then rustc file.rs</span><span lang="ko">홈 디렉터리로 복사한 뒤 rustc 파일.rs</span></p>
+          <p>홈 디렉터리로 복사한 뒤 rustc 파일.rs</p>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="cp hello.rs /mnt/host/" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cp hello.rs /mnt/host/">▶</button><code>cp hello.rs /mnt/host/</code></div>
-          <p><span lang="en">Copy the file to /mnt/host, type its name in the box above and press Download</span><span lang="ko">받을 파일을 /mnt/host에 복사한 뒤, 위의 입력란에 이름을 적고 받기</span></p>
+          <p>받을 파일을 /mnt/host에 복사한 뒤, 위의 입력란에 이름을 적고 받기</p>
         </li>
       </ol>
       </details>
-      <p class="callout"><span lang="en">Installed: rustc, cargo and the standard library (plus gcc as the linker). There is no network, so crates from crates.io (rand, clap, tokio …) cannot be added here — those labs are done on your own PC.</span><span lang="ko">rustc·cargo·표준 라이브러리가 들어 있습니다 (링커로 gcc). 네트워크가 없어 crates.io의 크레이트(rand·clap·tokio 등)는 여기서 추가할 수 없습니다 — 그 실습은 자기 PC에서 합니다.</span></p>
+      <div class="callout">rustc·cargo·표준 라이브러리가 들어 있습니다 (링커로 gcc). 네트워크가 없어 crates.io의 크레이트(rand·clap·tokio 등)는 여기서 추가할 수 없습니다 — 그 실습은 자기 PC에서 합니다 (<a href="setup.html">설치 안내</a>).</div>
     </aside>
   </main>
   <section class="sources">
-    <h2><span lang="en">Example source</span><span lang="ko">예제 소스</span></h2>
+    <h2>예제 소스</h2>
     <details class="source" open data-path="/home/student/hello.rs">
-      <summary>hello.rs <span class="muted src-lines" data-lines="9"><span lang="en">9 lines</span><span lang="ko">9줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>hello.rs <span class="muted src-lines" data-lines="9">9줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 자유 실습: rustc hello.rs &amp;&amp; ./hello</span>
 <span class="ln">use std::io;</span>
 <span class="ln"> </span>
@@ -170,7 +175,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/grades.rs">
-      <summary>grades.rs <span class="muted src-lines" data-lines="46"><span lang="en">46 lines</span><span lang="ko">46줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>grades.rs <span class="muted src-lines" data-lines="46">46줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 자유 실습: 구조체, 벡터, 반복자, 파일 쓰기를 한 번에 보는 예제</span>
 <span class="ln">//   rustc grades.rs &amp;&amp; ./grades &amp;&amp; cat grades.csv</span>
 <span class="ln">use std::fs::File;</span>
@@ -220,6 +225,24 @@
     </details>
   </section>
   </div>
+  <div id="code-modal" hidden>
+    <div class="code-win" role="dialog" aria-modal="true" aria-label="소스 뷰어">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="code-title">src/</span>
+        <span id="code-meta"></span>
+        <button id="code-close" class="ghost-btn" type="button" aria-label="닫기">✕ 닫기</button>
+      </div>
+      <div class="code-main">
+        <div id="code-scroll"><pre id="code-body"></pre></div>
+        <aside id="sym-panel" hidden>
+          <header><b id="sym-name"></b><button id="sym-close" class="ghost-btn" type="button" aria-label="닫기">✕</button></header>
+          <div id="sym-body"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
   <script src="js/lab.js"></script>
+  <script src="js/codeview.js"></script>
 </body>
 </html>

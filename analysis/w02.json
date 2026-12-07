@@ -1,0 +1,119 @@
+{
+  "class": "w02",
+  "title": { "ko": "소스 분석 — 정수 오버플로와 반복자의 첫 만남" },
+  "intro": { "ko": "<p>2주차 실습은 변수·타입·함수·제어 흐름이다. 이 중 소스에서 직접 읽을 수 있는 것은 셋이다. (1) 정수 타입의 범위와 <code>+</code>의 정체 — 왜 디버그 빌드는 패닉하고 릴리스 빌드는 조용히 감싸는가. (2) <code>checked_add</code>가 <code>Option</code>을 돌려주는 까닭. (3) <code>trim</code>·<code>split_whitespace</code>·<code>0..n</code> — 반복자와 참조자가 처음 등장하는 곳.</p><p>오류 E0384(<code>mut</code> 없는 변수에 대입)와 E0308(세미콜론)은 컴파일러가 만드는 것이라 표준 라이브러리 소스에는 없다.</p>" },
+  "reading": [
+    {
+      "title": { "ko": "u8은 매크로 하나로 만들어진다: BITS = 8, MAX = 255" },
+      "text": { "ko": "<p>실습 <a href=\"#ex=s2_add\">2.2</a>의 <code>let small: u8 = \"255\".parse()</code>에서 쓰는 <code>u8</code>의 메서드와 상수는 581행의 <code>impl u8 {</code> 안에서 <code>uint_impl!</code> 매크로로 만들어진다. 586행 <code>BITS = 8</code>, 588행 <code>MAX = 255</code>가 u8의 범위 그 자체다. 같은 매크로가 1230행(u16), 1286행(u32)부터 u64·u128·usize 도 찍어 낸다. 2.4의 <code>for _ in 0..n</code>에서 <code>n: u32</code>도 이렇게 만들어진 타입이다.</p><p>매크로 하나로 여러 타입을 만드는 까닭은 메서드 집합이 비트 수만 다르고 같기 때문이다. 소스에서 <code>u8</code>을 찾으면 이 호출 한 곳이 나오고, 본문은 다음 항목의 매크로 안에 있다.</p>" },
+      "file": "std/core/src/num/mod.rs",
+      "lines": "581-608",
+      "symbols": ["MAX", "BITS"]
+    },
+    {
+      "title": { "ko": "MIN = 0, MAX = !0: 범위는 상수 한 줄" },
+      "text": { "ko": "<p><code>uint_impl!</code> 매크로의 첫 부분이다. 40행 <code>pub const MIN: Self = 0;</code>, 51행 <code>pub const MAX: Self = !0;</code> — <code>!0</code>은 모든 비트를 1로 만든 값이고 8비트에서는 255다. 43행의 문서 주석은 최댓값을 \"2의 BITS 제곱 − 1\"로 적고, 48행의 예는 매크로 인자를 넣으면 <code>assert_eq!(u8::MAX, 255);</code>이 된다.</p><p>61행 <code>pub const BITS: u32 = Self::MAX.count_ones();</code>는 최댓값의 1 비트 수로 비트 수를 정한다. 실습의 <code>small + one</code>은 255 + 1 = 256이고, 이는 <code>u8::MAX</code>보다 크다. 넘친다는 말이 소스에서는 이 한 문장이다.</p>" },
+      "file": "std/core/src/num/uint_macros.rs",
+      "lines": "32-61",
+      "symbols": ["MIN", "MAX", "BITS", "count_ones"]
+    },
+    {
+      "title": { "ko": "+는 Add 트레이트의 메서드고, 본문은 self + other 한 줄" },
+      "text": { "ko": "<p><code>small + one</code>은 <code>&lt;u8 as Add&gt;::add(small, one)</code> 호출이다. 66행 <code>#[lang = \"add\"]</code>, 76행 <code>pub const trait Add&lt;Rhs = Self&gt;</code>, 91행 <code>fn add(self, rhs: Rhs) -&gt; Self::Output;</code>. 94행의 <code>macro_rules! add_impl</code>이 98–105행에서 정수·실수 타입용 구현을 찍어 내는데, 본문(104행)은 그냥 <code>{ self + other }</code>이다. 113행이 그 매크로를 부르는 줄이고 <code>u8</code>과 <code>i64</code>가 둘 다 목록에 있다.</p><p>중요한 것은 103행 <code>#[rustc_inherit_overflow_checks]</code>다. 이 본문의 오버플로 검사는 표준 라이브러리를 빌드할 때 정해지는 것이 아니라 <strong>이 함수를 부르는 쪽의 빌드 설정</strong>을 따른다. 그래서 이 파일 어디에도 <code>debug_assertions</code> 분기가 없는데, 2.2의 디버그 빌드는 18행에서 패닉하고 릴리스 빌드는 <code>u8: 0</code>을 출력한다. 스위치의 정체는 컴파일러 옵션 <code>-C overflow-checks</code>이고, Cargo의 dev 프로필이 켜고 release 프로필이 끈다. 같은 릴리스 빌드라도 <code>RUSTFLAGS=\"-C overflow-checks=on\"</code>으로 컴파일하면 패닉한다.</p><p>2.1의 <code>count += 1</code>은 같은 파일 <a href=\"#src=std/core/src/ops/arith.rs:782\">782–799행</a>의 <code>add_assign_impl!</code>이 만든 <code>AddAssign::add_assign</code>이다(790행 <code>*self += other</code>).</p>" },
+      "file": "std/core/src/ops/arith.rs",
+      "lines": "66-113",
+      "symbols": ["Add", "add", "add_impl"]
+    },
+    {
+      "title": { "ko": "attempt to add with overflow: 컴파일러가 끼워 넣는 패닉 함수" },
+      "text": { "ko": "<p>검사가 켜져 있을 때 컴파일러는 <code>+</code> 앞에 검사를 넣고, 넘치면 <code>panic_const_add_overflow</code>를 부른다. 그 함수는 161행의 <code>macro_rules! panic_const</code>가 만든다. 172–176행이 본체다: <code>#[lang = stringify!($lang)]</code>가 붙은 <code>pub const fn $lang() -&gt; !</code>, 본문은 <code>panic_fmt(fmt::Arguments::from_str($message))</code> 한 줄. 164행의 주석 \"This is a panic called with a message that's a result of a MIR-produced Assert.\"가 앞 항목의 설명이다. 188행이 메시지 <code>attempt to add with overflow</code>이고, 196행에는 <code>attempt to divide by zero</code>가 있다.</p><p>170행의 <code>#[track_caller]</code>는 패닉 위치가 이 파일이 아니라 부른 줄로 찍히게 하는 것이다. 실제 출력 <code>panicked at src/bin/s2_add.rs:18:24</code>의 18행은 <code>println!(\"u8: {}\", small + one);</code> 줄이다. 168행의 <code>inline(never), cold</code>는 거의 일어나지 않는 패닉 경로를 자주 도는 경로에서 떼어 놓으려는 것이다.</p>" },
+      "file": "std/core/src/panicking.rs",
+      "lines": "161-215",
+      "symbols": ["panic_const", "panic_fmt"]
+    },
+    {
+      "title": { "ko": "overflowing_add: (감싼 값, 넘쳤는가) — 모든 덧셈의 바탕" },
+      "text": { "ko": "<p>2563–2566행: <code>intrinsics::add_with_overflow(self as $ActualT, rhs as $ActualT)</code>의 결과를 튜플 <code>(Self, bool)</code>로 돌려준다. 첫째가 감싼 값이고 둘째가 넘쳤는가다. 2545–2550행의 문서가 그렇게 설명하고, 둘째 예(2556행)는 매크로 인자를 넣으면 <code>assert_eq!(i64::MAX.overflowing_add(1), (i64::MIN, true));</code>이다. 2.2가 출력한 <code>wrapping: -9223372036854775808</code>이 바로 이 첫째 값이다.</p><p>다음 두 항목의 <code>checked_add</code>와 <code>strict_add</code>는 이 함수를 부르고, <code>+</code>의 검사도 같은 내장 함수로 만들어진다.</p>" },
+      "file": "std/core/src/num/int_macros.rs",
+      "lines": "2545-2566",
+      "symbols": ["overflowing_add"]
+    },
+    {
+      "title": { "ko": "checked_add: 넘치면 None, 아니면 Some — match의 두 갈래" },
+      "text": { "ko": "<p>591–594행이 전부다. <code>let (a, b) = self.overflowing_add(rhs);</code> 그리고 <code>if intrinsics::unlikely(b) { None } else { Some(a) }</code>. 반환 타입은 <code>Option&lt;Self&gt;</code>이고, 577–578행의 문서는 \"returning None if overflow occurred\"라고 적는다. 실습 2.2의 <code>match a.checked_add(b) { Some(sum) =&gt; …, None =&gt; … }</code>에서 두 갈래가 소스의 두 반환값과 정확히 대응한다. <code>Option</code> 자체는 <a href=\"../w05/index.html#analysis-w05\">5주차 소스 분석</a>에서 자세히 읽는다.</p><p>같은 발췌의 <code>strict_add</code>(622–625행)는 세 번째 태도다. 넘치면 <code>imp::overflow_panic::add()</code>를 부른다. 603행의 문서 \"This function will always panic on overflow, regardless of whether overflow checks are enabled.\"가 <code>+</code>와 다른 점이고, 616행에서 보듯 1.91.0에 안정화되었다.</p>" },
+      "file": "std/core/src/num/int_macros.rs",
+      "lines": "577-625",
+      "symbols": ["checked_add", "strict_add"]
+    },
+    {
+      "title": { "ko": "wrapping_add: 넘치면 반대쪽 끝으로 돌아간다" },
+      "text": { "ko": "<p>2165–2167행은 <code>intrinsics::wrapping_add(self, rhs)</code> 한 줄이다. 2151–2152행의 문서 \"Wrapping (modular) addition. Computes self + rhs, wrapping around at the boundary of the type.\"이 뜻을 전부 말한다. 2158행의 예는 매크로 인자를 넣으면 <code>assert_eq!(i64::MAX.wrapping_add(2), i64::MIN + 1);</code>이다. 최댓값에서 2를 더하면 최솟값 쪽으로 돌아간다는 뜻이다.</p><p>검사를 끈 빌드의 <code>small + one</code>은 사실상 이 함수와 같다(앞의 <code>Add</code> 항목). 그래서 2.2의 릴리스 빌드는 <code>u8: 0</code>을 출력한다.</p>" },
+      "file": "std/core/src/num/int_macros.rs",
+      "lines": "2151-2167",
+      "symbols": ["wrapping_add"]
+    },
+    {
+      "title": { "ko": "overflow_panic::add — num 모듈 안에서만 보이는 패닉 함수" },
+      "text": { "ko": "<p><code>strict_add</code>가 부르는 함수다. 5–9행: <code>#[cold]</code> <code>#[track_caller]</code> <code>pub(in crate::num) const fn add() -&gt; !</code>, 본문은 <code>panic!(\"attempt to add with overflow\")</code>이다. 반환 타입 <code>!</code>은 절대 돌아오지 않는다는 뜻이다. <code>pub(in crate::num)</code>은 <code>num</code> 모듈 안에서만 부를 수 있다는 뜻이고, 6주차에 배우는 \"기본은 비공개\"의 예다. 아래로 <code>sub</code>(13행)·<code>mul</code>(19행)·<code>div</code>(25행)가 같은 꼴로 이어진다.</p><p>메시지는 <code>panic_const</code>의 것(panicking.rs 188행)과 같은 문장이다. 그 파일 181–184행의 주석이 그 이유를 적는다: 이 문자열들은 컴파일러의 여러 곳에 조금씩 다른 모양으로 복제되어 있다.</p>" },
+      "file": "std/core/src/num/imp/overflow_panic.rs",
+      "lines": "1-33",
+      "symbols": ["add", "sub", "mul"]
+    },
+    {
+      "title": { "ko": "trim: 복사하지 않고 원본의 안쪽을 가리킨다" },
+      "text": { "ko": "<p>2.1의 <code>let line = line.trim();</code>(\"  help  \"가 \"help\"로)와 2.4의 <code>let line = line.trim();</code>가 부르는 메서드다. 2171–2173행: <code>pub fn trim(&amp;self) -&gt; &amp;str</code>, 본문은 <code>self.trim_matches(char::is_whitespace)</code>이다. 2156–2157행의 문서대로 공백이란 유니코드의 White_Space이고 줄바꿈을 포함한다.</p><p>반환 타입이 <code>&amp;str</code>이다. 새 <code>String</code>을 만드는 것이 아니라 원본에서 빌린 슬라이스라는 뜻이다. 그래서 섀도잉한 뒤의 <code>line</code>은 이름은 같지만 타입이 <code>String</code>에서 <code>&amp;str</code>로 바뀐다. 어떻게 원본의 일부만 가리킬 수 있는지는 다음 항목에, 왜 그것이 안전한지는 <a href=\"../w04/index.html#analysis-w04\">4주차 소스 분석</a>에 나온다.</p>" },
+      "file": "std/core/src/str/mod.rs",
+      "lines": "2154-2173",
+      "symbols": ["trim", "trim_matches"]
+    },
+    {
+      "title": { "ko": "trim_matches: 앞과 뒤에서 처음으로 아닌 글자를 찾아 그 사이를 잘라 낸다" },
+      "text": { "ko": "<p>2368행 <code>let mut matcher = pat.into_searcher(self);</code>로 검색기를 만든다. 2369–2373행은 <code>matcher.next_reject()</code>로 앞쪽에서 처음으로 패턴에 맞지 <em>않는</em> 위치 <code>(a, b)</code>를 찾아 <code>i</code>로 삼고, 2374–2376행은 <code>next_reject_back()</code>으로 뒤쪽에서 같은 일을 해 <code>j</code>를 정한다. 2378행 <code>unsafe { self.get_unchecked(i..j) }</code>가 <code>i..j</code> 부분 슬라이스를 돌려준다. 원소를 하나도 옮기지 않는다.</p><p>2.4에서 입력 줄 <code>\"add 2 40\\n\"</code>에 <code>trim()</code>을 하면 줄 끝의 줄바꿈이 이 경계 계산으로 떨어져 나간다. <code>unsafe</code>는 <code>Searcher</code>가 글자 경계에 맞는 인덱스만 돌려준다는 사실(2377행 주석)에 의존한다.</p>" },
+      "file": "std/core/src/str/mod.rs",
+      "lines": "2362-2379",
+      "symbols": ["trim_matches", "next_reject", "next_reject_back"]
+    },
+    {
+      "title": { "ko": "split_whitespace: Split 반복자에 Filter를 겹친 것" },
+      "text": { "ko": "<p>2.4의 <code>line.split_whitespace()</code>가 부르는 함수다. 본문(1195–1197행)은 구조체 하나를 만든다: <code>SplitWhitespace { inner: self.split(IsWhitespace).filter(IsNotEmpty) }</code>. <code>IsWhitespace</code>는 <a href=\"#src=std/core/src/str/mod.rs:3213\">3213–3216행</a>에서 <code>c.is_whitespace()</code>이고, <code>IsNotEmpty</code>는 3223–3226행에서 <code>!s.is_empty()</code>다. 공백마다 자른 뒤 빈 조각을 버린다는 뜻이다. 그래서 <code>\"add  2 40\"</code>처럼 공백이 여러 개여도 <code>[\"add\", \"2\", \"40\"]</code>이 나온다.</p><p>반환 타입 <code>SplitWhitespace&lt;'_&gt;</code>의 <code>'_</code>는 원본 줄에서 빌렸다는 표시다. 조각 하나하나가 원본 <code>String</code> 안의 슬라이스다.</p>" },
+      "file": "std/core/src/str/mod.rs",
+      "lines": "1190-1197",
+      "symbols": ["split_whitespace", "IsWhitespace", "IsNotEmpty"]
+    },
+    {
+      "title": { "ko": "SplitWhitespace::next — 반복자는 next() 하나가 전부다" },
+      "text": { "ko": "<p>구조체 정의(<a href=\"#src=std/core/src/str/iter.rs:1268\">1268–1270행</a>)는 필드 하나다: <code>inner: Filter&lt;Split&lt;'a, IsWhitespace&gt;, IsNotEmpty&gt;</code>. 앞 항목의 겹침이 그대로 타입에 보인다.</p><p>1299행 <code>impl&lt;'a&gt; Iterator for SplitWhitespace&lt;'a&gt;</code>, 1300행 <code>type Item = &amp;'a str;</code>, 1303–1305행 <code>fn next(&amp;mut self) -&gt; Option&lt;&amp;'a str&gt; { self.inner.next() }</code>. 2.4의 <code>words.next()</code>가 부르는 메서드가 이 <code>next</code> 하나이고, <code>for word in line.split_whitespace()</code>를 쓰면 루프가 매번 이것을 부른다.</p>" },
+      "file": "std/core/src/str/iter.rs",
+      "lines": "1298-1316",
+      "symbols": ["SplitWhitespace", "next", "size_hint"]
+    },
+    {
+      "title": { "ko": "Iterator 트레이트: next() -> Option<Self::Item>" },
+      "text": { "ko": "<p>42행 <code>pub const trait Iterator</code> — 1.97.1의 core는 트레이트를 <code>const trait</code>으로 선언한다. 46행 <code>type Item;</code>이 원소 타입이고, 76–78행 <code>#[lang = \"next\"]</code> <code>fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt;;</code>이 반복자가 구현해야 하는 유일한 메서드다. 48–50행의 문서: \"Advances the iterator and returns the next value. Returns None when iteration is finished.\"</p><p>반복이 끝났음을 알리는 방법이 반환 타입 안에 있다. 특별한 예외도, 끝을 뜻하는 값도 없다. <code>None</code>이 끝이다. 이것이 5주차에 <code>Option</code>이 등장하는 첫 자리다.</p>" },
+      "file": "std/core/src/iter/traits/iterator.rs",
+      "lines": "42-78",
+      "symbols": ["Iterator", "next"]
+    },
+    {
+      "title": { "ko": "words.next().unwrap_or(\"\"): None에는 기본값" },
+      "text": { "ko": "<p>1035–1043행이 전부다. <code>match self { Some(x) =&gt; x, None =&gt; default }</code>. 2.4의 <code>let name = words.next().unwrap_or(\"\");</code>는 단어가 더 없으면 빈 문자열을 쓰라는 뜻이고, 이 <code>match</code>가 그 뜻을 그대로 적은 것이다.</p><p>1019–1021행의 문서는 주의를 하나 준다. <code>unwrap_or</code>의 인자는 항상 먼저 계산되고(eagerly evaluated), 함수 호출 결과를 넘긴다면 계산을 미루는 <code>unwrap_or_else</code>를 쓰라고 한다.</p>" },
+      "file": "std/core/src/option.rs",
+      "lines": "1017-1043",
+      "symbols": ["unwrap_or", "unwrap_or_else"]
+    },
+    {
+      "title": { "ko": "0..n은 Range<u32> 구조체다" },
+      "text": { "ko": "<p>2.4의 <code>for _ in 0..n</code>에서 <code>0..n</code>은 값 하나다. 77행 <code>#[lang = \"Range\"]</code>, 82–89행 <code>pub struct Range&lt;Idx&gt; { pub start: Idx, pub end: Idx }</code>. <code>n: u32</code>이므로 <code>Range&lt;u32&gt; { start: 0, end: n }</code>이다. 85행·88행의 주석대로 <code>start</code>는 포함, <code>end</code>는 제외이다.</p><p>범위는 순회용만이 아니다. <a href=\"#src=std/core/src/ops/range.rs:70\">70–75행</a>의 예처럼 <code>arr[1..3]</code>의 인덱스로도 쓰이는데, 그 일은 4주차의 슬라이스에서 본다.</p>" },
+      "file": "std/core/src/ops/range.rs",
+      "lines": "77-89",
+      "symbols": ["Range"]
+    },
+    {
+      "title": { "ko": "Range::next: start가 end보다 작으면 값을 주고 start를 하나 늘린다" },
+      "text": { "ko": "<p>897행 <code>impl&lt;T: TrustedStep&gt; RangeIteratorImpl for ops::Range&lt;T&gt;</code>의 <code>spec_next</code>다. 900행 <code>if self.start &lt; self.end</code>이면 901행에서 <code>old</code>를 저장하고 903행에서 <code>self.start</code>를 하나 앞으로 옮긴 뒤 904행 <code>Some(old)</code>을 돌려준다. 아니면 906행 <code>None</code>. <code>impl&lt;A: Step&gt; Iterator for ops::Range&lt;A&gt;</code>(<a href=\"#src=std/core/src/iter/range.rs:979\">979–986행</a>)의 <code>next</code>가 이 함수를 부른다.</p><p>앞의 두 항목(<code>Iterator::next</code>, <code>Range</code>)을 여기서 합치면 <code>for</code> 루프가 된다. 0부터 n−1까지 <code>Some</code>을 n 번 돌려주고 <code>start == end</code>가 되면 <code>None</code>을 돌려주어 루프가 끝난다. 2.4의 <code>repeat 3 hi</code>가 <code>hi</code>를 세 번 찍는 까닭이다.</p>" },
+      "file": "std/core/src/iter/range.rs",
+      "lines": "897-908",
+      "symbols": ["spec_next", "Step"]
+    }
+  ]
+}

@@ -1,78 +1,84 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-title-en="Error Handling · Rust Lab" data-title-ko="오류 처리 · Rust Lab">
+<html lang="ko" data-lang="ko" data-langs="ko" data-lang-key="rust-lab-lang" data-title-en="Error Handling · Rust Lab" data-title-ko="오류 처리 · Rust Lab">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Error Handling · Rust Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <title>오류 처리 · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ffffff'%3Ers%3C/text%3E%3C/svg%3E">
   <script src="../js/lang.js"></script>
   <link rel="stylesheet" href="../css/style.css">
+<style>:root{--logo-bg: #b7410e; --logo-fg: #ffffff; --accent: #b7410e; --accent-strong: #8f3107; --accent-soft: #f8e9e1; --accent-text: #ffffff; --mark: #f5a44a; --mark-ink: #2b1600;}@media (prefers-color-scheme: dark){:root{--accent: #f0895f; --accent-strong: #f5a785; --accent-soft: #33201a; --accent-text: #0d1520;}}</style>
   <link rel="stylesheet" href="../vendor/xterm/xterm.css">
   <script src="../vendor/xterm/xterm.js"></script>
   <script src="../build/libv86.js"></script>
+  <script src="../js/vm.js"></script>
 </head>
-<body data-root="../" data-lab-dir="w07">
+<body data-root="../" data-site="{&quot;sourceRoot&quot;:&quot;src&quot;,&quot;langs&quot;:[&quot;ko&quot;]}" data-vm="{&quot;memoryMb&quot;:512,&quot;vgaMemoryMb&quot;:2,&quot;display&quot;:&quot;serial&quot;,&quot;kernel&quot;:&quot;images/bzImage&quot;,&quot;initrd&quot;:&quot;images/rootfs.cpio.gz&quot;,&quot;cmdline&quot;:&quot;console=ttyS0 rdinit=/init loglevel=1&quot;,&quot;dirArg&quot;:&quot;lab.dir={dir}&quot;,&quot;home&quot;:&quot;/home/student&quot;,&quot;cd&quot;:&quot;cd ~/{dir}&quot;,&quot;filesystem&quot;:{&quot;basefs&quot;:&quot;images/9p/fs.json&quot;,&quot;baseurl&quot;:&quot;images/9p/base/&quot;},&quot;ready&quot;:&quot;Lab -- &quot;,&quot;prompt&quot;:&quot;student@rust-lab:[^\\n]*\\$ $&quot;,&quot;termBar&quot;:&quot;student@rust-lab&quot;,&quot;bootSeconds&quot;:&quot;5–15&quot;,&quot;dir&quot;:&quot;w07&quot;}">
   <div class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">rs</span><span>Rust Lab</span></a>
       <details class="toc">
-        <summary><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <summary><span class="toc-num">07</span>오류 처리<span class="toc-caret" aria-hidden="true">▾</span></summary>
         <ol class="toc-menu">
-          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
-          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
-          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
-          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
-          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
-          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
-          <li><a href="../w07/index.html" aria-current="page"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
-          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
-          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+          <li><a href="../w01/index.html"><span class="toc-num">01</span>Rust 시작하기: 도구와 첫 프로그램</a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span>변수, 타입, 함수, 제어 흐름</a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span>소유권</a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span>참조자, 대여, 슬라이스</a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span>구조체, 열거형, 패턴 매칭</a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span>모듈과 컬렉션</a></li>
+          <li><a href="../w07/index.html" aria-current="page"><span class="toc-num">07</span>오류 처리</a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span>자유 실습</a></li>
         </ol>
       </details>
-      <nav class="chapnav" aria-label="Chapters / 장">
-        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
-        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
-        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
-        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
-        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
-        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
-        <a href="../w07/index.html" aria-current="page" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
-        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      <details class="toc src-toc" id="srctoc">
+        <summary>표준 라이브러리 소스<span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <div class="toc-menu src-menu">
+          <input id="src-search" type="search" placeholder="심볼·파일 검색 (예: do_fork, fork.c)" autocomplete="off" spellcheck="false" aria-label="소스 검색">
+          <ol id="src-menu"></ol>
+        </div>
+      </details>
+      <nav class="chapnav" aria-label="장 바로가기">
+        <a href="../w01/index.html" title="Rust 시작하기: 도구와 첫 프로그램">1주 도구</a>
+        <a href="../w02/index.html" title="변수, 타입, 함수, 제어 흐름">2주 기본 문법</a>
+        <a href="../w03/index.html" title="소유권">3주 소유권</a>
+        <a href="../w04/index.html" title="참조자, 대여, 슬라이스">4주 대여</a>
+        <a href="../w05/index.html" title="구조체, 열거형, 패턴 매칭">5주 구조체</a>
+        <a href="../w06/index.html" title="모듈과 컬렉션">6주 모듈</a>
+        <a href="../w07/index.html" aria-current="page" title="오류 처리">7주 오류 처리</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language / 언어">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
-      </div>
+
     </div>
   </div>
   <div class="page">
   <header class="page-head">
     <div class="page-head-top">
-      <span class="eyebrow"><span lang="en">Week 07 · 4 examples</span><span lang="ko">07주차 · 예제 4개</span></span>
-      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션">← 06 <span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a><span></span></nav>
+      <span class="eyebrow">07장 · 예제 4개</span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w06/index.html" title="모듈과 컬렉션">← 06 6주 모듈</a><span></span></nav>
     </div>
-    <h1><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></h1>
-    <p class="lead">패닉하던 자리를 Result로 바꾸고, 파일 저장·불러오기와 오류 타입 KvError를 더합니다. <a href="#notes-w07"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+    <h1>오류 처리</h1>
+    <div class="lead"><p>패닉하던 자리를 Result로 바꾸고, 파일 저장·불러오기와 오류 타입 KvError를 더합니다. <span class="muted">·</span> <a href="#analysis-w07">소스 분석 ↓</a> · <a href="#notes-w07">강의 내용 ↓</a></p></div>
   </header>
   <main>
     <section class="machine">
       <div class="toolbar">
-        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
-        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <button id="reset" type="button">재부팅</button>
+        <label class="upload">파일 올리기<input id="upload" type="file" multiple hidden></label>
         <form id="download-form" class="download">
           <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
-          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+          <button type="submit">받기</button>
         </form>
-        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+        <span id="status" role="status">준비 중…</span>
       </div>
       <div class="term-window">
         <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
         <div class="terminal-wrap"><div id="terminal"></div></div>
       </div>
-      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+      <div class="hint">편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 뒤 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 수십 초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</div>
+      <div class="hint">예제 코드는 모두 가상 머신의 홈 디렉터리에 있습니다. 이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 머신에서 그 디렉터리로 이동하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅).</div>
     </section>
     <aside class="guide">
       <nav class="ex-picker" aria-label="Examples / 예제">
-        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+        <h2>예제</h2>
       <div class="ex-group">
         <div class="ex-buttons">
           <button type="button" data-pick="s1_panic_points" aria-pressed="true">s1_panic_points</button>
@@ -85,7 +91,7 @@
       <section class="ex-panel" data-ex="s1_panic_points" data-dir="w07">
         <h2>s1_panic_points <span class="muted">~/w07</span></h2>
         <p>2.1 패닉 지점 찾기 — unwrap, 인덱싱, expect가 프로그램을 끝내는 자리와, 같은 상황을 값으로 다루는 방법.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin panic_points" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin panic_points">▶</button><code>cargo run --bin panic_points</code></div>
@@ -101,37 +107,45 @@
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="RUST_BACKTRACE=1 cargo run -q --bin panic_points parse" title="Run in the terminal / 터미널에서 실행" aria-label="Run: RUST_BACKTRACE=1 cargo run -q --bin panic_points parse">▶</button><code>RUST_BACKTRACE=1 cargo run -q --bin panic_points parse</code></div>
-          <p>RUST_BACKTRACE=1: 패닉까지의 호출 경로를 보여 줍니다</p>
+          <p>RUST_BACKTRACE=1: 이 이미지에서는 `stack backtrace:` 아래에 프레임이 하나도 찍히지 않습니다 — 이유는 아래 소스 분석 1·2</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="RUST_BACKTRACE=full cargo run -q --bin panic_points parse" title="Run in the terminal / 터미널에서 실행" aria-label="Run: RUST_BACKTRACE=full cargo run -q --bin panic_points parse">▶</button><code>RUST_BACKTRACE=full cargo run -q --bin panic_points parse</code></div>
+          <p>RUST_BACKTRACE=full: 짧은 백트레이스의 시작 지점(`__rust_begin_short_backtrace`)을 찾지 못해 멈춘 필터를 건너뛰고 프레임을 전부 찍습니다: rust_begin_unwind → panic_fmt → unwrap_failed → Result::expect → panic_points::main</p>
+        </li>
+        <li>
+          <div class="cmd"><button type="button" data-cmd="RUSTFLAGS=&quot;-C prefer-dynamic=no&quot; RUST_BACKTRACE=1 cargo run -q --bin panic_points parse" title="Run in the terminal / 터미널에서 실행" aria-label="Run: RUSTFLAGS=&quot;-C prefer-dynamic=no&quot; RUST_BACKTRACE=1 cargo run -q --bin panic_points parse">▶</button><code>RUSTFLAGS=&quot;-C prefer-dynamic=no&quot; RUST_BACKTRACE=1 cargo run -q --bin panic_points parse</code></div>
+          <p>std를 정적으로 링크하면(약 2분 다시 빌드) 짧은 백트레이스가 원래대로 나옵니다 — `__rust_end_short_backtrace` 프레임에 이름이 남아 있기 때문</p>
         </li>
       </ol>
-      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      <div class="callout">패키지 전체(또는 그 테스트)를 빌드하는 단계라 에뮬레이터 안에서 수십 초에서 1~2분가량 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</div>
       </section>
       <section class="ex-panel" data-ex="s2_parse_result" data-dir="w07" hidden>
         <h2>s2_parse_result <span class="muted">~/w07</span></h2>
         <p>2.2 파서가 Result를 돌려주게 — Command::Unknown이 사라지고 parse가 Result&lt;Command, KvError&gt;를 돌려줍니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo test command" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo test command">▶</button><code>cargo test command</code></div>
           <p>command 모듈의 테스트 4개: 정상, 빈 줄, 인자 부족, 모르는 명령</p>
         </li>
       </ol>
-      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      <div class="callout">패키지 전체(또는 그 테스트)를 빌드하는 단계라 에뮬레이터 안에서 수십 초에서 1~2분가량 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</div>
       </section>
       <section class="ex-panel" data-ex="s3_save_load" data-dir="w07" hidden>
         <h2>s3_save_load <span class="muted">~/w07</span></h2>
         <p>2.3 save와 load: ? 연산자 — 실패할 수 있는 호출마다 ?를 붙여 오류를 호출한 쪽으로 넘깁니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
-          <div class="cmd"><button type="button" data-cmd="printf 'set name Alice\nset lang Rust\nsave /tmp/kv.tsv\nquit\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'set name Alice\nset lang Rust\nsave /tmp/kv.tsv\nquit\n' | cargo run -q">▶</button><code>printf 'set name Alice\nset lang Rust\nsave /tmp/kv.tsv\nquit\n' | cargo run -q</code></div>
+          <div class="cmd"><button type="button" data-cmd="printf &apos;set name Alice\nset lang Rust\nsave /tmp/kv.tsv\nquit\n&apos; | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf &apos;set name Alice\nset lang Rust\nsave /tmp/kv.tsv\nquit\n&apos; | cargo run -q">▶</button><code>printf 'set name Alice\nset lang Rust\nsave /tmp/kv.tsv\nquit\n' | cargo run -q</code></div>
         </li>
         <li>
           <div class="cmd"><button type="button" data-cmd="cat /tmp/kv.tsv" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cat /tmp/kv.tsv">▶</button><code>cat /tmp/kv.tsv</code></div>
           <p>한 줄에 키&lt;TAB&gt;값</p>
         </li>
         <li>
-          <div class="cmd"><button type="button" data-cmd="printf 'load /tmp/kv.tsv\nkeys\nget name\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'load /tmp/kv.tsv\nkeys\nget name\n' | cargo run -q">▶</button><code>printf 'load /tmp/kv.tsv\nkeys\nget name\n' | cargo run -q</code></div>
+          <div class="cmd"><button type="button" data-cmd="printf &apos;load /tmp/kv.tsv\nkeys\nget name\n&apos; | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf &apos;load /tmp/kv.tsv\nkeys\nget name\n&apos; | cargo run -q">▶</button><code>printf 'load /tmp/kv.tsv\nkeys\nget name\n' | cargo run -q</code></div>
           <p>새로 시작한 프로그램이 파일에서 다시 읽습니다</p>
         </li>
         <li>
@@ -139,15 +153,15 @@
           <p>왕복, 없는 파일, 형식이 틀린 줄: 3개 통과</p>
         </li>
       </ol>
-      <p class="callout"><span lang="en">This step builds a whole package (or its tests) and takes 20–60 seconds in the emulator. Wait until the prompt comes back.</span><span lang="ko">패키지 전체(또는 테스트)를 빌드하는 단계라 에뮬레이터 안에서 20~60초가 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</span></p>
+      <div class="callout">패키지 전체(또는 그 테스트)를 빌드하는 단계라 에뮬레이터 안에서 수십 초에서 1~2분가량 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요.</div>
       </section>
       <section class="ex-panel" data-ex="s4_kverror" data-dir="w07" hidden>
         <h2>s4_kverror <span class="muted">~/w07</span></h2>
         <p>2.4 KvError로 모으기 — 파싱 오류와 입출력 오류를 한 타입으로. Display가 메시지를, From이 ?의 변환을 맡습니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
-          <div class="cmd"><button type="button" data-cmd="printf 'fly\nset x\nload /no/such/file\nget x\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf 'fly\nset x\nload /no/such/file\nget x\n' | cargo run -q">▶</button><code>printf 'fly\nset x\nload /no/such/file\nget x\n' | cargo run -q</code></div>
+          <div class="cmd"><button type="button" data-cmd="printf &apos;fly\nset x\nload /no/such/file\nget x\n&apos; | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf &apos;fly\nset x\nload /no/such/file\nget x\n&apos; | cargo run -q">▶</button><code>printf 'fly\nset x\nload /no/such/file\nget x\n' | cargo run -q</code></div>
           <p>오류 세 가지가 나도 프로그램은 계속 돕니다</p>
         </li>
         <li>
@@ -156,13 +170,14 @@
         </li>
       </ol>
       </section>
+
     </aside>
   </main>
   <section class="sources">
-    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <h2>소스</h2>
     <div class="ex-sources" data-ex="s1_panic_points">
     <details class="source" open data-path="/home/student/w07/src/bin/panic_points.rs">
-      <summary>src/bin/panic_points.rs <span class="muted src-lines" data-lines="35"><span lang="en">35 lines</span><span lang="ko">35줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/panic_points.rs <span class="muted src-lines" data-lines="35">35줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 7주차 2.1 -- 패닉 지점 찾기: 6주차까지의 코드에 숨어 있던 &quot;죽는 자리&quot;</span>
 <span class="ln">//   cargo run --bin panic_points            세 가지를 안전하게 처리한 결과</span>
 <span class="ln">//   cargo run --bin panic_points unwrap     None.unwrap()</span>
@@ -202,7 +217,7 @@
     </div>
     <div class="ex-sources" data-ex="s2_parse_result" hidden>
     <details class="source" open data-path="/home/student/w07/src/command.rs">
-      <summary>src/command.rs <span class="muted src-lines" data-lines="76"><span lang="en">76 lines</span><span lang="ko">76줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/command.rs <span class="muted src-lines" data-lines="76">76줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">//! 7주차 2.2 -- 파서가 Result 를 돌려준다. Unknown variant 가 사라졌다.</span>
 <span class="ln">use crate::error::KvError;</span>
 <span class="ln"> </span>
@@ -283,7 +298,7 @@
     </div>
     <div class="ex-sources" data-ex="s3_save_load" hidden>
     <details class="source" open data-path="/home/student/w07/src/store.rs">
-      <summary>src/store.rs <span class="muted src-lines" data-lines="106"><span lang="en">106 lines</span><span lang="ko">106줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/store.rs <span class="muted src-lines" data-lines="106">106줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">//! 7주차 2.3 -- save 와 load: Result 와 ? 연산자</span>
 <span class="ln">use std::collections::HashMap;</span>
 <span class="ln">use std::fs::{self, File};</span>
@@ -394,7 +409,7 @@
     </div>
     <div class="ex-sources" data-ex="s4_kverror" hidden>
     <details class="source" open data-path="/home/student/w07/src/error.rs">
-      <summary>src/error.rs <span class="muted src-lines" data-lines="49"><span lang="en">49 lines</span><span lang="ko">49줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/error.rs <span class="muted src-lines" data-lines="49">49줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">//! 7주차 2.4 -- KvError: 이 프로그램에서 날 수 있는 오류를 한 타입으로 모은다.</span>
 <span class="ln">use std::fmt;</span>
 <span class="ln">use std::io;</span>
@@ -446,7 +461,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/w07/src/main.rs">
-      <summary>src/main.rs <span class="muted src-lines" data-lines="43"><span lang="en">43 lines</span><span lang="ko">43줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/main.rs <span class="muted src-lines" data-lines="43">43줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// minikv 0.7 -- 오류가 나도 죽지 않는 명령 루프</span>
 <span class="ln">use std::io::{self, Write};</span>
 <span class="ln"> </span>
@@ -493,9 +508,312 @@
     </details>
     </div>
   </section>
+    <section class="analysis" id="analysis-w07">
+      <h2>7주차 소스 분석 — Result, ?, 패닉과 백트레이스, Error, 파일 입출력</h2>
+      <div class="analysis-intro"><p>7주차는 <code>panic!</code>하던 자리를 <code>Result</code>로 바꾸고 <code>?</code>로 오류를 위로 넘기며, 파일 입출력과 <code>KvError</code>를 더한다. 소스에서 읽을 것은 셋이다. (1) <code>Result</code>·<code>expect</code>·<code>?</code> — <code>?</code>가 오류를 <code>From</code>으로 바꾸는 한 줄. (2) 패닉의 두 얼굴: 범위 밖 인덱스의 문장이 나오는 함수와, 2.1의 짧은 백트레이스가 비어 보이는 까닭. (3) <code>Error</code> 트레이트의 <code>source</code>와 <code>fs::read_to_string</code>·<code>fs::write</code> — 표준 라이브러리 안에서도 <code>?</code>를 쓴다.</p><p>2.1의 <code>RUST_BACKTRACE=1</code> 단계에서 프레임이 하나도 찍히지 않는 것은 이 이미지의 <code>libstd</code>가 동적 라이브러리로 링크되고 배포판 패키지가 심볼 표를 떼어 냈기 때문이다(아래 5·6번). <code>RUST_BACKTRACE=full</code> 단계로 전체를 볼 수 있다.</p></div>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">1</span>
+          <h3>Result는 Ok(T)와 Err(E) 두 변형짜리 열거형이다</h3>
+          <a class="read-where" href="#src=std/core/src/result.rs:557" title="소스 뷰어에서 열기"><code>std/core/src/result.rs</code> 557–567 ↗</a>
+          <span class="read-syms"><a href="#sym=Result"><code>Result</code></a></span>
+        </div>
+        <div class="read-text"><p>2.2에서 <code>parse</code>가 돌려주는 <code>Result&lt;Command, KvError&gt;</code>는 557행의 열거형이다. 561행 <code>Ok(T)</code>, 566행 <code>Err(E)</code>. 5주차의 <code>Option</code>(<code>None</code>/<code>Some(T)</code>)에서 "없음"에 이유까지 실을 수 있게 한 것이다.</p><p>6주차까지는 <code>Command::Unknown(String)</code>처럼 실패도 <code>Command</code> 열거형의 변형으로 들고 있었다. 성공의 타입(<code>Command</code>)과 실패의 타입(<code>KvError</code>)을 갈라놓으면, 명령을 실행하는 <code>match</code>에서 실패 경우를 전부 들고 다닐 필요가 없다 — 실패는 2.3의 <code>?</code>로 한 길로 모인다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 557–567 · 11줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/result.rs" data-from="557" data-to="567"><code><span class="ln" data-n="557">pub enum Result&lt;T, E&gt; {</span>
+<span class="ln" data-n="558">    /// Contains the success value</span>
+<span class="ln" data-n="559">    #[lang = &quot;Ok&quot;]</span>
+<span class="ln" data-n="560">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="561">    Ok(#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)] T),</span>
+<span class="ln" data-n="562"> </span>
+<span class="ln" data-n="563">    /// Contains the error value</span>
+<span class="ln" data-n="564">    #[lang = &quot;Err&quot;]</span>
+<span class="ln" data-n="565">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="566">    Err(#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)] E),</span>
+<span class="ln" data-n="567">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">2</span>
+          <h3>expect와 unwrap: Err면 unwrap_failed 한 줄로 패닉</h3>
+          <a class="read-where" href="#src=std/core/src/result.rs:1179" title="소스 뷰어에서 열기"><code>std/core/src/result.rs</code> 1179–1187 ↗</a>
+          <span class="read-syms"><a href="#sym=expect"><code>expect</code></a><a href="#sym=unwrap"><code>unwrap</code></a><a href="#sym=unwrap_failed"><code>unwrap_failed</code></a></span>
+        </div>
+        <div class="read-text"><p>2.1의 <code>"one".parse().expect("not a number")</code>는 1179행 <code>expect</code>로 온다. 1185행 <code>Err(e) =&gt; unwrap_failed(msg, &amp;e)</code>, 그 함수의 본문은 1866–1868행 <code>panic!("{msg}: {error:?}")</code> 한 줄이다. 게스트에서 본 <code>not a number: ParseIntError { kind: InvalidDigit }</code>는 여러분이 준 메시지와 오류값의 <code>Debug</code> 출력을 콜론으로 이은 문장이다.</p><p>메시지 없는 <code>unwrap</code>은 1227행이고, 1233행에서 <code>"called `Result::unwrap()` on an `Err` value"</code>를 넘긴다. 1181행의 제약 <code>E: fmt::Debug</code>가 필요한 이유가 바로 <code>{error:?}</code>이다 — 오류를 찍을 수 있어야 패닉 메시지를 만들 수 있다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1179–1187 · 9줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/result.rs" data-from="1179" data-to="1187"><code><span class="ln" data-n="1179">    pub fn expect(self, msg: &amp;str) -&gt; T</span>
+<span class="ln" data-n="1180">    where</span>
+<span class="ln" data-n="1181">        E: fmt::Debug,</span>
+<span class="ln" data-n="1182">    {</span>
+<span class="ln" data-n="1183">        match self {</span>
+<span class="ln" data-n="1184">            Ok(t) =&gt; t,</span>
+<span class="ln" data-n="1185">            Err(e) =&gt; unwrap_failed(msg, &amp;e),</span>
+<span class="ln" data-n="1186">        }</span>
+<span class="ln" data-n="1187">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">3</span>
+          <h3>? 의 정체: FromResidual — Err(From::from(e))</h3>
+          <a class="read-where" href="#src=std/core/src/result.rs:2182" title="소스 뷰어에서 열기"><code>std/core/src/result.rs</code> 2182–2192 ↗</a>
+          <span class="read-syms"><a href="#sym=FromResidual"><code>FromResidual</code></a><a href="#sym=from_residual"><code>from_residual</code></a><a href="#sym=Try"><code>Try</code></a><a href="#sym=From"><code>From</code></a></span>
+        </div>
+        <div class="read-text"><p><code>?</code>는 <code>match</code>의 줄임이다. <code>Expr?</code>는 <code>Expr::branch()</code>가 실패(<code>Break</code>)를 돌려주면 <code>return FromResidual::from_residual(…)</code>로 풀린다(<code>Try</code> 트레이트, <code>std/core/src/ops/try_trait.rs</code> 133행). <code>Result</code>를 위한 그 변환이 2182–2192행이다.</p><p>핵심은 2189행 <code>Err(From::from(e))</code> 이 한 줄이다. 2.4에서 <code>impl From&lt;io::Error&gt; for KvError</code>를 쓰면, <code>io::Result&lt;()&gt;</code>를 돌려주는 호출 뒤에 붙인 <code>?</code>가 <code>io::Error</code>를 <code>KvError::Io</code>로 바꿔 주는 것이 이 줄 덕분이다. 2182행의 제약 <code>F: From&lt;E&gt;</code>를 만족하는 구현이 없으면 그 자리에서 컴파일이 되지 않는다 — 2.4의 <code>From</code> 구현이 그 제약을 채운 것이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2182–2192 · 11줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/result.rs" data-from="2182" data-to="2192"><code><span class="ln" data-n="2182">impl&lt;T, E, F: [const] From&lt;E&gt;&gt; const ops::FromResidual&lt;Result&lt;convert::Infallible, E&gt;&gt;</span>
+<span class="ln" data-n="2183">    for Result&lt;T, F&gt;</span>
+<span class="ln" data-n="2184">{</span>
+<span class="ln" data-n="2185">    #[inline]</span>
+<span class="ln" data-n="2186">    #[track_caller]</span>
+<span class="ln" data-n="2187">    fn from_residual(residual: Result&lt;convert::Infallible, E&gt;) -&gt; Self {</span>
+<span class="ln" data-n="2188">        match residual {</span>
+<span class="ln" data-n="2189">            Err(e) =&gt; Err(From::from(e)),</span>
+<span class="ln" data-n="2190">        }</span>
+<span class="ln" data-n="2191">    }</span>
+<span class="ln" data-n="2192">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">4</span>
+          <h3>words[2]: index out of bounds 문장이 나오는 함수</h3>
+          <a class="read-where" href="#src=std/core/src/panicking.rs:262" title="소스 뷰어에서 열기"><code>std/core/src/panicking.rs</code> 262–272 ↗</a>
+          <span class="read-syms"><a href="#sym=panic_bounds_check"><code>panic_bounds_check</code></a></span>
+        </div>
+        <div class="read-text"><p>2.1의 <code>words[2]</code>가 내는 <code>index out of bounds: the len is 2 but the index is 2</code>는 271행 그대로다. 265행 <code>#[lang = "panic_bounds_check"]</code> — 슬라이스·배열 인덱싱에 컴파일러가 넣는 범위 검사가 이 함수를 부른다. 264행 <code>#[track_caller]</code> 덕에 패닉 위치는 <code>panicking.rs</code>가 아니라 여러분 코드의 그 줄(<code>src/bin/panic_points.rs:16</code>)로 찍힌다.</p><p>같은 자리를 죽지 않게 하는 <code>words.get(2)</code>는 패닉 대신 <code>Option</code>을 돌려준다 — 5주차 2.3의 그 <code>Option</code>이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 262–272 · 11줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/panicking.rs" data-from="262" data-to="272"><code><span class="ln" data-n="262">#[cfg_attr(not(panic = &quot;immediate-abort&quot;), inline(never), cold, optimize(size))]</span>
+<span class="ln" data-n="263">#[cfg_attr(panic = &quot;immediate-abort&quot;, inline)]</span>
+<span class="ln" data-n="264">#[track_caller]</span>
+<span class="ln" data-n="265">#[lang = &quot;panic_bounds_check&quot;] // needed by codegen for panic on OOB array/slice access</span>
+<span class="ln" data-n="266">fn panic_bounds_check(index: usize, len: usize) -&gt; ! {</span>
+<span class="ln" data-n="267">    if cfg!(panic = &quot;immediate-abort&quot;) {</span>
+<span class="ln" data-n="268">        super::intrinsics::abort()</span>
+<span class="ln" data-n="269">    }</span>
+<span class="ln" data-n="270"> </span>
+<span class="ln" data-n="271">    panic!(&quot;index out of bounds: the len is {len} but the index is {index}&quot;)</span>
+<span class="ln" data-n="272">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">5</span>
+          <h3>짧은 백트레이스는 두 표시 프레임 사이만 찍는다 — 그래서 비어 보인다</h3>
+          <a class="read-where" href="#src=std/std/src/sys/backtrace.rs:70" title="소스 뷰어에서 열기"><code>std/std/src/sys/backtrace.rs</code> 70–104 ↗</a>
+          <span class="read-syms"><a href="#sym=__rust_end_short_backtrace"><code>__rust_end_short_backtrace</code></a><a href="#sym=__rust_begin_short_backtrace"><code>__rust_begin_short_backtrace</code></a></span>
+        </div>
+        <div class="read-text"><p>짧은 백트레이스(<code>RUST_BACKTRACE=1</code>)는 프레임을 전부 찍지 않는다. 70행 <code>let mut print = …</code>이 짧은 모드에서는 <code>false</code>로 시작하고, 92행에서 심볼 이름에 <code>__rust_end_short_backtrace</code>가 들어 있는 프레임을 만나야 <code>true</code>가 된다. 96행에서 <code>__rust_begin_short_backtrace</code>를 만나면 다시 멈춘다. 즉 <code>main</code>을 감싼 두 표시 프레임 사이만 남긴다.</p><p>이 이미지에서 프레임이 하나도 없었던 이유: <code>libstd</code>가 동적 라이브러리로 링크되고 그 패키지에서 심볼 표가 빠져, 아래 6번의 <code>__rust_end_short_backtrace</code> 호출 지점의 이름을 읽을 수 없다. 그래서 92행 조건이 한 번도 참이 되지 않는다. <code>RUST_BACKTRACE=full</code>에서는 70행의 <code>print</code>가 처음부터 <code>true</code>라 프레임 23개가 모두 찍힌다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 70–104 · 35줄</summary>
+          <pre class="code excerpt" data-src="std/std/src/sys/backtrace.rs" data-from="70" data-to="104"><code><span class="ln" data-n="70">    let mut print = print_fmt != PrintFmt::Short;</span>
+<span class="ln" data-n="71">    set_image_base();</span>
+<span class="ln" data-n="72">    // SAFETY: we roll our own locking in this town</span>
+<span class="ln" data-n="73">    unsafe {</span>
+<span class="ln" data-n="74">        backtrace_rs::trace_unsynchronized(|frame| {</span>
+<span class="ln" data-n="75">            if print_fmt == PrintFmt::Short &amp;&amp; idx &gt; MAX_NB_FRAMES {</span>
+<span class="ln" data-n="76">                return false;</span>
+<span class="ln" data-n="77">            }</span>
+<span class="ln" data-n="78"> </span>
+<span class="ln" data-n="79">            if cfg!(feature = &quot;backtrace-trace-only&quot;) {</span>
+<span class="ln" data-n="80">                const HEX_WIDTH: usize = 2 + 2 * size_of::&lt;usize&gt;();</span>
+<span class="ln" data-n="81">                let frame_ip = frame.ip();</span>
+<span class="ln" data-n="82">                res = writeln!(bt_fmt.formatter(), &quot;{idx:4}: {frame_ip:HEX_WIDTH$?}&quot;);</span>
+<span class="ln" data-n="83">            } else {</span>
+<span class="ln" data-n="84">                let mut hit = false;</span>
+<span class="ln" data-n="85">                backtrace_rs::resolve_frame_unsynchronized(frame, |symbol| {</span>
+<span class="ln" data-n="86">                    hit = true;</span>
+<span class="ln" data-n="87"> </span>
+<span class="ln" data-n="88">                    // `__rust_end_short_backtrace` means we are done hiding symbols</span>
+<span class="ln" data-n="89">                    // for now. Print until we see `__rust_begin_short_backtrace`.</span>
+<span class="ln" data-n="90">                    if print_fmt == PrintFmt::Short {</span>
+<span class="ln" data-n="91">                        if let Some(sym) = symbol.name().and_then(|s| s.as_str()) {</span>
+<span class="ln" data-n="92">                            if sym.contains(&quot;__rust_end_short_backtrace&quot;) {</span>
+<span class="ln" data-n="93">                                print = true;</span>
+<span class="ln" data-n="94">                                return;</span>
+<span class="ln" data-n="95">                            }</span>
+<span class="ln" data-n="96">                            if print &amp;&amp; sym.contains(&quot;__rust_begin_short_backtrace&quot;) {</span>
+<span class="ln" data-n="97">                                print = false;</span>
+<span class="ln" data-n="98">                                return;</span>
+<span class="ln" data-n="99">                            }</span>
+<span class="ln" data-n="100">                            if !print {</span>
+<span class="ln" data-n="101">                                omitted_count += 1;</span>
+<span class="ln" data-n="102">                            }</span>
+<span class="ln" data-n="103">                        }</span>
+<span class="ln" data-n="104">                    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">6</span>
+          <h3>패닉 처리기가 __rust_end_short_backtrace로 자기를 감싼다</h3>
+          <a class="read-where" href="#src=std/std/src/panicking.rs:687" title="소스 뷰어에서 열기"><code>std/std/src/panicking.rs</code> 687–700 ↗</a>
+          <span class="read-syms"><a href="#sym=panic_with_hook"><code>panic_with_hook</code></a><a href="#sym=default_hook"><code>default_hook</code></a></span>
+        </div>
+        <div class="read-text"><p>패닉이 <code>rust_begin_unwind</code>를 거쳐 도착하는 곳이 <code>begin_panic_handler</code>의 이 부분이다. 687행이 패닉 위치(<code>#[track_caller]</code>로 모아 둔 그 줄)를 가져오고, 689행이 <code>panic_with_hook</code>을 <code>__rust_end_short_backtrace(…)</code>로 감싼다. 이 감싸기가 5번 필터의 "시작" 표시다. 787행 <code>panic_with_hook</code>은 825행에서 <code>default_hook</code>(240행)을 부르고, 거기서 <code>thread 'main' panicked at …</code> 문장과 백트레이스를 찍는다.</p><p><code>RUSTFLAGS="-C prefer-dynamic=no"</code> 단계에서 짧은 백트레이스가 제대로 나오는 것은 <code>std</code>가 실행 파일 안에 정적으로 들어와 이 프레임의 이름이 지워지지 않았기 때문이다. 두 표시 함수의 정의는 같은 파일 <code>std/std/src/sys/backtrace.rs</code> 162–188행이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 687–700 · 14줄</summary>
+          <pre class="code excerpt" data-src="std/std/src/panicking.rs" data-from="687" data-to="700"><code><span class="ln" data-n="687">    let loc = info.location().unwrap(); // The current implementation always returns Some</span>
+<span class="ln" data-n="688">    let msg = info.message();</span>
+<span class="ln" data-n="689">    crate::sys::backtrace::__rust_end_short_backtrace(move || {</span>
+<span class="ln" data-n="690">        if let Some(s) = msg.as_str() {</span>
+<span class="ln" data-n="691">            panic_with_hook(</span>
+<span class="ln" data-n="692">                &amp;mut StaticStrPayload(s),</span>
+<span class="ln" data-n="693">                loc,</span>
+<span class="ln" data-n="694">                info.can_unwind(),</span>
+<span class="ln" data-n="695">                info.force_no_backtrace(),</span>
+<span class="ln" data-n="696">            );</span>
+<span class="ln" data-n="697">        } else {</span>
+<span class="ln" data-n="698">            panic_with_hook(</span>
+<span class="ln" data-n="699">                &amp;mut FormatStringPayload { inner: &amp;msg, string: None },</span>
+<span class="ln" data-n="700">                loc,</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">7</span>
+          <h3>Error 트레이트: 필수 메서드는 없고 source의 기본값은 None</h3>
+          <a class="read-where" href="#src=std/core/src/error.rs:110" title="소스 뷰어에서 열기"><code>std/core/src/error.rs</code> 110–113 ↗</a>
+          <span class="read-syms"><a href="#sym=Error"><code>Error</code></a><a href="#sym=source"><code>source</code></a></span>
+        </div>
+        <div class="read-text"><p>2.4의 <code>impl std::error::Error for KvError</code>가 구현하는 트레이트는 59행 <code>pub trait Error: Debug + Display</code>이다. 꼭 구현해야 하는 메서드는 없고 두 트레이트를 요구한다 — 오류는 개발자가 볼 수 있게 찍을 수 있어야 하고(<code>Debug</code>), 사용자에게 읽히는 문장을 가져야 한다(<code>Display</code>).</p><p><code>source</code>(111행)의 기본값은 113행 <code>None</code>, 즉 "더 아래의 원인 없음"이다. 여러분이 <code>KvError::Io(e) =&gt; Some(e)</code>로 바꾼 것은, 감싼 오류 안에 원인이 더 있다고 알려 주는 것이다. 1100행의 <code>impl Error for &amp;T</code> 덕에 <code>&amp;io::Error</code>를 <code>&amp;(dyn Error + 'static)</code> 자리로 넘길 수 있다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 110–113 · 4줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/error.rs" data-from="110" data-to="113"><code><span class="ln" data-n="110">    #[stable(feature = &quot;error_source&quot;, since = &quot;1.30.0&quot;)]</span>
+<span class="ln" data-n="111">    fn source(&amp;self) -&gt; Option&lt;&amp;(dyn Error + 'static)&gt; {</span>
+<span class="ln" data-n="112">        None</span>
+<span class="ln" data-n="113">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">8</span>
+          <h3>From: 메서드 하나짜리 트레이트와 그 위에 자동으로 생기는 Into</h3>
+          <a class="read-where" href="#src=std/core/src/convert/mod.rs:588" title="소스 뷰어에서 열기"><code>std/core/src/convert/mod.rs</code> 588–594 ↗</a>
+          <span class="read-syms"><a href="#sym=From"><code>From</code></a><a href="#sym=from"><code>from</code></a><a href="#sym=Into"><code>Into</code></a></span>
+        </div>
+        <div class="read-text"><p><code>From</code>은 593행의 메서드 하나로 이루어진 트레이트다: <code>T</code> 하나를 받아 <code>Self</code>를 만든다. 여러분의 <code>impl From&lt;io::Error&gt; for KvError</code>는 이 메서드를 쓴 것이다. 건드리는 다른 파일은 없다 — <code>io::Error</code>를 <code>KvError</code>로 바꾸는 코드는 <code>KvError</code> 쪽에만 둔다.</p><p>768행의 <code>impl&lt;T, U&gt; Into&lt;U&gt; for T where U: From&lt;T&gt;</code>는 모든 <code>From</code>에 대해 <code>Into</code>를 자동으로 만들어 주는 포괄 구현이다. 그래서 <code>From</code>만 쓰면 되고, 3번의 <code>From::from(e)</code>도 이 구현으로 여러분 코드와 연결된다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 588–594 · 7줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/convert/mod.rs" data-from="588" data-to="594"><code><span class="ln" data-n="588">pub const trait From&lt;T&gt;: Sized {</span>
+<span class="ln" data-n="589">    /// Converts to this type from the input type.</span>
+<span class="ln" data-n="590">    #[rustc_diagnostic_item = &quot;from_fn&quot;]</span>
+<span class="ln" data-n="591">    #[must_use]</span>
+<span class="ln" data-n="592">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="593">    fn from(value: T) -&gt; Self;</span>
+<span class="ln" data-n="594">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">9</span>
+          <h3>ParseIntError { kind: InvalidDigit }의 원형</h3>
+          <a class="read-where" href="#src=std/core/src/num/error.rs:74" title="소스 뷰어에서 열기"><code>std/core/src/num/error.rs</code> 74–107 ↗</a>
+          <span class="read-syms"><a href="#sym=ParseIntError"><code>ParseIntError</code></a><a href="#sym=IntErrorKind"><code>IntErrorKind</code></a></span>
+        </div>
+        <div class="read-text"><p>2.1의 패닉 메시지 뒤에 붙은 <code>ParseIntError { kind: InvalidDigit }</code>는 74–76행 구조체의 <code>Debug</code> 출력 그대로다 — 필드는 <code>kind</code> 하나뿐이다. 값의 타입은 93행 <code>IntErrorKind</code> 열거형이고 <code>"one"</code>은 107행 <code>InvalidDigit</code>이다.</p><p>필드 <code>kind</code>는 <code>pub(super)</code>, 즉 <code>num</code> 모듈 안에서만 보인다. 바깥에서는 <code>e.kind()</code> 메서드로 읽는다 — 6주차 2.2의 <code>pub</code> 규칙이 표준 라이브러리 안에도 그대로 쓰이고 있다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 74–107 · 34줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/num/error.rs" data-from="74" data-to="107"><code><span class="ln" data-n="74">pub struct ParseIntError {</span>
+<span class="ln" data-n="75">    pub(super) kind: IntErrorKind,</span>
+<span class="ln" data-n="76">}</span>
+<span class="ln" data-n="77"> </span>
+<span class="ln" data-n="78">/// Enum to store the various types of errors that can cause parsing or converting an</span>
+<span class="ln" data-n="79">/// integer to fail.</span>
+<span class="ln" data-n="80">///</span>
+<span class="ln" data-n="81">/// # Example</span>
+<span class="ln" data-n="82">///</span>
+<span class="ln" data-n="83">/// ```</span>
+<span class="ln" data-n="84">/// # fn main() {</span>
+<span class="ln" data-n="85">/// if let Err(e) = i32::from_str_radix(&quot;a12&quot;, 10) {</span>
+<span class="ln" data-n="86">///     println!(&quot;Failed conversion to i32: {:?}&quot;, e.kind());</span>
+<span class="ln" data-n="87">/// }</span>
+<span class="ln" data-n="88">/// # }</span>
+<span class="ln" data-n="89">/// ```</span>
+<span class="ln" data-n="90">#[stable(feature = &quot;int_error_matching&quot;, since = &quot;1.55.0&quot;)]</span>
+<span class="ln" data-n="91">#[derive(Debug, Clone, PartialEq, Eq, Copy, Hash)]</span>
+<span class="ln" data-n="92">#[non_exhaustive]</span>
+<span class="ln" data-n="93">pub enum IntErrorKind {</span>
+<span class="ln" data-n="94">    /// Value being parsed is empty.</span>
+<span class="ln" data-n="95">    ///</span>
+<span class="ln" data-n="96">    /// This variant will be constructed when parsing an empty string.</span>
+<span class="ln" data-n="97">    #[stable(feature = &quot;int_error_matching&quot;, since = &quot;1.55.0&quot;)]</span>
+<span class="ln" data-n="98">    Empty,</span>
+<span class="ln" data-n="99">    /// Contains an invalid digit in its context.</span>
+<span class="ln" data-n="100">    ///</span>
+<span class="ln" data-n="101">    /// Among other causes, this variant will be constructed when parsing a string that</span>
+<span class="ln" data-n="102">    /// contains a non-ASCII char.</span>
+<span class="ln" data-n="103">    ///</span>
+<span class="ln" data-n="104">    /// This variant is also constructed when a `+` or `-` is misplaced within a string</span>
+<span class="ln" data-n="105">    /// either on its own or in the middle of a number.</span>
+<span class="ln" data-n="106">    #[stable(feature = &quot;int_error_matching&quot;, since = &quot;1.55.0&quot;)]</span>
+<span class="ln" data-n="107">    InvalidDigit,</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">10</span>
+          <h3>fs::read_to_string과 File::create: 표준 라이브러리도 ? 를 쓴다</h3>
+          <a class="read-where" href="#src=std/std/src/fs.rs:383" title="소스 뷰어에서 열기"><code>std/std/src/fs.rs</code> 383–393 ↗</a>
+          <span class="read-syms"><a href="#sym=read_to_string"><code>read_to_string</code></a><a href="#sym=open"><code>open</code></a><a href="#sym=create"><code>create</code></a></span>
+        </div>
+        <div class="read-text"><p>2.3의 <code>load</code> 첫 줄 <code>fs::read_to_string(path)?</code>가 부르는 함수다. 385행 <code>File::open(path)?</code> — 표준 라이브러리 안에서도 <code>?</code>를 쓴다: 열기에 실패하면 그 <code>io::Error</code>가 그대로 함수의 <code>io::Result&lt;String&gt;</code>가 된다. 386–388행은 파일 크기를 미리 읽어 버퍼를 한 번에 확보하고(크기를 모르면 건너뛴다), 389행에서 본문을 읽는다.</p><p><code>save</code>의 <code>File::create(path)?</code>(같은 파일 638행)도 같은 꼴이다: 실패하면 <code>io::Error</code>. 여러분의 <code>load</code>/<code>save</code> 뒤에 붙인 <code>?</code>는 이 함수들의 <code>?</code> 위에 얹히고, 2.4의 <code>From</code> 구현이 그 <code>io::Error</code>를 <code>KvError::Io</code>로 바꾼다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 383–393 · 11줄</summary>
+          <pre class="code excerpt" data-src="std/std/src/fs.rs" data-from="383" data-to="393"><code><span class="ln" data-n="383">pub fn read_to_string&lt;P: AsRef&lt;Path&gt;&gt;(path: P) -&gt; io::Result&lt;String&gt; {</span>
+<span class="ln" data-n="384">    fn inner(path: &amp;Path) -&gt; io::Result&lt;String&gt; {</span>
+<span class="ln" data-n="385">        let mut file = File::open(path)?;</span>
+<span class="ln" data-n="386">        let size = file.metadata().map(|m| usize::try_from(m.len()).unwrap_or(usize::MAX)).ok();</span>
+<span class="ln" data-n="387">        let mut string = String::new();</span>
+<span class="ln" data-n="388">        string.try_reserve_exact(size.unwrap_or(0))?;</span>
+<span class="ln" data-n="389">        io::default_read_to_string(&amp;mut file, &amp;mut string, size)?;</span>
+<span class="ln" data-n="390">        Ok(string)</span>
+<span class="ln" data-n="391">    }</span>
+<span class="ln" data-n="392">    inner(path.as_ref())</span>
+<span class="ln" data-n="393">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">11</span>
+          <h3>text.lines(): &amp;str 위에서 돌아가는 줄 반복자 — 실패가 없다</h3>
+          <a class="read-where" href="#src=std/core/src/str/iter.rs:1162" title="소스 뷰어에서 열기"><code>std/core/src/str/iter.rs</code> 1162–1182 ↗</a>
+          <span class="read-syms"><a href="#sym=Lines"><code>Lines</code></a><a href="#sym=lines"><code>lines</code></a></span>
+        </div>
+        <div class="read-text"><p><code>load</code>의 <code>for (i, line) in text.lines().enumerate()</code>이 쓰는 반복자다. <code>str::lines</code>(core/src/str/mod.rs 1313–1314행)는 <code>'\n'</code>을 포함해 자른 조각에 <code>LinesMap</code>을 씌워 줄 끝의 <code>\n</code>(과 <code>\r\n</code>)을 떼고, 1162행의 <code>Lines</code>는 그 반복자를 그대로 들고 있다. 1166행 <code>type Item = &amp;'a str</code> — 빌린 문자열 조각이다. 파일에서 읽는 일은 이미 <code>read_to_string</code>이 끝냈으므로 여기에는 <code>Result</code>가 없다.</p><p>2.3·2.4에서 <code>load</code>가 형식이 틀린 줄을 <code>KvError::BadLine { line }</code>로 돌려주는 것은 이 반복자가 아니라 그 아래의 <code>split_once('\t')</code>과 <code>let else</code>다. 표준 라이브러리는 "줄"만 주고, 줄의 뜻은 프로그램이 정한다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1162–1182 · 21줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/iter.rs" data-from="1162" data-to="1182"><code><span class="ln" data-n="1162">pub struct Lines&lt;'a&gt;(pub(super) Map&lt;SplitInclusive&lt;'a, char&gt;, LinesMap&gt;);</span>
+<span class="ln" data-n="1163"> </span>
+<span class="ln" data-n="1164">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="1165">impl&lt;'a&gt; Iterator for Lines&lt;'a&gt; {</span>
+<span class="ln" data-n="1166">    type Item = &amp;'a str;</span>
+<span class="ln" data-n="1167"> </span>
+<span class="ln" data-n="1168">    #[inline]</span>
+<span class="ln" data-n="1169">    fn next(&amp;mut self) -&gt; Option&lt;&amp;'a str&gt; {</span>
+<span class="ln" data-n="1170">        self.0.next()</span>
+<span class="ln" data-n="1171">    }</span>
+<span class="ln" data-n="1172"> </span>
+<span class="ln" data-n="1173">    #[inline]</span>
+<span class="ln" data-n="1174">    fn size_hint(&amp;self) -&gt; (usize, Option&lt;usize&gt;) {</span>
+<span class="ln" data-n="1175">        self.0.size_hint()</span>
+<span class="ln" data-n="1176">    }</span>
+<span class="ln" data-n="1177"> </span>
+<span class="ln" data-n="1178">    #[inline]</span>
+<span class="ln" data-n="1179">    fn last(mut self) -&gt; Option&lt;&amp;'a str&gt; {</span>
+<span class="ln" data-n="1180">        self.next_back()</span>
+<span class="ln" data-n="1181">    }</span>
+<span class="ln" data-n="1182">}</span></code></pre>
+        </details>
+      </article>
+    </section>
     <article class="notes" id="notes-w07">
       <h2 class="notes-title">7주차 Session 2 · 죽지 않는 minikv (마일스톤 1)</h2>
-
 <h2>이론과 실습의 연결</h2>
 <table>
 <thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
@@ -528,9 +846,26 @@
   <li><code>load</code>는 전부 읽은 뒤에만 저장소에 반영합니다. 중간에 실패해도 저장소가 반쯤 바뀐 상태로 남지 않습니다 — 오류 처리에서 자주 놓치는 부분입니다.</li>
 </ul>
 <p>PC에서는 <code>thiserror</code> 크레이트로 <code>error.rs</code>의 <code>impl</code> 세 개를 <code>#[derive(Error)]</code>와 속성 몇 줄로 줄일 수 있습니다. 이 실습 환경에는 외부 크레이트가 없어 손으로 구현했고, 그 편이 무엇이 만들어지는지 보기에도 좋습니다.</p>
-
     </article>
   </div>
+  <div id="code-modal" hidden>
+    <div class="code-win" role="dialog" aria-modal="true" aria-label="소스 뷰어">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="code-title">src/</span>
+        <span id="code-meta"></span>
+        <button id="code-close" class="ghost-btn" type="button" aria-label="닫기">✕ 닫기</button>
+      </div>
+      <div class="code-main">
+        <div id="code-scroll"><pre id="code-body"></pre></div>
+        <aside id="sym-panel" hidden>
+          <header><b id="sym-name"></b><button id="sym-close" class="ghost-btn" type="button" aria-label="닫기">✕</button></header>
+          <div id="sym-body"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
   <script src="../js/lab.js"></script>
+  <script src="../js/codeview.js"></script>
 </body>
 </html>

@@ -30,7 +30,6 @@ TRIPLE=i386-linux-gnu
 A=$WORK/apt-$SUITE
 T=$WORK/toolchain-root          # the unpacked packages
 N=$WORK/9p-tree                 # what the guest sees at /mnt/9p
-G=$REPO/rootfs/generated        # links from the initramfs into /mnt/9p/u
 mkdir -p "$A/etc" "$A/lists/partial" "$A/cache/archives/partial"
 : > "$A/status"
 
@@ -61,12 +60,12 @@ apt-get install --download-only -y -q $PACKAGES > "$WORK/apt-download.log" 2>&1 
 unset APT_CONFIG
 
 # ---- 2. unpack
-python3 - "$T" "$N" "$G" <<'PY'
+python3 - "$T" "$N" <<'PY'
 import shutil, sys
 for d in sys.argv[1:]:
     shutil.rmtree(d, ignore_errors=True)
 PY
-mkdir -p "$T" "$N/host" "$N/u" "$G"
+mkdir -p "$T" "$N/host" "$N/u"
 # Only the packages this install needs (the cache may hold others).
 export APT_CONFIG=$A/apt.conf
 # shellcheck disable=SC2086
@@ -121,23 +120,30 @@ python3 "$REPO/scripts/v86/copy-to-sha256.py" --zstd "$N" "$REPO/images/9p/base"
 # ---- 5. links from the initramfs (musl/BusyBox world) into the toolchain
 #  glibc programs find their loader at /lib/ld-linux.so.2 and their libraries
 #  in /usr/lib/i386-linux-gnu; rustc finds its sysroot next to its real path.
+#  The links are written as a list (rootfs/toolchain-links.tsv), not created in
+#  the repository: GitHub Pages refuses sites with links pointing outside them.
 U=/mnt/9p/u/usr
-mkdir -p "$G/lib" "$G/usr/lib" "$G/usr/libexec" "$G/usr/bin" "$G/etc"
-ln -sfn "$U/lib/$TRIPLE/ld-linux.so.2" "$G/lib/ld-linux.so.2"
-ln -sfn "$U/lib/$TRIPLE"   "$G/lib/$TRIPLE"
-ln -sfn "$U/lib/$TRIPLE"   "$G/usr/lib/$TRIPLE"
-ln -sfn "$U/lib/$RUSTDIR"  "$G/usr/lib/$RUSTDIR"
-ln -sfn "$U/lib/gcc"       "$G/usr/lib/gcc"
-ln -sfn "$U/libexec/gcc"   "$G/usr/libexec/gcc"
-ln -sfn "$U/include"       "$G/usr/include"
-for f in "$T"/usr/bin/*; do
-	b=$(basename "$f")
-	ln -sfn "$U/bin/$b" "$G/usr/bin/$b"
-done
+{
+	echo "# Symbolic links the initramfs needs to reach the toolchain on 9p: <path in the guest><TAB><target>."
+	echo "# Written by scripts/build-images.sh, read by scripts/repack-initramfs.py.  Kept as a list, not as"
+	echo "# real symlinks: GitHub Pages refuses to build a site that contains links pointing outside it."
+	{
+		printf '%s\t%s\n' "lib/ld-linux.so.2"  "$U/lib/$TRIPLE/ld-linux.so.2"
+		printf '%s\t%s\n' "lib/$TRIPLE"        "$U/lib/$TRIPLE"
+		printf '%s\t%s\n' "usr/lib/$TRIPLE"    "$U/lib/$TRIPLE"
+		printf '%s\t%s\n' "usr/lib/$RUSTDIR"   "$U/lib/$RUSTDIR"
+		printf '%s\t%s\n' "usr/lib/gcc"        "$U/lib/gcc"
+		printf '%s\t%s\n' "usr/libexec/gcc"    "$U/libexec/gcc"
+		printf '%s\t%s\n' "usr/include"        "$U/include"
+		for f in "$T"/usr/bin/*; do
+			b=$(basename "$f")
+			printf '%s\t%s\n' "usr/bin/$b" "$U/bin/$b"
+		done
+	} | LC_ALL=C sort
+} > "$REPO/rootfs/toolchain-links.tsv"
 VERSION=$(dpkg-deb -f "$(ls "$A/cache/archives"/rustc-1*_i386.deb | tail -1)" Version | sed 's/+.*//')
-echo "rustc $VERSION" > "$G/etc/rust-version"
 echo "$VERSION" > "$REPO/images/rust-version"
 
-# ---- 6. initramfs = images/base.cpio.gz + generated links + overlay + course
+# ---- 6. initramfs = images/base.cpio.gz + toolchain links + overlay + course
 python3 "$REPO/scripts/repack-initramfs.py"
 echo "toolchain: $(du -sh "$N/u" | cut -f1) unpacked, $(du -sh "$REPO/images/9p" | cut -f1) as zstd blobs ($(ls "$REPO/images/9p/base" | wc -l) files); rustc $VERSION"

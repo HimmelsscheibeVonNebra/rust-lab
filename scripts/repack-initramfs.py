@@ -2,7 +2,7 @@
 """Builds images/rootfs.cpio.gz (the initramfs the browser VM boots):
 
     images/base.cpio.gz        Alpine base: musl, BusyBox, nano (scripts/make-base.py)
-  + rootfs/generated/          links into the 9p toolchain (scripts/build-images.sh)
+  + rootfs/toolchain-links.tsv links into the 9p toolchain (scripts/build-images.sh)
   + rootfs/overlay/            the lab's own system files (owned by root)
   + course/ and rootfs/overlay/home/student/   -> /home/student (owned by student)
 
@@ -43,14 +43,18 @@ def entry(ino, mode, uid, gid, mtime, name, data=b""):
 
 base = gzip.decompress(open(BASE, "rb").read())
 overlay = os.path.join(REPO, "rootfs/overlay")
-generated = os.path.join(REPO, "rootfs/generated")
-if not os.path.isdir(generated):
-    sys.exit("rootfs/generated is missing: run scripts/build-images.sh once (it links the toolchain)")
+links_file = os.path.join(REPO, "rootfs/toolchain-links.tsv")
+if not os.path.isfile(links_file):
+    sys.exit("rootfs/toolchain-links.tsv is missing: run scripts/build-images.sh once (it links the toolchain)")
+with open(links_file, encoding="utf-8") as f:
+    links = [line.rstrip("\n").split("\t") for line in f if line.strip() and not line.startswith("#")]
+with open(os.path.join(REPO, "images/rust-version"), encoding="utf-8") as f:
+    rust_version = f"rustc {f.read().strip()}\n".encode()
 replace = set()
-for top in (overlay, generated):
-    for d, dirs, files in os.walk(top):
-        for n in files + [x for x in dirs if os.path.islink(os.path.join(d, x))]:
-            replace.add(os.path.relpath(os.path.join(d, n), top))
+replace = {path for path, _ in links} | {"etc/rust-version"}
+for d, dirs, files in os.walk(overlay):
+    for n in files:
+        replace.add(os.path.relpath(os.path.join(d, n), overlay))
 out = []
 max_ino = max_kept = 0
 kept_names = set()      # the kernel does not create parent directories: keep the base's
@@ -94,7 +98,19 @@ def add_tree(src, dst_prefix, uid, gid, skip=None):
                 out.append(entry(ino, stat.S_IFREG | perm, uid, gid, mtime, name, open(p, "rb").read()))
             ino += 1; added += 1
 # overlay without home/student (root), then home/student from course + overlay (student)
-add_tree(generated, "", 0, 0)
+# the toolchain links and /etc/rust-version (the login banner prints it)
+def add_dirs(path):
+    global ino, added
+    parts = path.split("/")[:-1]
+    for i in range(1, len(parts) + 1):
+        dname = "/".join(parts[:i])
+        if dname not in kept_names:
+            kept_names.add(dname)
+            out.append(entry(ino, stat.S_IFDIR | 0o755, 0, 0, mtime, dname)); ino += 1; added += 1
+for path, target in links:
+    add_dirs(path)
+    out.append(entry(ino, stat.S_IFLNK | 0o777, 0, 0, mtime, path, target.encode())); ino += 1; added += 1
+out.append(entry(ino, stat.S_IFREG | 0o644, 0, 0, mtime, "etc/rust-version", rust_version)); ino += 1; added += 1
 add_tree(overlay, "", 0, 0, skip=lambda rel: rel == "home" or rel.startswith("home/"))
 add_tree(os.path.join(REPO, "course"), "home/student", 1000, 1000, skip=lambda rel: os.path.basename(rel) == "target")
 add_tree(os.path.join(overlay, "home/student"), "home/student", 1000, 1000)

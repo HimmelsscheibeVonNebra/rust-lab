@@ -1,78 +1,84 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-title-en="Getting Started: Tools and a First Program · Rust Lab" data-title-ko="Rust 시작하기: 도구와 첫 프로그램 · Rust Lab">
+<html lang="ko" data-lang="ko" data-langs="ko" data-lang-key="rust-lab-lang" data-title-en="Getting Started: Tools and a First Program · Rust Lab" data-title-ko="Rust 시작하기: 도구와 첫 프로그램 · Rust Lab">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Getting Started: Tools and a First Program · Rust Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <title>Rust 시작하기: 도구와 첫 프로그램 · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ffffff'%3Ers%3C/text%3E%3C/svg%3E">
   <script src="../js/lang.js"></script>
   <link rel="stylesheet" href="../css/style.css">
+<style>:root{--logo-bg: #b7410e; --logo-fg: #ffffff; --accent: #b7410e; --accent-strong: #8f3107; --accent-soft: #f8e9e1; --accent-text: #ffffff; --mark: #f5a44a; --mark-ink: #2b1600;}@media (prefers-color-scheme: dark){:root{--accent: #f0895f; --accent-strong: #f5a785; --accent-soft: #33201a; --accent-text: #0d1520;}}</style>
   <link rel="stylesheet" href="../vendor/xterm/xterm.css">
   <script src="../vendor/xterm/xterm.js"></script>
   <script src="../build/libv86.js"></script>
+  <script src="../js/vm.js"></script>
 </head>
-<body data-root="../" data-lab-dir="w01">
+<body data-root="../" data-site="{&quot;sourceRoot&quot;:&quot;src&quot;,&quot;langs&quot;:[&quot;ko&quot;]}" data-vm="{&quot;memoryMb&quot;:512,&quot;vgaMemoryMb&quot;:2,&quot;display&quot;:&quot;serial&quot;,&quot;kernel&quot;:&quot;images/bzImage&quot;,&quot;initrd&quot;:&quot;images/rootfs.cpio.gz&quot;,&quot;cmdline&quot;:&quot;console=ttyS0 rdinit=/init loglevel=1&quot;,&quot;dirArg&quot;:&quot;lab.dir={dir}&quot;,&quot;home&quot;:&quot;/home/student&quot;,&quot;cd&quot;:&quot;cd ~/{dir}&quot;,&quot;filesystem&quot;:{&quot;basefs&quot;:&quot;images/9p/fs.json&quot;,&quot;baseurl&quot;:&quot;images/9p/base/&quot;},&quot;ready&quot;:&quot;Lab -- &quot;,&quot;prompt&quot;:&quot;student@rust-lab:[^\\n]*\\$ $&quot;,&quot;termBar&quot;:&quot;student@rust-lab&quot;,&quot;bootSeconds&quot;:&quot;5–15&quot;,&quot;dir&quot;:&quot;w01&quot;}">
   <div class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">rs</span><span>Rust Lab</span></a>
       <details class="toc">
-        <summary><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <summary><span class="toc-num">01</span>Rust 시작하기: 도구와 첫 프로그램<span class="toc-caret" aria-hidden="true">▾</span></summary>
         <ol class="toc-menu">
-          <li><a href="../w01/index.html" aria-current="page"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
-          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
-          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
-          <li><a href="../w04/index.html"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
-          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
-          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
-          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
-          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
-          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+          <li><a href="../w01/index.html" aria-current="page"><span class="toc-num">01</span>Rust 시작하기: 도구와 첫 프로그램</a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span>변수, 타입, 함수, 제어 흐름</a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span>소유권</a></li>
+          <li><a href="../w04/index.html"><span class="toc-num">04</span>참조자, 대여, 슬라이스</a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span>구조체, 열거형, 패턴 매칭</a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span>모듈과 컬렉션</a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span>오류 처리</a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span>자유 실습</a></li>
         </ol>
       </details>
-      <nav class="chapnav" aria-label="Chapters / 장">
-        <a href="../w01/index.html" aria-current="page" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
-        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
-        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
-        <a href="../w04/index.html" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
-        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
-        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
-        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
-        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      <details class="toc src-toc" id="srctoc">
+        <summary>표준 라이브러리 소스<span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <div class="toc-menu src-menu">
+          <input id="src-search" type="search" placeholder="심볼·파일 검색 (예: do_fork, fork.c)" autocomplete="off" spellcheck="false" aria-label="소스 검색">
+          <ol id="src-menu"></ol>
+        </div>
+      </details>
+      <nav class="chapnav" aria-label="장 바로가기">
+        <a href="../w01/index.html" aria-current="page" title="Rust 시작하기: 도구와 첫 프로그램">1주 도구</a>
+        <a href="../w02/index.html" title="변수, 타입, 함수, 제어 흐름">2주 기본 문법</a>
+        <a href="../w03/index.html" title="소유권">3주 소유권</a>
+        <a href="../w04/index.html" title="참조자, 대여, 슬라이스">4주 대여</a>
+        <a href="../w05/index.html" title="구조체, 열거형, 패턴 매칭">5주 구조체</a>
+        <a href="../w06/index.html" title="모듈과 컬렉션">6주 모듈</a>
+        <a href="../w07/index.html" title="오류 처리">7주 오류 처리</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language / 언어">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
-      </div>
+
     </div>
   </div>
   <div class="page">
   <header class="page-head">
     <div class="page-head-top">
-      <span class="eyebrow"><span lang="en">Week 01 · 4 examples</span><span lang="ko">01주차 · 예제 4개</span></span>
-      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><span></span><a class="next" href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름">02 <span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span> →</a></nav>
+      <span class="eyebrow">01장 · 예제 4개</span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><span></span><a class="next" href="../w02/index.html" title="변수, 타입, 함수, 제어 흐름">02 2주 기본 문법 →</a></nav>
     </div>
-    <h1><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></h1>
-    <p class="lead">컴파일러가 잡아 주는 버그를 먼저 보고, rustc와 Cargo를 확인한 뒤 숫자 맞히기 게임을 완성합니다. <a href="#notes-w01"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+    <h1>Rust 시작하기: 도구와 첫 프로그램</h1>
+    <div class="lead"><p>컴파일러가 잡아 주는 버그를 먼저 보고, rustc와 Cargo를 확인한 뒤 숫자 맞히기 게임을 완성합니다. <span class="muted">·</span> <a href="#analysis-w01">소스 분석 ↓</a> · <a href="#notes-w01">강의 내용 ↓</a></p></div>
   </header>
   <main>
     <section class="machine">
       <div class="toolbar">
-        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
-        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <button id="reset" type="button">재부팅</button>
+        <label class="upload">파일 올리기<input id="upload" type="file" multiple hidden></label>
         <form id="download-form" class="download">
           <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
-          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+          <button type="submit">받기</button>
         </form>
-        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+        <span id="status" role="status">준비 중…</span>
       </div>
       <div class="term-window">
         <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
         <div class="terminal-wrap"><div id="terminal"></div></div>
       </div>
-      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+      <div class="hint">편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 뒤 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 수십 초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</div>
+      <div class="hint">예제 코드는 모두 가상 머신의 홈 디렉터리에 있습니다. 이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 머신에서 그 디렉터리로 이동하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅).</div>
     </section>
     <aside class="guide">
       <nav class="ex-picker" aria-label="Examples / 예제">
-        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+        <h2>예제</h2>
       <div class="ex-group">
         <div class="ex-buttons">
           <button type="button" data-pick="s1_move_error" aria-pressed="true">s1_move_error</button>
@@ -85,7 +91,7 @@
       <section class="ex-panel" data-ex="s1_move_error" data-dir="w01">
         <h2>s1_move_error <span class="muted">~/w01</span></h2>
         <p>2.1 컴파일러가 잡아 주는 버그 — 옮겨 간 벡터를 다시 쓰면 컴파일되지 않습니다. 오류 메시지를 끝까지 읽는 연습입니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cat move_error.rs" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cat move_error.rs">▶</button><code>cat move_error.rs</code></div>
@@ -108,7 +114,7 @@
       <section class="ex-panel" data-ex="s2_tools" data-dir="w01" hidden>
         <h2>s2_tools <span class="muted">~/w01</span></h2>
         <p>2.2 도구 세 가지 확인 — rustc(컴파일러), cargo(빌드 도구), 그리고 컴파일 결과인 실행 파일.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="rustc --version" title="Run in the terminal / 터미널에서 실행" aria-label="Run: rustc --version">▶</button><code>rustc --version</code></div>
@@ -134,7 +140,7 @@
       <section class="ex-panel" data-ex="s3_hello_cargo" data-dir="w01/hello_cargo" hidden>
         <h2>s3_hello_cargo <span class="muted">~/w01/hello_cargo</span></h2>
         <p>2.3 Cargo 프로젝트 만들기 — Cargo.toml과 src/main.rs, 그리고 run·check·build의 차이.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cat Cargo.toml" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cat Cargo.toml">▶</button><code>cat Cargo.toml</code></div>
@@ -161,14 +167,14 @@
       <section class="ex-panel" data-ex="s4_guess" data-dir="w01/guess" hidden>
         <h2>s4_guess <span class="muted">~/w01/guess</span></h2>
         <p>2.4 숫자 맞히기 완성 — 입력 읽기, 문자열을 수로 바꾸기, match로 비교하기, loop로 반복하기.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo build" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo build">▶</button><code>cargo build</code></div>
           <p>먼저 빌드만</p>
         </li>
         <li>
-          <div class="cmd"><button type="button" data-cmd="printf '50\n' | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf '50\n' | cargo run -q">▶</button><code>printf '50\n' | cargo run -q</code></div>
+          <div class="cmd"><button type="button" data-cmd="printf &apos;50\n&apos; | cargo run -q" title="Run in the terminal / 터미널에서 실행" aria-label="Run: printf &apos;50\n&apos; | cargo run -q">▶</button><code>printf '50\n' | cargo run -q</code></div>
           <p>50을 한 번 입력한 것과 같습니다: Too small / Too big / You win 중 하나가 나오고, 입력이 끝나 정답을 알려 주며 종료합니다</p>
         </li>
         <li>
@@ -178,13 +184,14 @@
       </ol>
       <p class="callout">교재(TRPL 2장)는 rand 크레이트로 난수를 만듭니다. 이 실습 환경은 네트워크가 없어 crates.io에서 크레이트를 받을 수 없으므로 secret_number()가 현재 시각으로 수를 만듭니다. 자기 PC에서는 cargo add rand 후 교재대로 작성하세요.</p>
       </section>
+
     </aside>
   </main>
   <section class="sources">
-    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <h2>소스</h2>
     <div class="ex-sources" data-ex="s1_move_error">
     <details class="source" open data-path="/home/student/w01/move_error.rs">
-      <summary>move_error.rs <span class="muted src-lines" data-lines="9"><span lang="en">9 lines</span><span lang="ko">9줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>move_error.rs <span class="muted src-lines" data-lines="9">9줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 1주차 2.1 -- 컴파일러가 잡아 주는 버그</span>
 <span class="ln">// 벡터를 다른 변수로 옮긴(move) 뒤 원래 이름으로 다시 쓰면 컴파일되지 않는다.</span>
 <span class="ln">// 고치는 방법 두 가지: (1) 마지막 줄을 지운다  (2) `let moved = names.clone();`</span>
@@ -198,7 +205,7 @@
     </div>
     <div class="ex-sources" data-ex="s2_tools" hidden>
     <details class="source" open data-path="/home/student/w01/hello.rs">
-      <summary>hello.rs <span class="muted src-lines" data-lines="4"><span lang="en">4 lines</span><span lang="ko">4줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>hello.rs <span class="muted src-lines" data-lines="4">4줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 1주차 2.2 -- 도구 확인: rustc 로 파일 하나를 직접 컴파일한다.</span>
 <span class="ln">fn main() {</span>
 <span class="ln">    println!(&quot;Hello, world!&quot;);</span>
@@ -207,7 +214,7 @@
     </div>
     <div class="ex-sources" data-ex="s3_hello_cargo" hidden>
     <details class="source" open data-path="/home/student/w01/hello_cargo/src/main.rs">
-      <summary>src/main.rs <span class="muted src-lines" data-lines="6"><span lang="en">6 lines</span><span lang="ko">6줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/main.rs <span class="muted src-lines" data-lines="6">6줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 1주차 2.3 -- Cargo 프로젝트: `cargo new hello_cargo` 가 만든 그대로의 구조.</span>
 <span class="ln">fn main() {</span>
 <span class="ln">    let course = &quot;Rust&quot;;</span>
@@ -216,7 +223,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/w01/hello_cargo/Cargo.toml">
-      <summary>Cargo.toml <span class="muted src-lines" data-lines="6"><span lang="en">6 lines</span><span lang="ko">6줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>Cargo.toml <span class="muted src-lines" data-lines="6">6줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">[package]</span>
 <span class="ln">name = &quot;hello_cargo&quot;</span>
 <span class="ln">version = &quot;0.1.0&quot;</span>
@@ -227,7 +234,7 @@
     </div>
     <div class="ex-sources" data-ex="s4_guess" hidden>
     <details class="source" open data-path="/home/student/w01/guess/src/main.rs">
-      <summary>src/main.rs <span class="muted src-lines" data-lines="44"><span lang="en">44 lines</span><span lang="ko">44줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/main.rs <span class="muted src-lines" data-lines="44">44줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 1주차 2.4 -- 숫자 맞히기 (TRPL 2장)</span>
 <span class="ln">use std::cmp::Ordering;</span>
 <span class="ln">use std::io;</span>
@@ -274,7 +281,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/w01/guess/Cargo.toml">
-      <summary>Cargo.toml <span class="muted src-lines" data-lines="9"><span lang="en">9 lines</span><span lang="ko">9줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>Cargo.toml <span class="muted src-lines" data-lines="9">9줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">[package]</span>
 <span class="ln">name = &quot;guess&quot;</span>
 <span class="ln">version = &quot;0.1.0&quot;</span>
@@ -287,9 +294,332 @@
     </details>
     </div>
   </section>
+    <section class="analysis" id="analysis-w01">
+      <h2>소스 분석 — println! 한 줄과 숫자 맞히기가 거치는 곳</h2>
+      <div class="analysis-intro"><p>1주차 실습은 도구 확인과 첫 프로그램이다. 여기서는 <code>println!</code> 한 줄과 숫자 맞히기 게임이 표준 라이브러리 1.97.1의 어디를 거쳐 도는지 읽는다. "매크로는 함수가 아니다", "<code>main</code>은 누가 부르는가", "<code>parse</code>는 왜 <code>trim</code>과 함께 쓰는가" 세 가지가 이번 주 읽기의 질문이다.</p><p>실습 <a href="#ex=s1_move_error">2.1</a>의 오류 E0382는 컴파일러(rustc)가 만드는 것이라 표준 라이브러리 소스에는 없다. 소스에서 볼 수 있는 것은 <code>vec!</code>이 어떤 코드로 펼쳐지는가까지다(마지막 항목).</p></div>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">1</span>
+          <h3>println!: 함수가 아니라 매크로다</h3>
+          <a class="read-where" href="#src=std/std/src/macros.rs:99" title="소스 뷰어에서 열기"><code>std/std/src/macros.rs</code> 99–148 ↗</a>
+          <span class="read-syms"><a href="#sym=println"><code>println</code></a><a href="#sym=print"><code>print</code></a></span>
+        </div>
+        <div class="read-text"><p>실습 <a href="#ex=s2_tools">2.2</a>의 <code>println!("Hello, world!")</code>에서 <code>!</code>는 매크로 호출을 뜻한다. 141행의 <code>macro_rules! println</code>은 두 가지 모양을 받는다. 인자가 없으면 <code>$crate::print!("\n")</code>(142–144행), 인자가 있으면 <code>$crate::io::_print($crate::format_args_nl!(...))</code>(145–147행)으로 펼쳐진다. <code>$crate</code>는 이 매크로가 속한 크레이트, 곧 <code>std</code>를 가리킨다.</p><p>119–121행은 쓰기가 실패하면 패닉이라고 적는다. <a href="#src=std/std/src/macros.rs:99">99–100행</a>은 호출할 때마다 표준 출력을 잠그므로 반복문 안에서 많이 부르면 <code>io::stdout().lock()</code>을 쓰라고 권한다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 99–148 · 50줄</summary>
+          <pre class="code excerpt" data-src="std/std/src/macros.rs" data-from="99" data-to="148"><code><span class="ln" data-n="99">/// The `println!` macro will lock the standard output on each call. If you call</span>
+<span class="ln" data-n="100">/// `println!` within a hot loop, this behavior may be the bottleneck of the loop.</span>
+<span class="ln" data-n="101">/// To avoid this, lock stdout with [`io::stdout().lock()`][lock]:</span>
+<span class="ln" data-n="102">/// ```</span>
+<span class="ln" data-n="103">/// use std::io::{stdout, Write};</span>
+<span class="ln" data-n="104">///</span>
+<span class="ln" data-n="105">/// let mut lock = stdout().lock();</span>
+<span class="ln" data-n="106">/// writeln!(lock, &quot;hello world&quot;).unwrap();</span>
+<span class="ln" data-n="107">/// ```</span>
+<span class="ln" data-n="108">///</span>
+<span class="ln" data-n="109">/// Use `println!` only for the primary output of your program. Use</span>
+<span class="ln" data-n="110">/// [`eprintln!`] instead to print error and progress messages.</span>
+<span class="ln" data-n="111">///</span>
+<span class="ln" data-n="112">/// See the formatting documentation in [`std::fmt`](crate::fmt)</span>
+<span class="ln" data-n="113">/// for details of the macro argument syntax.</span>
+<span class="ln" data-n="114">///</span>
+<span class="ln" data-n="115">/// [`std::fmt`]: crate::fmt</span>
+<span class="ln" data-n="116">/// [`eprintln!`]: crate::eprintln</span>
+<span class="ln" data-n="117">/// [lock]: crate::io::Stdout</span>
+<span class="ln" data-n="118">///</span>
+<span class="ln" data-n="119">/// # Panics</span>
+<span class="ln" data-n="120">///</span>
+<span class="ln" data-n="121">/// Panics if writing to [`io::stdout`] fails.</span>
+<span class="ln" data-n="122">///</span>
+<span class="ln" data-n="123">/// Writing to non-blocking stdout can cause an error, which will lead</span>
+<span class="ln" data-n="124">/// this macro to panic.</span>
+<span class="ln" data-n="125">///</span>
+<span class="ln" data-n="126">/// [`io::stdout`]: crate::io::stdout</span>
+<span class="ln" data-n="127">///</span>
+<span class="ln" data-n="128">/// # Examples</span>
+<span class="ln" data-n="129">///</span>
+<span class="ln" data-n="130">/// ```</span>
+<span class="ln" data-n="131">/// println!(); // prints just a newline</span>
+<span class="ln" data-n="132">/// println!(&quot;hello there!&quot;);</span>
+<span class="ln" data-n="133">/// println!(&quot;format {} arguments&quot;, &quot;some&quot;);</span>
+<span class="ln" data-n="134">/// let local_variable = &quot;some&quot;;</span>
+<span class="ln" data-n="135">/// println!(&quot;format {local_variable} arguments&quot;);</span>
+<span class="ln" data-n="136">/// ```</span>
+<span class="ln" data-n="137">#[macro_export]</span>
+<span class="ln" data-n="138">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="139">#[cfg_attr(not(test), rustc_diagnostic_item = &quot;println_macro&quot;)]</span>
+<span class="ln" data-n="140">#[allow_internal_unstable(print_internals, format_args_nl)]</span>
+<span class="ln" data-n="141">macro_rules! println {</span>
+<span class="ln" data-n="142">    () =&gt; {</span>
+<span class="ln" data-n="143">        $crate::print!(&quot;\n&quot;)</span>
+<span class="ln" data-n="144">    };</span>
+<span class="ln" data-n="145">    ($($arg:tt)*) =&gt; {{</span>
+<span class="ln" data-n="146">        $crate::io::_print($crate::format_args_nl!($($arg)*));</span>
+<span class="ln" data-n="147">    }};</span>
+<span class="ln" data-n="148">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">2</span>
+          <h3>_print와 print_to: 결국 stdout의 write_fmt</h3>
+          <a class="read-where" href="#src=std/std/src/io/stdio.rs:1156" title="소스 뷰어에서 열기"><code>std/std/src/io/stdio.rs</code> 1156–1168 ↗</a>
+          <span class="read-syms"><a href="#sym=print_to"><code>print_to</code></a><a href="#sym=panic"><code>panic</code></a></span>
+        </div>
+        <div class="read-text"><p><code>println!</code>이 부르는 <code>io::_print</code>는 <a href="#src=std/std/src/io/stdio.rs:1275">1275–1277행</a>의 세 줄짜리 함수다. <code>print_to(args, stdout, "stdout")</code>에 넘기기만 한다.</p><p><code>print_to</code>(1156행)는 1165행에서 <code>stdout().write_fmt(args)</code>로 이미 만들어 둔 서식 인자를 쓰고, 실패하면 1166행에서 <code>failed printing to stdout: …</code>로 패닉한다. 앞 항목의 "Panics if writing to io::stdout fails"가 이 줄이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1156–1168 · 13줄</summary>
+          <pre class="code excerpt" data-src="std/std/src/io/stdio.rs" data-from="1156" data-to="1168"><code><span class="ln" data-n="1156">fn print_to&lt;T&gt;(args: fmt::Arguments&lt;'_&gt;, global_s: fn() -&gt; T, label: &amp;str)</span>
+<span class="ln" data-n="1157">where</span>
+<span class="ln" data-n="1158">    T: Write,</span>
+<span class="ln" data-n="1159">{</span>
+<span class="ln" data-n="1160">    if print_to_buffer_if_capture_used(args) {</span>
+<span class="ln" data-n="1161">        // Successfully wrote to capture buffer.</span>
+<span class="ln" data-n="1162">        return;</span>
+<span class="ln" data-n="1163">    }</span>
+<span class="ln" data-n="1164"> </span>
+<span class="ln" data-n="1165">    if let Err(e) = global_s().write_fmt(args) {</span>
+<span class="ln" data-n="1166">        panic!(&quot;failed printing to {label}: {e}&quot;);</span>
+<span class="ln" data-n="1167">    }</span>
+<span class="ln" data-n="1168">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">3</span>
+          <h3>main은 누가 부르는가: lang_start</h3>
+          <a class="read-where" href="#src=std/std/src/rt.rs:152" title="소스 뷰어에서 열기"><code>std/std/src/rt.rs</code> 152–211 ↗</a>
+          <span class="read-syms"><a href="#sym=lang_start"><code>lang_start</code></a><a href="#sym=lang_start_internal"><code>lang_start_internal</code></a></span>
+        </div>
+        <div class="read-text"><p><code>fn main()</code>은 프로그램의 가장 바깥 시작점이 아니다. 197–198행의 <code>#[lang = "start"] fn lang_start</code>가 런타임의 시작점이고, 200행의 첫 매개변수로 우리의 <code>main</code> 함수를 값으로 받는다(<code>main: fn() -&gt; T</code>). 205–210행에서 그 함수를 <a href="#src=std/std/src/rt.rs:152"><code>lang_start_internal</code></a>에 넘겨 실행을 맡긴다.</p><p><code>lang_start_internal</code>(152행)의 173행은 <code>init</code>, 175행은 <code>catch_unwind(main)</code>, 187행은 <code>cleanup</code>이다. 175–184행은 <code>main</code>이 패닉으로 끝났을 때 종료 코드 101을 돌려준다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 152–211 · 60줄</summary>
+          <pre class="code excerpt" data-src="std/std/src/rt.rs" data-from="152" data-to="211"><code><span class="ln" data-n="152">fn lang_start_internal(</span>
+<span class="ln" data-n="153">    main: &amp;(dyn Fn() -&gt; i32 + Sync + crate::panic::RefUnwindSafe),</span>
+<span class="ln" data-n="154">    argc: isize,</span>
+<span class="ln" data-n="155">    argv: *const *const u8,</span>
+<span class="ln" data-n="156">    sigpipe: u8,</span>
+<span class="ln" data-n="157">) -&gt; isize {</span>
+<span class="ln" data-n="158">    // Guard against the code called by this function from unwinding outside of the Rust-controlled</span>
+<span class="ln" data-n="159">    // code, which is UB. This is a requirement imposed by a combination of how the</span>
+<span class="ln" data-n="160">    // `#[lang=&quot;start&quot;]` attribute is implemented as well as by the implementation of the panicking</span>
+<span class="ln" data-n="161">    // mechanism itself.</span>
+<span class="ln" data-n="162">    //</span>
+<span class="ln" data-n="163">    // There are a couple of instances where unwinding can begin. First is inside of the</span>
+<span class="ln" data-n="164">    // `rt::init`, `rt::cleanup` and similar functions controlled by std. In those instances a</span>
+<span class="ln" data-n="165">    // panic is a std implementation bug. A quite likely one too, as there isn't any way to</span>
+<span class="ln" data-n="166">    // prevent std from accidentally introducing a panic to these functions. Another is from</span>
+<span class="ln" data-n="167">    // user code from `main` or, more nefariously, as described in e.g. issue #86030.</span>
+<span class="ln" data-n="168">    //</span>
+<span class="ln" data-n="169">    // We use `catch_unwind` with `handle_rt_panic` instead of `abort_unwind` to make the error in</span>
+<span class="ln" data-n="170">    // case of a panic a bit nicer.</span>
+<span class="ln" data-n="171">    panic::catch_unwind(move || {</span>
+<span class="ln" data-n="172">        // SAFETY: Only called once during runtime initialization.</span>
+<span class="ln" data-n="173">        unsafe { init(argc, argv, sigpipe) };</span>
+<span class="ln" data-n="174"> </span>
+<span class="ln" data-n="175">        let ret_code = panic::catch_unwind(main).unwrap_or_else(move |payload| {</span>
+<span class="ln" data-n="176">            // Carefully dispose of the panic payload.</span>
+<span class="ln" data-n="177">            let payload = panic::AssertUnwindSafe(payload);</span>
+<span class="ln" data-n="178">            panic::catch_unwind(move || drop({ payload }.0)).unwrap_or_else(move |e| {</span>
+<span class="ln" data-n="179">                mem::forget(e); // do *not* drop the 2nd payload</span>
+<span class="ln" data-n="180">                rtabort!(&quot;drop of the panic payload panicked&quot;);</span>
+<span class="ln" data-n="181">            });</span>
+<span class="ln" data-n="182">            // Return error code for panicking programs.</span>
+<span class="ln" data-n="183">            101</span>
+<span class="ln" data-n="184">        });</span>
+<span class="ln" data-n="185">        let ret_code = ret_code as isize;</span>
+<span class="ln" data-n="186"> </span>
+<span class="ln" data-n="187">        cleanup();</span>
+<span class="ln" data-n="188">        // Guard against multiple threads calling `libc::exit` concurrently.</span>
+<span class="ln" data-n="189">        // See the documentation for `unique_thread_exit` for more information.</span>
+<span class="ln" data-n="190">        crate::sys::exit::unique_thread_exit();</span>
+<span class="ln" data-n="191"> </span>
+<span class="ln" data-n="192">        ret_code</span>
+<span class="ln" data-n="193">    })</span>
+<span class="ln" data-n="194">    .unwrap_or_else(handle_rt_panic)</span>
+<span class="ln" data-n="195">}</span>
+<span class="ln" data-n="196"> </span>
+<span class="ln" data-n="197">#[cfg(not(any(test, doctest)))]</span>
+<span class="ln" data-n="198">#[lang = &quot;start&quot;]</span>
+<span class="ln" data-n="199">fn lang_start&lt;T: crate::process::Termination + 'static&gt;(</span>
+<span class="ln" data-n="200">    main: fn() -&gt; T,</span>
+<span class="ln" data-n="201">    argc: isize,</span>
+<span class="ln" data-n="202">    argv: *const *const u8,</span>
+<span class="ln" data-n="203">    sigpipe: u8,</span>
+<span class="ln" data-n="204">) -&gt; isize {</span>
+<span class="ln" data-n="205">    lang_start_internal(</span>
+<span class="ln" data-n="206">        &amp;move || crate::sys::backtrace::__rust_begin_short_backtrace(main).report().to_i32(),</span>
+<span class="ln" data-n="207">        argc,</span>
+<span class="ln" data-n="208">        argv,</span>
+<span class="ln" data-n="209">        sigpipe,</span>
+<span class="ln" data-n="210">    )</span>
+<span class="ln" data-n="211">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">4</span>
+          <h3>Ordering: 값 세 개를 가진 열거형</h3>
+          <a class="read-where" href="#src=std/core/src/cmp.rs:384" title="소스 뷰어에서 열기"><code>std/core/src/cmp.rs</code> 384–415 ↗</a>
+          <span class="read-syms"><a href="#sym=Ordering"><code>Ordering</code></a></span>
+        </div>
+        <div class="read-text"><p>실습 <a href="#ex=s4_guess">2.4</a>의 <code>match guess.cmp(&amp;secret_number)</code>가 받는 값의 타입이 405행의 <code>Ordering</code>이다. variant는 <code>Less = -1</code>, <code>Equal = 0</code>, <code>Greater = 1</code> 세 개다. 404행의 <code>#[repr(i8)]</code>은 메모리에서 1바이트 정수로 놓인다는 뜻이고, 400–402행의 주석은 세 값이 각각 -1, 0, 1이어야 한다고 못박는다.</p><p>정수의 <code>cmp</code>는 <a href="#src=std/core/src/cmp.rs:2006">2006–2013행</a>의 <code>Ord</code> 구현 하나다. 본문은 <code>intrinsics::three_way_compare(*self, *other)</code> 한 줄이다. match의 세 갈래가 이 함수가 돌려주는 세 값이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 384–415 · 32줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/cmp.rs" data-from="384" data-to="415"><code><span class="ln" data-n="384">/// An `Ordering` is the result of a comparison between two values.</span>
+<span class="ln" data-n="385">///</span>
+<span class="ln" data-n="386">/// # Examples</span>
+<span class="ln" data-n="387">///</span>
+<span class="ln" data-n="388">/// ```</span>
+<span class="ln" data-n="389">/// use std::cmp::Ordering;</span>
+<span class="ln" data-n="390">///</span>
+<span class="ln" data-n="391">/// assert_eq!(1.cmp(&amp;2), Ordering::Less);</span>
+<span class="ln" data-n="392">///</span>
+<span class="ln" data-n="393">/// assert_eq!(1.cmp(&amp;1), Ordering::Equal);</span>
+<span class="ln" data-n="394">///</span>
+<span class="ln" data-n="395">/// assert_eq!(2.cmp(&amp;1), Ordering::Greater);</span>
+<span class="ln" data-n="396">/// ```</span>
+<span class="ln" data-n="397">#[derive(Copy, Debug, Hash)]</span>
+<span class="ln" data-n="398">#[derive_const(Clone, Eq, PartialOrd, Ord, PartialEq)]</span>
+<span class="ln" data-n="399">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="400">// This is a lang item only so that `BinOp::Cmp` in MIR can return it.</span>
+<span class="ln" data-n="401">// It has no special behavior, but does require that the three variants</span>
+<span class="ln" data-n="402">// `Less`/`Equal`/`Greater` remain `-1_i8`/`0_i8`/`+1_i8` respectively.</span>
+<span class="ln" data-n="403">#[lang = &quot;Ordering&quot;]</span>
+<span class="ln" data-n="404">#[repr(i8)]</span>
+<span class="ln" data-n="405">pub enum Ordering {</span>
+<span class="ln" data-n="406">    /// An ordering where a compared value is less than another.</span>
+<span class="ln" data-n="407">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="408">    Less = -1,</span>
+<span class="ln" data-n="409">    /// An ordering where a compared value is equal to another.</span>
+<span class="ln" data-n="410">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="411">    Equal = 0,</span>
+<span class="ln" data-n="412">    /// An ordering where a compared value is greater than another.</span>
+<span class="ln" data-n="413">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="414">    Greater = 1,</span>
+<span class="ln" data-n="415">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">5</span>
+          <h3>str::parse: FromStr를 찾아 일을 맡긴다</h3>
+          <a class="read-where" href="#src=std/core/src/str/mod.rs:2748" title="소스 뷰어에서 열기"><code>std/core/src/str/mod.rs</code> 2748–2767 ↗</a>
+          <span class="read-syms"><a href="#sym=parse"><code>parse</code></a><a href="#sym=FromStr"><code>FromStr</code></a></span>
+        </div>
+        <div class="read-text"><p><code>guess.trim().parse()</code>에서 <code>parse</code>의 본문은 2766행 한 줄이다. <code>FromStr::from_str(self)</code>에 넘기고 반환 타입은 <code>Result&lt;F, F::Err&gt;</code>이다. 그래서 게임 코드가 <code>Ok(num) =&gt; num, Err(_) =&gt; continue</code>로 두 경우를 나눌 수 있다. 2748–2754행은 <code>parse::&lt;u32&gt;()</code>처럼 타입을 직접 적는 turbofish의 예다.</p><p><code>FromStr</code> 트레이트는 <a href="#src=std/core/src/str/traits.rs:883">str/traits.rs 883행</a>에 있다. 연관 타입 <code>Err</code>(886행)와 메서드 <code>from_str</code>(908행)가 전부다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2748–2767 · 20줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/mod.rs" data-from="2748" data-to="2767"><code><span class="ln" data-n="2748">    /// Using the 'turbofish' instead of annotating `four`:</span>
+<span class="ln" data-n="2749">    ///</span>
+<span class="ln" data-n="2750">    /// ```</span>
+<span class="ln" data-n="2751">    /// let four = &quot;4&quot;.parse::&lt;u32&gt;();</span>
+<span class="ln" data-n="2752">    ///</span>
+<span class="ln" data-n="2753">    /// assert_eq!(Ok(4), four);</span>
+<span class="ln" data-n="2754">    /// ```</span>
+<span class="ln" data-n="2755">    ///</span>
+<span class="ln" data-n="2756">    /// Failing to parse:</span>
+<span class="ln" data-n="2757">    ///</span>
+<span class="ln" data-n="2758">    /// ```</span>
+<span class="ln" data-n="2759">    /// let nope = &quot;j&quot;.parse::&lt;u32&gt;();</span>
+<span class="ln" data-n="2760">    ///</span>
+<span class="ln" data-n="2761">    /// assert!(nope.is_err());</span>
+<span class="ln" data-n="2762">    /// ```</span>
+<span class="ln" data-n="2763">    #[inline]</span>
+<span class="ln" data-n="2764">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="2765">    pub fn parse&lt;F: FromStr&gt;(&amp;self) -&gt; Result&lt;F, F::Err&gt; {</span>
+<span class="ln" data-n="2766">        FromStr::from_str(self)</span>
+<span class="ln" data-n="2767">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">6</span>
+          <h3>정수의 from_str: 10진법으로 넘기고, 뒤의 공백은 오류</h3>
+          <a class="read-where" href="#src=std/core/src/num/mod.rs:1619" title="소스 뷰어에서 열기"><code>std/core/src/num/mod.rs</code> 1619–1628 ↗</a>
+          <span class="read-syms"><a href="#sym=from_str"><code>from_str</code></a><a href="#sym=from_str_radix"><code>from_str_radix</code></a></span>
+        </div>
+        <div class="read-text"><p>정수 타입의 <code>FromStr</code> 구현은 <a href="#src=std/core/src/num/mod.rs:1585">1585행</a>의 <code>from_str_int_impl!</code> 매크로가 만든다. <code>from_str</code>(1626–1628행)는 <code>from_str_radix(src, 10)</code>에 넘기기만 한다.</p><p>1619–1624행의 문서가 중요하다. "Trailing space returns error", 곧 <code>from_str("1 ")</code>처럼 숫자 뒤에 공백이 있으면 오류다. <code>read_line</code>은 줄 끝의 줄바꿈까지 버퍼에 넣으므로(다음 항목) <code>trim()</code> 없이 <code>parse</code>하면 이 오류를 만난다. 게임 코드가 <code>trim().parse()</code>를 쓰는 까닭이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1619–1628 · 10줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/num/mod.rs" data-from="1619" data-to="1628"><code><span class="ln" data-n="1619">            /// Trailing space returns error:</span>
+<span class="ln" data-n="1620">            /// ```</span>
+<span class="ln" data-n="1621">            /// # use std::str::FromStr;</span>
+<span class="ln" data-n="1622">            /// #</span>
+<span class="ln" data-n="1623">            #[doc = concat!(&quot;assert!(&quot;, stringify!($int_ty), &quot;::from_str(\&quot;1 \&quot;).is_err());&quot;)]</span>
+<span class="ln" data-n="1624">            /// ```</span>
+<span class="ln" data-n="1625">            #[inline]</span>
+<span class="ln" data-n="1626">            fn from_str(src: &amp;str) -&gt; Result&lt;$int_ty, ParseIntError&gt; {</span>
+<span class="ln" data-n="1627">                &lt;$int_ty&gt;::from_str_radix(src, 10)</span>
+<span class="ln" data-n="1628">            }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">7</span>
+          <h3>read_line: 줄바꿈까지 읽고 읽은 바이트 수를 돌려준다</h3>
+          <a class="read-where" href="#src=std/std/src/io/mod.rs:2561" title="소스 뷰어에서 열기"><code>std/std/src/io/mod.rs</code> 2561–2574 ↗</a>
+        </div>
+        <div class="read-text"><p><code>io::stdin().read_line(&amp;mut guess)</code>의 문서다. 2567–2570행: 줄바꿈 바이트(<code>0xA</code>)나 EOF를 만날 때까지 읽고, 줄바꿈을 <em>포함해</em> <code>buf</code>에 덧붙인다. 그래서 읽은 문자열 끝에는 <code>\n</code>이 남는다. 2572–2574행: 돌려값은 읽은 바이트 수이고 <code>Ok(0)</code>이면 입력이 끝난 것이다.</p><p>게임 코드의 <code>if … read_line(&amp;mut guess) … == 0 { break; }</code>가 이 두 문장을 그대로 쓴 것이다. 본문은 <a href="#src=std/std/src/io/mod.rs:2625">2625–2630행</a>에 있다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2561–2574 · 14줄</summary>
+          <pre class="code excerpt" data-src="std/std/src/io/mod.rs" data-from="2561" data-to="2574"><code><span class="ln" data-n="2561">    /// Reads all bytes until a newline (the `0xA` byte) is reached, and append</span>
+<span class="ln" data-n="2562">    /// them to the provided `String` buffer.</span>
+<span class="ln" data-n="2563">    ///</span>
+<span class="ln" data-n="2564">    /// Previous content of the buffer will be preserved. To avoid appending to</span>
+<span class="ln" data-n="2565">    /// the buffer, you need to [`clear`] it first.</span>
+<span class="ln" data-n="2566">    ///</span>
+<span class="ln" data-n="2567">    /// This function will read bytes from the underlying stream until the</span>
+<span class="ln" data-n="2568">    /// newline delimiter (the `0xA` byte) or EOF is found. Once found, all bytes</span>
+<span class="ln" data-n="2569">    /// up to, and including, the delimiter (if found) will be appended to</span>
+<span class="ln" data-n="2570">    /// `buf`.</span>
+<span class="ln" data-n="2571">    ///</span>
+<span class="ln" data-n="2572">    /// If successful, this function will return the total number of bytes read.</span>
+<span class="ln" data-n="2573">    ///</span>
+<span class="ln" data-n="2574">    /// If this function returns [`Ok(0)`], the stream has reached EOF.</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">8</span>
+          <h3>vec!: 세 가지 모양을 가진 매크로</h3>
+          <a class="read-where" href="#src=std/alloc/src/macros.rs:37" title="소스 뷰어에서 열기"><code>std/alloc/src/macros.rs</code> 37–62 ↗</a>
+          <span class="read-syms"><a href="#sym=vec"><code>vec</code></a></span>
+        </div>
+        <div class="read-text"><p>실습 2.1의 <code>vec![String::from("alice"), String::from("bob")]</code>이 세 번째 모양으로 들어가는 매크로다. 42행의 <code>macro_rules! vec</code>은 세 가지를 받는다. 43–45행 <code>vec![]</code>은 <code>Vec::new()</code>, 46–48행 <code>vec![elem; n]</code>은 <code>Vec::from_elem</code>, 49–61행 <code>vec![a, b, …]</code>은 배열을 박스에 넣었다가 <code>Vec</code>으로 바꾸는 코드로 펼쳐진다. 매크로는 컴파일 전에 이 코드로 바뀌므로 <code>names</code>의 타입은 <code>Vec&lt;String&gt;</code>이 된다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 37–62 · 26줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/macros.rs" data-from="37" data-to="62"><code><span class="ln" data-n="37">#[cfg(not(no_global_oom_handling))]</span>
+<span class="ln" data-n="38">#[macro_export]</span>
+<span class="ln" data-n="39">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="40">#[rustc_diagnostic_item = &quot;vec_macro&quot;]</span>
+<span class="ln" data-n="41">#[allow_internal_unstable(rustc_attrs, liballoc_internals)]</span>
+<span class="ln" data-n="42">macro_rules! vec {</span>
+<span class="ln" data-n="43">    () =&gt; (</span>
+<span class="ln" data-n="44">        $crate::vec::Vec::new()</span>
+<span class="ln" data-n="45">    );</span>
+<span class="ln" data-n="46">    ($elem:expr; $n:expr) =&gt; (</span>
+<span class="ln" data-n="47">        $crate::vec::from_elem($elem, $n)</span>
+<span class="ln" data-n="48">    );</span>
+<span class="ln" data-n="49">    ($($x:expr),+ $(,)?) =&gt; (</span>
+<span class="ln" data-n="50">        // Using `write_box_via_move` produces a dramatic improvement in stack usage for unoptimized</span>
+<span class="ln" data-n="51">        // programs using this code path to construct large Vecs. We can't use `write_via_move`</span>
+<span class="ln" data-n="52">        // because this entire invocation has to remain a call chain without `let` bindings, or else</span>
+<span class="ln" data-n="53">        // inference and temporary lifetimes change and things break (see `vec-macro-rvalue-scope`,</span>
+<span class="ln" data-n="54">        // `vec-macro-coercions`, and `autoderef-vec-box-fn-36786` tests).</span>
+<span class="ln" data-n="55">        //</span>
+<span class="ln" data-n="56">        // `box_assume_init_into_vec_unsafe` isn't actually safe but the way we use it here is. We</span>
+<span class="ln" data-n="57">        // can't use an unsafe block as that would also wrap `$x`.</span>
+<span class="ln" data-n="58">        $crate::boxed::box_assume_init_into_vec_unsafe(</span>
+<span class="ln" data-n="59">            $crate::intrinsics::write_box_via_move($crate::boxed::Box::new_uninit(), [$($x),+])</span>
+<span class="ln" data-n="60">        )</span>
+<span class="ln" data-n="61">    );</span>
+<span class="ln" data-n="62">}</span></code></pre>
+        </details>
+      </article>
+    </section>
     <article class="notes" id="notes-w01">
       <h2 class="notes-title">1주차 Session 2 · 도구와 첫 프로그램</h2>
-
 <h2>이론(Session 1)과 실습(Session 2)의 연결</h2>
 <table>
 <thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
@@ -325,9 +655,26 @@
   <li>숫자 맞히기의 난수: 교재는 <code>rand</code> 크레이트, 이곳은 시각을 이용한 대체 코드입니다.</li>
   <li>새로고침하면 처음 상태로 돌아갑니다. 남길 파일은 <code>/mnt/host</code>에 복사해 <strong>받기</strong>로 저장하세요.</li>
 </ul>
-
     </article>
   </div>
+  <div id="code-modal" hidden>
+    <div class="code-win" role="dialog" aria-modal="true" aria-label="소스 뷰어">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="code-title">src/</span>
+        <span id="code-meta"></span>
+        <button id="code-close" class="ghost-btn" type="button" aria-label="닫기">✕ 닫기</button>
+      </div>
+      <div class="code-main">
+        <div id="code-scroll"><pre id="code-body"></pre></div>
+        <aside id="sym-panel" hidden>
+          <header><b id="sym-name"></b><button id="sym-close" class="ghost-btn" type="button" aria-label="닫기">✕</button></header>
+          <div id="sym-body"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
   <script src="../js/lab.js"></script>
+  <script src="../js/codeview.js"></script>
 </body>
 </html>

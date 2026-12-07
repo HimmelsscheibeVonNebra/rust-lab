@@ -1,78 +1,84 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en" data-title-en="References, Borrowing, Slices · Rust Lab" data-title-ko="참조자, 대여, 슬라이스 · Rust Lab">
+<html lang="ko" data-lang="ko" data-langs="ko" data-lang-key="rust-lab-lang" data-title-en="References, Borrowing, Slices · Rust Lab" data-title-ko="참조자, 대여, 슬라이스 · Rust Lab">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>References, Borrowing, Slices · Rust Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23ffffff'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <title>참조자, 대여, 슬라이스 · Rust Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ffffff'%3Ers%3C/text%3E%3C/svg%3E">
   <script src="../js/lang.js"></script>
   <link rel="stylesheet" href="../css/style.css">
+<style>:root{--logo-bg: #b7410e; --logo-fg: #ffffff; --accent: #b7410e; --accent-strong: #8f3107; --accent-soft: #f8e9e1; --accent-text: #ffffff; --mark: #f5a44a; --mark-ink: #2b1600;}@media (prefers-color-scheme: dark){:root{--accent: #f0895f; --accent-strong: #f5a785; --accent-soft: #33201a; --accent-text: #0d1520;}}</style>
   <link rel="stylesheet" href="../vendor/xterm/xterm.css">
   <script src="../vendor/xterm/xterm.js"></script>
   <script src="../build/libv86.js"></script>
+  <script src="../js/vm.js"></script>
 </head>
-<body data-root="../" data-lab-dir="w04">
+<body data-root="../" data-site="{&quot;sourceRoot&quot;:&quot;src&quot;,&quot;langs&quot;:[&quot;ko&quot;]}" data-vm="{&quot;memoryMb&quot;:512,&quot;vgaMemoryMb&quot;:2,&quot;display&quot;:&quot;serial&quot;,&quot;kernel&quot;:&quot;images/bzImage&quot;,&quot;initrd&quot;:&quot;images/rootfs.cpio.gz&quot;,&quot;cmdline&quot;:&quot;console=ttyS0 rdinit=/init loglevel=1&quot;,&quot;dirArg&quot;:&quot;lab.dir={dir}&quot;,&quot;home&quot;:&quot;/home/student&quot;,&quot;cd&quot;:&quot;cd ~/{dir}&quot;,&quot;filesystem&quot;:{&quot;basefs&quot;:&quot;images/9p/fs.json&quot;,&quot;baseurl&quot;:&quot;images/9p/base/&quot;},&quot;ready&quot;:&quot;Lab -- &quot;,&quot;prompt&quot;:&quot;student@rust-lab:[^\\n]*\\$ $&quot;,&quot;termBar&quot;:&quot;student@rust-lab&quot;,&quot;bootSeconds&quot;:&quot;5–15&quot;,&quot;dir&quot;:&quot;w04&quot;}">
   <div class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">&gt;_</span><span>Rust Lab</span></a>
+      <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">rs</span><span>Rust Lab</span></a>
       <details class="toc">
-        <summary><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span><span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <summary><span class="toc-num">04</span>참조자, 대여, 슬라이스<span class="toc-caret" aria-hidden="true">▾</span></summary>
         <ol class="toc-menu">
-          <li><a href="../w01/index.html"><span class="toc-num">01</span><span lang="en">Getting Started: Tools and a First Program</span><span lang="ko">Rust 시작하기: 도구와 첫 프로그램</span></a></li>
-          <li><a href="../w02/index.html"><span class="toc-num">02</span><span lang="en">Variables, Types, Functions, Control Flow</span><span lang="ko">변수, 타입, 함수, 제어 흐름</span></a></li>
-          <li><a href="../w03/index.html"><span class="toc-num">03</span><span lang="en">Ownership</span><span lang="ko">소유권</span></a></li>
-          <li><a href="../w04/index.html" aria-current="page"><span class="toc-num">04</span><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></a></li>
-          <li><a href="../w05/index.html"><span class="toc-num">05</span><span lang="en">Structs, Enums, Pattern Matching</span><span lang="ko">구조체, 열거형, 패턴 매칭</span></a></li>
-          <li><a href="../w06/index.html"><span class="toc-num">06</span><span lang="en">Modules and Collections</span><span lang="ko">모듈과 컬렉션</span></a></li>
-          <li><a href="../w07/index.html"><span class="toc-num">07</span><span lang="en">Error Handling</span><span lang="ko">오류 처리</span></a></li>
-          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span><span lang="en">Playground</span><span lang="ko">자유 실습</span></a></li>
-          <li class="toc-extra"><a href="../setup.html"><span class="toc-num">PC</span><span lang="en">Setup: Docker on your PC</span><span lang="ko">설치: 내 PC에서 Docker로</span></a></li>
+          <li><a href="../w01/index.html"><span class="toc-num">01</span>Rust 시작하기: 도구와 첫 프로그램</a></li>
+          <li><a href="../w02/index.html"><span class="toc-num">02</span>변수, 타입, 함수, 제어 흐름</a></li>
+          <li><a href="../w03/index.html"><span class="toc-num">03</span>소유권</a></li>
+          <li><a href="../w04/index.html" aria-current="page"><span class="toc-num">04</span>참조자, 대여, 슬라이스</a></li>
+          <li><a href="../w05/index.html"><span class="toc-num">05</span>구조체, 열거형, 패턴 매칭</a></li>
+          <li><a href="../w06/index.html"><span class="toc-num">06</span>모듈과 컬렉션</a></li>
+          <li><a href="../w07/index.html"><span class="toc-num">07</span>오류 처리</a></li>
+          <li class="toc-extra"><a href="../playground.html"><span class="toc-num">&gt;_</span>자유 실습</a></li>
         </ol>
       </details>
-      <nav class="chapnav" aria-label="Chapters / 장">
-        <a href="../w01/index.html" title="Getting Started: Tools and a First Program / Rust 시작하기: 도구와 첫 프로그램"><span lang="en">W1 Tools</span><span lang="ko">1주 도구</span></a>
-        <a href="../w02/index.html" title="Variables, Types, Functions, Control Flow / 변수, 타입, 함수, 제어 흐름"><span lang="en">W2 Basics</span><span lang="ko">2주 기본 문법</span></a>
-        <a href="../w03/index.html" title="Ownership / 소유권"><span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a>
-        <a href="../w04/index.html" aria-current="page" title="References, Borrowing, Slices / 참조자, 대여, 슬라이스"><span lang="en">W4 Borrowing</span><span lang="ko">4주 대여</span></a>
-        <a href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭"><span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span></a>
-        <a href="../w06/index.html" title="Modules and Collections / 모듈과 컬렉션"><span lang="en">W6 Modules</span><span lang="ko">6주 모듈</span></a>
-        <a href="../w07/index.html" title="Error Handling / 오류 처리"><span lang="en">W7 Errors</span><span lang="ko">7주 오류 처리</span></a>
-        <a href="../setup.html" title="Setup: Docker on your PC / 설치: 내 PC에서 Docker로"><span lang="en">Setup</span><span lang="ko">설치</span></a>
+      <details class="toc src-toc" id="srctoc">
+        <summary>표준 라이브러리 소스<span class="toc-caret" aria-hidden="true">▾</span></summary>
+        <div class="toc-menu src-menu">
+          <input id="src-search" type="search" placeholder="심볼·파일 검색 (예: do_fork, fork.c)" autocomplete="off" spellcheck="false" aria-label="소스 검색">
+          <ol id="src-menu"></ol>
+        </div>
+      </details>
+      <nav class="chapnav" aria-label="장 바로가기">
+        <a href="../w01/index.html" title="Rust 시작하기: 도구와 첫 프로그램">1주 도구</a>
+        <a href="../w02/index.html" title="변수, 타입, 함수, 제어 흐름">2주 기본 문법</a>
+        <a href="../w03/index.html" title="소유권">3주 소유권</a>
+        <a href="../w04/index.html" aria-current="page" title="참조자, 대여, 슬라이스">4주 대여</a>
+        <a href="../w05/index.html" title="구조체, 열거형, 패턴 매칭">5주 구조체</a>
+        <a href="../w06/index.html" title="모듈과 컬렉션">6주 모듈</a>
+        <a href="../w07/index.html" title="오류 처리">7주 오류 처리</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language / 언어">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
-      </div>
+
     </div>
   </div>
   <div class="page">
   <header class="page-head">
     <div class="page-head-top">
-      <span class="eyebrow"><span lang="en">Week 04 · 4 examples</span><span lang="ko">04주차 · 예제 4개</span></span>
-      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w03/index.html" title="Ownership / 소유권">← 03 <span lang="en">W3 Ownership</span><span lang="ko">3주 소유권</span></a><a class="next" href="../w05/index.html" title="Structs, Enums, Pattern Matching / 구조체, 열거형, 패턴 매칭">05 <span lang="en">W5 Structs</span><span lang="ko">5주 구조체</span> →</a></nav>
+      <span class="eyebrow">04장 · 예제 4개</span>
+      <nav class="pager" aria-label="Previous and next chapter / 이전·다음 장"><a class="prev" href="../w03/index.html" title="소유권">← 03 3주 소유권</a><a class="next" href="../w05/index.html" title="구조체, 열거형, 패턴 매칭">05 5주 구조체 →</a></nav>
     </div>
-    <h1><span lang="en">References, Borrowing, Slices</span><span lang="ko">참조자, 대여, 슬라이스</span></h1>
-    <p class="lead">지난주의 '넘겼다가 돌려받기'를 참조자로 바꾸고, 명령 줄을 슬라이스로 나눕니다. <a href="#notes-w04"><span lang="en">Lecture notes ↓</span><span lang="ko">강의 내용 ↓</span></a></p>
+    <h1>참조자, 대여, 슬라이스</h1>
+    <div class="lead"><p>지난주의 '넘겼다가 돌려받기'를 참조자로 바꾸고, 명령 줄을 슬라이스로 나눕니다. <span class="muted">·</span> <a href="#analysis-w04">소스 분석 ↓</a> · <a href="#notes-w04">강의 내용 ↓</a></p></div>
   </header>
   <main>
     <section class="machine">
       <div class="toolbar">
-        <button id="reset" type="button"><span lang="en">Reboot</span><span lang="ko">재부팅</span></button>
-        <label class="upload"><span lang="en">Upload files</span><span lang="ko">파일 올리기</span><input id="upload" type="file" multiple hidden></label>
+        <button id="reset" type="button">재부팅</button>
+        <label class="upload">파일 올리기<input id="upload" type="file" multiple hidden></label>
         <form id="download-form" class="download">
           <input id="download-name" type="text" placeholder="/mnt/host/file name" aria-label="File to download (in /mnt/host)" spellcheck="false" autocomplete="off">
-          <button type="submit"><span lang="en">Download</span><span lang="ko">받기</span></button>
+          <button type="submit">받기</button>
         </form>
-        <span id="status" role="status"><span lang="en">Loading…</span><span lang="ko">준비 중…</span></span>
+        <span id="status" role="status">준비 중…</span>
       </div>
       <div class="term-window">
         <div class="term-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span>student@rust-lab</span></div>
         <div class="terminal-wrap"><div id="terminal"></div></div>
       </div>
-      <p class="hint"><span lang="en">One machine for the whole page: choosing another example runs <code>cd</code> to its directory in the same terminal, and the files you changed stay as they are (Reboot to start over). All example code is under <code>/home/student</code> (<code>ls ~</code>). Editors: <code>nano</code> (save <kbd>Ctrl</kbd>+<kbd>O</kbd>, quit <kbd>Ctrl</kbd>+<kbd>X</kbd>) and <code>vi</code>. Uploaded files appear in <code>/mnt/host</code>. To save a file (your source, a result) to your computer, run <code>cp file /mnt/host/</code>, type its name in the box above and press <b>Download</b>. The compiler is downloaded the first time it runs (about 80 MB, cached by the browser), and a build takes 5–20 seconds in the emulator. Reloading or rebooting returns the machine to its original state.</span><span lang="ko">이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 터미널에서 그 디렉터리로 <code>cd</code>하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅). 예제 코드는 모두 <code>/home/student</code>에 있습니다 (<code>ls ~</code>). 편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 후 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 5~20초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</span></p>
+      <div class="hint">편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 뒤 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 수십 초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다.</div>
+      <div class="hint">예제 코드는 모두 가상 머신의 홈 디렉터리에 있습니다. 이 페이지의 예제는 모두 한 가상 머신에서 실행합니다. 다른 예제를 고르면 같은 머신에서 그 디렉터리로 이동하며, 고친 파일은 그대로 남습니다 (처음 상태로 돌리려면 재부팅).</div>
     </section>
     <aside class="guide">
       <nav class="ex-picker" aria-label="Examples / 예제">
-        <h2><span lang="en">Examples</span><span lang="ko">예제</span></h2>
+        <h2>예제</h2>
       <div class="ex-group">
         <div class="ex-buttons">
           <button type="button" data-pick="s1_borrow_read" aria-pressed="true">s1_borrow_read</button>
@@ -85,7 +91,7 @@
       <section class="ex-panel" data-ex="s1_borrow_read" data-dir="w04">
         <h2>s1_borrow_read <span class="muted">~/w04</span></h2>
         <p>2.1 빌려서 읽기 — &amp;T는 소유권을 가져가지 않고, 동시에 여러 개 있을 수 있습니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s1_borrow_read" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s1_borrow_read">▶</button><code>cargo run --bin s1_borrow_read</code></div>
@@ -95,7 +101,7 @@
       <section class="ex-panel" data-ex="s2_borrow_mut" data-dir="w04" hidden>
         <h2>s2_borrow_mut <span class="muted">~/w04</span></h2>
         <p>2.2 빌려서 고치기 — &amp;mut T는 한 번에 하나만, 그리고 읽기 대여와 겹칠 수 없습니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s2_borrow_mut" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s2_borrow_mut">▶</button><code>cargo run --bin s2_borrow_mut</code></div>
@@ -109,7 +115,7 @@
       <section class="ex-panel" data-ex="s3_return_ref" data-dir="w04" hidden>
         <h2>s3_return_ref <span class="muted">~/w04</span></h2>
         <p>2.3 참조자를 반환할 때 — 입력에서 빌린 것은 돌려줄 수 있고, 지역 변수의 참조자는 돌려줄 수 없습니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s3_return_ref" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s3_return_ref">▶</button><code>cargo run --bin s3_return_ref</code></div>
@@ -123,7 +129,7 @@
       <section class="ex-panel" data-ex="s4_slices" data-dir="w04" hidden>
         <h2>s4_slices <span class="muted">~/w04</span></h2>
         <p>2.4 줄 나누기: 슬라이스 — &amp;str은 문자열의 일부를 복사 없이 가리킵니다. 바이트 수와 글자 수는 다릅니다.</p>
-        <h3><span lang="en">Steps</span><span lang="ko">실행 순서</span></h3>
+        <h3>실행 순서</h3>
         <ol class="steps">
         <li>
           <div class="cmd"><button type="button" data-cmd="cargo run --bin s4_slices" title="Run in the terminal / 터미널에서 실행" aria-label="Run: cargo run --bin s4_slices">▶</button><code>cargo run --bin s4_slices</code></div>
@@ -134,13 +140,14 @@
         </li>
       </ol>
       </section>
+
     </aside>
   </main>
   <section class="sources">
-    <h2><span lang="en">Source</span><span lang="ko">소스</span></h2>
+    <h2>소스</h2>
     <div class="ex-sources" data-ex="s1_borrow_read">
     <details class="source" open data-path="/home/student/w04/src/bin/s1_borrow_read.rs">
-      <summary>src/bin/s1_borrow_read.rs <span class="muted src-lines" data-lines="23"><span lang="en">23 lines</span><span lang="ko">23줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s1_borrow_read.rs <span class="muted src-lines" data-lines="23">23줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 4주차 2.1 -- 빌려서 읽기: &amp;T 는 여러 개 있어도 된다</span>
 <span class="ln">fn print_history(history: &amp;[String]) {</span>
 <span class="ln">    for (i, line) in history.iter().enumerate() {</span>
@@ -168,7 +175,7 @@
     </div>
     <div class="ex-sources" data-ex="s2_borrow_mut" hidden>
     <details class="source" open data-path="/home/student/w04/src/bin/s2_borrow_mut.rs">
-      <summary>src/bin/s2_borrow_mut.rs <span class="muted src-lines" data-lines="17"><span lang="en">17 lines</span><span lang="ko">17줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s2_borrow_mut.rs <span class="muted src-lines" data-lines="17">17줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 4주차 2.2 -- 빌려서 고치기: &amp;mut T 는 한 번에 하나만</span>
 <span class="ln">fn record(history: &amp;mut Vec&lt;String&gt;, line: &amp;str) {</span>
 <span class="ln">    history.push(line.to_string());</span>
@@ -188,7 +195,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/w04/errors/e0502_push_while_borrowed.rs">
-      <summary>errors/e0502_push_while_borrowed.rs <span class="muted src-lines" data-lines="8"><span lang="en">8 lines</span><span lang="ko">8줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>errors/e0502_push_while_borrowed.rs <span class="muted src-lines" data-lines="8">8줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// E0502: 원소의 참조자(first)가 살아 있는 동안 벡터를 고칠 수 없다.</span>
 <span class="ln">// push 가 버퍼를 옮기면 first 는 해제된 메모리를 가리키게 되기 때문이다.</span>
 <span class="ln">fn main() {</span>
@@ -201,7 +208,7 @@
     </div>
     <div class="ex-sources" data-ex="s3_return_ref" hidden>
     <details class="source" open data-path="/home/student/w04/src/bin/s3_return_ref.rs">
-      <summary>src/bin/s3_return_ref.rs <span class="muted src-lines" data-lines="23"><span lang="en">23 lines</span><span lang="ko">23줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s3_return_ref.rs <span class="muted src-lines" data-lines="23">23줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 4주차 2.3 -- 참조자를 반환할 때: 입력에서 빌린 것만 돌려줄 수 있다</span>
 <span class="ln">fn longest(history: &amp;[String]) -&gt; &amp;str {</span>
 <span class="ln">    let mut best = &quot;&quot;;</span>
@@ -227,7 +234,7 @@
 <span class="ln">}</span></code></pre>
     </details>
     <details class="source" data-path="/home/student/w04/errors/e0106_dangle.rs">
-      <summary>errors/e0106_dangle.rs <span class="muted src-lines" data-lines="9"><span lang="en">9 lines</span><span lang="ko">9줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>errors/e0106_dangle.rs <span class="muted src-lines" data-lines="9">9줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// E0106: 지역 변수 s 는 함수가 끝나면 사라진다. 그 참조자는 돌려줄 수 없다.</span>
 <span class="ln">// 고치기: 반환 타입을 String 으로 바꾸고 s 를 그대로 돌려준다.</span>
 <span class="ln">fn longest_line() -&gt; &amp;String {</span>
@@ -241,7 +248,7 @@
     </div>
     <div class="ex-sources" data-ex="s4_slices" hidden>
     <details class="source" open data-path="/home/student/w04/src/bin/s4_slices.rs">
-      <summary>src/bin/s4_slices.rs <span class="muted src-lines" data-lines="24"><span lang="en">24 lines</span><span lang="ko">24줄</span></span><span class="src-edited" hidden><span lang="en">edited in the terminal</span><span lang="ko">터미널에서 수정됨</span></span></summary>
+      <summary>src/bin/s4_slices.rs <span class="muted src-lines" data-lines="24">24줄</span><span class="src-edited" hidden>터미널에서 수정됨</span></summary>
       <pre class="code"><code><span class="ln">// 4주차 2.4 -- 줄 나누기: 문자열 슬라이스 &amp;str</span>
 <span class="ln">/// &quot;set name Alice&quot; -&gt; (&quot;set&quot;, &quot;name Alice&quot;)</span>
 <span class="ln">fn split_command(line: &amp;str) -&gt; (&amp;str, &amp;str) {</span>
@@ -269,9 +276,805 @@
     </details>
     </div>
   </section>
+    <section class="analysis" id="analysis-w04">
+      <h2>소스 분석 — 참조자, 대여, 슬라이스</h2>
+      <div class="analysis-intro"><p>4주차의 질문은 "소유권을 넘기지 않고 값을 잠깐 빌려 쓰게 하려면 어떤 규칙이 필요한가"이다. 실습이 지나가는 길을 소스에서 따라간다. (1) 참조자 <code>&amp;T</code>·<code>&amp;mut T</code>가 무엇이고, "읽기 대여는 여럿, 가변 대여는 하나"가 어디 적혀 있는가. (2) <code>&amp;Vec&lt;String&gt;</code>이 <code>&amp;[String]</code>으로, <code>&amp;String</code>이 <code>&amp;str</code>로 저절로 바뀌는 규칙. (3) <code>&amp;line[..i]</code> 슬라이싱과 글자 경계에서 나는 패닉. (4) E0502이 막는 일이 실제로 어떻게 일어나는가.</p><p>오류 E0502·E0106 자체는 컴파일러가 만드는 것이라 표준 라이브러리 소스에는 없다. 소스에서 볼 수 있는 것은 그 오류가 지켜 주는 약속이다.</p></div>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">1</span>
+          <h3>참조자: &quot;a reference represents a borrow of some owned value&quot;</h3>
+          <a class="read-where" href="#src=std/core/src/primitive_docs.rs:1500" title="소스 뷰어에서 열기"><code>std/core/src/primitive_docs.rs</code> 1500–1532 ↗</a>
+          <span class="read-syms"><a href="#sym=Copy"><code>Copy</code></a><a href="#sym=Deref"><code>Deref</code></a><a href="#sym=PartialEq"><code>PartialEq</code></a></span>
+        </div>
+        <div class="read-text"><p><code>&amp;T</code>와 <code>&amp;mut T</code>의 공식 설명이다. 1506행 "A reference represents a borrow of some owned value." 1510–1511행은 포인터를 아는 사람을 위한 설명이다: 참조자는 "정렬되어 있고, 널이 아니며, 유효한 T 값을 가리킨다고 가정되는 포인터"일 뿐이다. 실습 <a href="#ex=s1_borrow_read">2.1</a>의 <code>let a = &amp;history; let b = &amp;history;</code>는 포인터 두 개이고, 소유권은 그대로 <code>main</code>에 남는다. 마지막 줄이 <code>history.len()</code>을 출력할 수 있는 까닭이다.</p><p>1524–1529행이 수명이다. "References have a lifetime attached to them, which represents the scope for which the borrow is valid." <code>'static</code>은 프로그램 전체이고, 문자열 리터럴이 <code>'static</code>인 까닭은 글자가 실행 파일 안에 박혀 있기 때문이라고 적는다. 2.3의 <code>let mut best = "";</code>가 그 리터럴이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1500–1532 · 33줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/primitive_docs.rs" data-from="1500" data-to="1532"><code><span class="ln" data-n="1500">#[rustc_doc_primitive = &quot;reference&quot;]</span>
+<span class="ln" data-n="1501">#[doc(alias = &quot;&amp;&quot;)]</span>
+<span class="ln" data-n="1502">#[doc(alias = &quot;&amp;mut&quot;)]</span>
+<span class="ln" data-n="1503">//</span>
+<span class="ln" data-n="1504">/// References, `&amp;T` and `&amp;mut T`.</span>
+<span class="ln" data-n="1505">///</span>
+<span class="ln" data-n="1506">/// A reference represents a borrow of some owned value. You can get one by using the `&amp;` or `&amp;mut`</span>
+<span class="ln" data-n="1507">/// operators on a value, or by using a [`ref`](../std/keyword.ref.html) or</span>
+<span class="ln" data-n="1508">/// &lt;code&gt;[ref](../std/keyword.ref.html) [mut](../std/keyword.mut.html)&lt;/code&gt; pattern.</span>
+<span class="ln" data-n="1509">///</span>
+<span class="ln" data-n="1510">/// For those familiar with pointers, a reference is just a pointer that is assumed to be</span>
+<span class="ln" data-n="1511">/// aligned, not null, and pointing to memory containing a valid value of `T` - for example,</span>
+<span class="ln" data-n="1512">/// &lt;code&gt;&amp;[bool]&lt;/code&gt; can only point to an allocation containing the integer values `1`</span>
+<span class="ln" data-n="1513">/// ([`true`](../std/keyword.true.html)) or `0` ([`false`](../std/keyword.false.html)), but</span>
+<span class="ln" data-n="1514">/// creating a &lt;code&gt;&amp;[bool]&lt;/code&gt; that points to an allocation containing</span>
+<span class="ln" data-n="1515">/// the value `3` causes undefined behavior.</span>
+<span class="ln" data-n="1516">/// In fact, &lt;code&gt;[Option]\&lt;&amp;T&gt;&lt;/code&gt; has the same memory representation as a</span>
+<span class="ln" data-n="1517">/// nullable but aligned pointer, and can be passed across FFI boundaries as such.</span>
+<span class="ln" data-n="1518">///</span>
+<span class="ln" data-n="1519">/// In most cases, references can be used much like the original value. Field access, method</span>
+<span class="ln" data-n="1520">/// calling, and indexing work the same (save for mutability rules, of course). In addition, the</span>
+<span class="ln" data-n="1521">/// comparison operators transparently defer to the referent's implementation, allowing references</span>
+<span class="ln" data-n="1522">/// to be compared the same as owned values.</span>
+<span class="ln" data-n="1523">///</span>
+<span class="ln" data-n="1524">/// References have a lifetime attached to them, which represents the scope for which the borrow is</span>
+<span class="ln" data-n="1525">/// valid. A lifetime is said to &quot;outlive&quot; another one if its representative scope is as long or</span>
+<span class="ln" data-n="1526">/// longer than the other. The `'static` lifetime is the longest lifetime, which represents the</span>
+<span class="ln" data-n="1527">/// total life of the program. For example, string literals have a `'static` lifetime because the</span>
+<span class="ln" data-n="1528">/// text data is embedded into the binary of the program, rather than in an allocation that needs</span>
+<span class="ln" data-n="1529">/// to be dynamically managed.</span>
+<span class="ln" data-n="1530">///</span>
+<span class="ln" data-n="1531">/// `&amp;mut T` references can be freely coerced into `&amp;T` references with the same referent type, and</span>
+<span class="ln" data-n="1532">/// references with longer lifetimes can be freely coerced into references with shorter ones.</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">2</span>
+          <h3>&amp;T는 Copy, &amp;mut T는 Copy가 아니다 — &quot;&amp;mut 하나&quot; 규칙의 출처</h3>
+          <a class="read-where" href="#src=std/core/src/primitive_docs.rs:1558" title="소스 뷰어에서 열기"><code>std/core/src/primitive_docs.rs</code> 1558–1579 ↗</a>
+          <span class="read-syms"><a href="#sym=Copy"><code>Copy</code></a><a href="#sym=Clone"><code>Clone</code></a><a href="#sym=DerefMut"><code>DerefMut</code></a></span>
+        </div>
+        <div class="read-text"><p>1560–1566행: 모든 <code>&amp;T</code>가 구현하는 트레이트 목록에 <code>Copy</code>와 <code>Clone</code>이 있다. 참조자를 복사해도 같은 값을 가리키는 포인터가 하나 늘 뿐이라는 뜻이다. 그래서 2.1에서 <code>a</code>와 <code>b</code>를 동시에 넘기고, <code>print_history(a)</code> 뒤에도 <code>a</code>를 쓸 수 있다.</p><p>1571–1572행이 핵심이다. "<code>&amp;mut T</code> references get all of the above except <code>Copy</code> and <code>Clone</code> (to prevent creating multiple simultaneous mutable borrows)." 가변 참조자를 복사할 수 있으면 가변 대여가 둘 이상 생기므로, 아예 복사를 못 하게 한 것이다. 2.2의 <code>record(&amp;mut history, …)</code>가 한 번에 하나인 까닭이 이 괄호 안에 있다.</p><p>1626–1629행은 메서드 호출의 역할을 적는다: deref 변환 때문에 트레이트 메서드는 참조자에도 값처럼 동작한다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1558–1579 · 22줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/primitive_docs.rs" data-from="1558" data-to="1579"><code><span class="ln" data-n="1558">/// # Trait implementations</span>
+<span class="ln" data-n="1559">///</span>
+<span class="ln" data-n="1560">/// The following traits are implemented for all `&amp;T`, regardless of the type of its referent:</span>
+<span class="ln" data-n="1561">///</span>
+<span class="ln" data-n="1562">/// * [`Copy`]</span>
+<span class="ln" data-n="1563">/// * [`Clone`] \(Note that this will not defer to `T`'s `Clone` implementation if it exists!)</span>
+<span class="ln" data-n="1564">/// * [`Deref`]</span>
+<span class="ln" data-n="1565">/// * [`Borrow`]</span>
+<span class="ln" data-n="1566">/// * [`fmt::Pointer`]</span>
+<span class="ln" data-n="1567">///</span>
+<span class="ln" data-n="1568">/// [`Deref`]: ops::Deref</span>
+<span class="ln" data-n="1569">/// [`Borrow`]: borrow::Borrow</span>
+<span class="ln" data-n="1570">///</span>
+<span class="ln" data-n="1571">/// `&amp;mut T` references get all of the above except `Copy` and `Clone` (to prevent creating</span>
+<span class="ln" data-n="1572">/// multiple simultaneous mutable borrows), plus the following, regardless of the type of its</span>
+<span class="ln" data-n="1573">/// referent:</span>
+<span class="ln" data-n="1574">///</span>
+<span class="ln" data-n="1575">/// * [`DerefMut`]</span>
+<span class="ln" data-n="1576">/// * [`BorrowMut`]</span>
+<span class="ln" data-n="1577">///</span>
+<span class="ln" data-n="1578">/// [`DerefMut`]: ops::DerefMut</span>
+<span class="ln" data-n="1579">/// [`BorrowMut`]: borrow::BorrowMut</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">3</span>
+          <h3>Deref: &amp;T가 &amp;U로 바뀌는 규칙</h3>
+          <a class="read-where" href="#src=std/core/src/ops/deref.rs:3" title="소스 뷰어에서 열기"><code>std/core/src/ops/deref.rs</code> 3–37 ↗</a>
+          <span class="read-syms"><a href="#sym=Deref"><code>Deref</code></a><a href="#sym=DerefMut"><code>DerefMut</code></a><a href="#sym=deref"><code>deref</code></a></span>
+        </div>
+        <div class="read-text"><p>27–33행이 규칙이다. <code>T</code>가 <code>Deref&lt;Target = U&gt;</code>를 구현하면 (1) <code>*v</code>는 <code>*Deref::deref(&amp;v)</code>와 같고, (2) <code>&amp;T</code> 값은 <code>&amp;U</code> 값으로 강제 변환되고(coerced), (3) <code>T</code>는 <code>U</code>의 <code>&amp;self</code> 메서드를 모두 물려받는다. 13행의 경고 "The compiler will silently insert calls to <code>Deref::deref</code>."가 이 변환이 눈에 보이지 않는 이유다.</p><p>트레이트 자체는 <a href="#src=std/core/src/ops/deref.rs:139">139–150행</a>에 있다: <code>type Target</code>과 <code>fn deref(&amp;self) -&gt; &amp;Self::Target</code>. 변환이 <em>참조자를</em> 바꾸고 값은 그대로라는 것을 반환 타입이 말해 준다. 67–73행은 실례로 <code>String</code>(<code>Target = str</code>)과 <code>Vec&lt;T&gt;</code>(<code>[T]</code>로 역참조)를 든다. 다음 두 항목이 그 구현이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 3–37 · 35줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/ops/deref.rs" data-from="3" data-to="37"><code><span class="ln" data-n="3">/// Used for immutable dereferencing operations, like `*v`.</span>
+<span class="ln" data-n="4">///</span>
+<span class="ln" data-n="5">/// In addition to being used for explicit dereferencing operations with the</span>
+<span class="ln" data-n="6">/// (unary) `*` operator in immutable contexts, `Deref` is also used implicitly</span>
+<span class="ln" data-n="7">/// by the compiler in many circumstances. This mechanism is called</span>
+<span class="ln" data-n="8">/// [&quot;`Deref` coercion&quot;][coercion]. In mutable contexts, [`DerefMut`] is used and</span>
+<span class="ln" data-n="9">/// mutable deref coercion similarly occurs.</span>
+<span class="ln" data-n="10">///</span>
+<span class="ln" data-n="11">/// **Warning:** Deref coercion is a powerful language feature which has</span>
+<span class="ln" data-n="12">/// far-reaching implications for every type that implements `Deref`. The</span>
+<span class="ln" data-n="13">/// compiler will silently insert calls to `Deref::deref`. For this reason, one</span>
+<span class="ln" data-n="14">/// should be careful about implementing `Deref` and only do so when deref</span>
+<span class="ln" data-n="15">/// coercion is desirable. See [below][implementing] for advice on when this is</span>
+<span class="ln" data-n="16">/// typically desirable or undesirable.</span>
+<span class="ln" data-n="17">///</span>
+<span class="ln" data-n="18">/// Types that implement `Deref` or `DerefMut` are often called &quot;smart</span>
+<span class="ln" data-n="19">/// pointers&quot; and the mechanism of deref coercion has been specifically designed</span>
+<span class="ln" data-n="20">/// to facilitate the pointer-like behavior that name suggests. Often, the</span>
+<span class="ln" data-n="21">/// purpose of a &quot;smart pointer&quot; type is to change the ownership semantics</span>
+<span class="ln" data-n="22">/// of a contained value (for example, [`Rc`][rc] or [`Cow`][cow]) or the</span>
+<span class="ln" data-n="23">/// storage semantics of a contained value (for example, [`Box`][box]).</span>
+<span class="ln" data-n="24">///</span>
+<span class="ln" data-n="25">/// # Deref coercion</span>
+<span class="ln" data-n="26">///</span>
+<span class="ln" data-n="27">/// If `T` implements `Deref&lt;Target = U&gt;`, and `v` is a value of type `T`, then:</span>
+<span class="ln" data-n="28">///</span>
+<span class="ln" data-n="29">/// * In immutable contexts, `*v` (where `T` is neither a reference nor a raw</span>
+<span class="ln" data-n="30">///   pointer) is equivalent to `*Deref::deref(&amp;v)`.</span>
+<span class="ln" data-n="31">/// * Values of type `&amp;T` are coerced to values of type `&amp;U`</span>
+<span class="ln" data-n="32">/// * `T` implicitly implements all the methods of the type `U` which take the</span>
+<span class="ln" data-n="33">///   `&amp;self` receiver.</span>
+<span class="ln" data-n="34">///</span>
+<span class="ln" data-n="35">/// For more details, visit [the chapter in *The Rust Programming Language*][book]</span>
+<span class="ln" data-n="36">/// as well as the reference sections on [the dereference operator][ref-deref-op],</span>
+<span class="ln" data-n="37">/// [method resolution], and [type coercions].</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">4</span>
+          <h3>impl Deref for String: Target = str</h3>
+          <a class="read-where" href="#src=std/alloc/src/string.rs:2830" title="소스 뷰어에서 열기"><code>std/alloc/src/string.rs</code> 2830–2838 ↗</a>
+          <span class="read-syms"><a href="#sym=Deref"><code>Deref</code></a><a href="#sym=deref"><code>deref</code></a><a href="#sym=as_str"><code>as_str</code></a></span>
+        </div>
+        <div class="read-text"><p>2831–2838행이 전부다. <code>type Target = str;</code>, <code>fn deref(&amp;self) -&gt; &amp;str { self.as_str() }</code>. <code>as_str</code>(<a href="#src=std/alloc/src/string.rs:1061">1061행</a>)은 3주차에서 본 <code>String { vec: Vec&lt;u8&gt; }</code> 안의 바이트를 유효한 UTF-8로서 <code>&amp;str</code> 하나로 내보내는 함수다.</p><p>2.3의 <code>best = line;</code>(6행)에서 <code>line</code>은 <code>&amp;String</code>, <code>best</code>는 <code>&amp;str</code>이다. 타입이 다른데 대입이 되는 것은 이 구현 덕분이다. 같은 파일의 <code>Display for String</code>(2722–2727행)도 본문이 <code>fmt::Display::fmt(&amp;**self, f)</code>인데, <code>**self</code>가 바로 <code>str</code>이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 2830–2838 · 9줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/string.rs" data-from="2830" data-to="2838"><code><span class="ln" data-n="2830">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="2831">impl ops::Deref for String {</span>
+<span class="ln" data-n="2832">    type Target = str;</span>
+<span class="ln" data-n="2833"> </span>
+<span class="ln" data-n="2834">    #[inline]</span>
+<span class="ln" data-n="2835">    fn deref(&amp;self) -&gt; &amp;str {</span>
+<span class="ln" data-n="2836">        self.as_str()</span>
+<span class="ln" data-n="2837">    }</span>
+<span class="ln" data-n="2838">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">5</span>
+          <h3>impl Deref for Vec&lt;T, A&gt;: Target = [T]</h3>
+          <a class="read-where" href="#src=std/alloc/src/vec/mod.rs:3780" title="소스 뷰어에서 열기"><code>std/alloc/src/vec/mod.rs</code> 3780–3789 ↗</a>
+          <span class="read-syms"><a href="#sym=Deref"><code>Deref</code></a><a href="#sym=deref"><code>deref</code></a><a href="#sym=as_slice"><code>as_slice</code></a></span>
+        </div>
+        <div class="read-text"><p>3782–3789행. <code>type Target = [T];</code>, <code>fn deref(&amp;self) -&gt; &amp;[T] { self.as_slice() }</code>. 실습 2.1의 호출 <code>print_history(a)</code>에서 <code>a</code>는 <code>&amp;Vec&lt;String&gt;</code>이고 매개변수는 <code>&amp;[String]</code>이다. 이 두 줄이 그 차이를 메운다. 복사가 없다. 같은 버퍼를 슬라이스로 한 번 더 볼 뿐이다.</p><p>왜 <code>&amp;Vec&lt;String&gt;</code> 대신 <code>&amp;[String]</code>을 받는가. 슬라이스는 벡터뿐 아니라 배열의 일부도 될 수 있고, 받은 쪽이 <code>push</code>처럼 벡터를 고치는 메서드에 접근할 수 없다. 읽기만 하는 함수의 약속이 타입에 쓰여 있는 셈이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 3780–3789 · 10줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/vec/mod.rs" data-from="3780" data-to="3789"><code><span class="ln" data-n="3780">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="3781">#[rustc_const_unstable(feature = &quot;const_convert&quot;, issue = &quot;143773&quot;)]</span>
+<span class="ln" data-n="3782">impl&lt;T, A: Allocator&gt; const ops::Deref for Vec&lt;T, A&gt; {</span>
+<span class="ln" data-n="3783">    type Target = [T];</span>
+<span class="ln" data-n="3784"> </span>
+<span class="ln" data-n="3785">    #[inline]</span>
+<span class="ln" data-n="3786">    fn deref(&amp;self) -&gt; &amp;[T] {</span>
+<span class="ln" data-n="3787">        self.as_slice()</span>
+<span class="ln" data-n="3788">    }</span>
+<span class="ln" data-n="3789">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">6</span>
+          <h3>슬라이스: 포인터와 길이가 함께 있는 &quot;보기&quot;</h3>
+          <a class="read-where" href="#src=std/core/src/primitive_docs.rs:833" title="소스 뷰어에서 열기"><code>std/core/src/primitive_docs.rs</code> 833–856 ↗</a>
+        </div>
+        <div class="read-text"><p>837행 "A dynamically-sized view into a contiguous sequence". 844–845행 "Slices are a view into a block of memory represented as a pointer and a length." 855–856행 "The shared slice type is <code>&amp;[T]</code>, while the mutable slice type is <code>&amp;mut [T]</code>." 848–850행의 예가 실습과 같은 모양이다: <code>let vec = vec![1, 2, 3]; let int_slice = &amp;vec[..];</code></p><p>길이를 함께 들고 다니므로 슬라이스의 크기는 포인터의 두 배다(<a href="#src=std/core/src/primitive_docs.rs:888">888–899행</a>). 32비트 게스트에서 <code>&amp;[String]</code>는 8바이트이고, 3주차에 본 <code>String</code> 자체의 12바이트가 (포인터, 길이, 용량)이었던 것과 비교하면 된다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 833–856 · 24줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/primitive_docs.rs" data-from="833" data-to="856"><code><span class="ln" data-n="833">#[rustc_doc_primitive = &quot;slice&quot;]</span>
+<span class="ln" data-n="834">#[doc(alias = &quot;[&quot;)]</span>
+<span class="ln" data-n="835">#[doc(alias = &quot;]&quot;)]</span>
+<span class="ln" data-n="836">#[doc(alias = &quot;[]&quot;)]</span>
+<span class="ln" data-n="837">/// A dynamically-sized view into a contiguous sequence, `[T]`.</span>
+<span class="ln" data-n="838">///</span>
+<span class="ln" data-n="839">/// Contiguous here means that elements are laid out so that every element is the same</span>
+<span class="ln" data-n="840">/// distance from its neighbors.</span>
+<span class="ln" data-n="841">///</span>
+<span class="ln" data-n="842">/// *[See also the `std::slice` module](crate::slice).*</span>
+<span class="ln" data-n="843">///</span>
+<span class="ln" data-n="844">/// Slices are a view into a block of memory represented as a pointer and a</span>
+<span class="ln" data-n="845">/// length.</span>
+<span class="ln" data-n="846">///</span>
+<span class="ln" data-n="847">/// ```</span>
+<span class="ln" data-n="848">/// // slicing a Vec</span>
+<span class="ln" data-n="849">/// let vec = vec![1, 2, 3];</span>
+<span class="ln" data-n="850">/// let int_slice = &amp;vec[..];</span>
+<span class="ln" data-n="851">/// // coercing an array to a slice</span>
+<span class="ln" data-n="852">/// let str_slice: &amp;[&amp;str] = &amp;[&quot;one&quot;, &quot;two&quot;, &quot;three&quot;];</span>
+<span class="ln" data-n="853">/// ```</span>
+<span class="ln" data-n="854">///</span>
+<span class="ln" data-n="855">/// Slices are either mutable or shared. The shared slice type is `&amp;[T]`,</span>
+<span class="ln" data-n="856">/// while the mutable slice type is `&amp;mut [T]`, where `T` represents the element</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">7</span>
+          <h3>for line in history: IntoIterator for &amp;[T]</h3>
+          <a class="read-where" href="#src=std/core/src/slice/iter.rs:15" title="소스 뷰어에서 열기"><code>std/core/src/slice/iter.rs</code> 15–36 ↗</a>
+          <span class="read-syms"><a href="#sym=IntoIterator"><code>IntoIterator</code></a><a href="#sym=into_iter"><code>into_iter</code></a><a href="#sym=iter"><code>iter</code></a></span>
+        </div>
+        <div class="read-text"><p><code>for</code> 루프는 <code>IntoIterator::into_iter</code>를 부른다. <code>history: &amp;[String]</code>에 적용되는 구현이 19–26행이다. <code>type Item = &amp;'a T;</code> — 원소 하나하나의 <em>참조자</em>를 돌려주고, <code>into_iter</code>는 그냥 <code>self.iter()</code>이다. 2.1의 <code>total_len</code>이 <code>for line in history</code>로 길이만 더하고 끝나는 까닭이다. 원소의 소유권은 처음부터 끝까지 <code>main</code>에 있다.</p><p>15–16행 <code>impl&lt;T&gt; !Iterator for [T] {}</code>은 슬라이스 자신은 반복자가 아니라는 선언이다. 반복자는 <code>iter()</code>가 따로 만든다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 15–36 · 22줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/slice/iter.rs" data-from="15" data-to="36"><code><span class="ln" data-n="15">#[stable(feature = &quot;boxed_slice_into_iter&quot;, since = &quot;1.80.0&quot;)]</span>
+<span class="ln" data-n="16">impl&lt;T&gt; !Iterator for [T] {}</span>
+<span class="ln" data-n="17"> </span>
+<span class="ln" data-n="18">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="19">impl&lt;'a, T&gt; IntoIterator for &amp;'a [T] {</span>
+<span class="ln" data-n="20">    type Item = &amp;'a T;</span>
+<span class="ln" data-n="21">    type IntoIter = Iter&lt;'a, T&gt;;</span>
+<span class="ln" data-n="22"> </span>
+<span class="ln" data-n="23">    fn into_iter(self) -&gt; Iter&lt;'a, T&gt; {</span>
+<span class="ln" data-n="24">        self.iter()</span>
+<span class="ln" data-n="25">    }</span>
+<span class="ln" data-n="26">}</span>
+<span class="ln" data-n="27"> </span>
+<span class="ln" data-n="28">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="29">impl&lt;'a, T&gt; IntoIterator for &amp;'a mut [T] {</span>
+<span class="ln" data-n="30">    type Item = &amp;'a mut T;</span>
+<span class="ln" data-n="31">    type IntoIter = IterMut&lt;'a, T&gt;;</span>
+<span class="ln" data-n="32"> </span>
+<span class="ln" data-n="33">    fn into_iter(self) -&gt; IterMut&lt;'a, T&gt; {</span>
+<span class="ln" data-n="34">        self.iter_mut()</span>
+<span class="ln" data-n="35">    }</span>
+<span class="ln" data-n="36">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">8</span>
+          <h3>.iter().enumerate(): (번호, 원소) 쌍을 만드는 반복자</h3>
+          <a class="read-where" href="#src=std/core/src/iter/adapters/enumerate.rs:60" title="소스 뷰어에서 열기"><code>std/core/src/iter/adapters/enumerate.rs</code> 60–84 ↗</a>
+          <span class="read-syms"><a href="#sym=Enumerate"><code>Enumerate</code></a><a href="#sym=next"><code>next</code></a></span>
+        </div>
+        <div class="read-text"><p><code>Enumerate&lt;I&gt;</code>는 안쪽 반복자 <code>iter</code>와 카운터 <code>count</code>를 가진 구조체다(<a href="#src=std/core/src/iter/adapters/enumerate.rs:18">18–21행</a>). <code>next</code>(79–84행)는 네 줄이다. 안쪽에서 하나 꺼내고(<code>?</code>로 끝나면 <code>None</code>), 번호를 저장하고, 카운터를 하나 늘리고, <code>Some((i, a))</code>를 돌려준다. 66행 <code>type Item = (usize, &lt;I as Iterator&gt;::Item);</code>가 2.1의 <code>for (i, line) in history.iter().enumerate()</code>에서 튜플 패턴으로 풀리는 까닭이다.</p><p>68–72행의 문서는 카운터가 넘칠 수 있다고 경고하고, 78행의 <code>#[rustc_inherit_overflow_checks]</code>는 2주차 <code>Add</code>와 같은 뜻이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 60–84 · 25줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/iter/adapters/enumerate.rs" data-from="60" data-to="84"><code><span class="ln" data-n="60"> </span>
+<span class="ln" data-n="61">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="62">impl&lt;I&gt; Iterator for Enumerate&lt;I&gt;</span>
+<span class="ln" data-n="63">where</span>
+<span class="ln" data-n="64">    I: Iterator,</span>
+<span class="ln" data-n="65">{</span>
+<span class="ln" data-n="66">    type Item = (usize, &lt;I as Iterator&gt;::Item);</span>
+<span class="ln" data-n="67"> </span>
+<span class="ln" data-n="68">    /// # Overflow Behavior</span>
+<span class="ln" data-n="69">    ///</span>
+<span class="ln" data-n="70">    /// The method does no guarding against overflows, so enumerating more than</span>
+<span class="ln" data-n="71">    /// `usize::MAX` elements either produces the wrong result or panics. If</span>
+<span class="ln" data-n="72">    /// overflow checks are enabled, a panic is guaranteed.</span>
+<span class="ln" data-n="73">    ///</span>
+<span class="ln" data-n="74">    /// # Panics</span>
+<span class="ln" data-n="75">    ///</span>
+<span class="ln" data-n="76">    /// Might panic if the index of the element overflows a `usize`.</span>
+<span class="ln" data-n="77">    #[inline]</span>
+<span class="ln" data-n="78">    #[rustc_inherit_overflow_checks]</span>
+<span class="ln" data-n="79">    fn next(&amp;mut self) -&gt; Option&lt;(usize, &lt;I as Iterator&gt;::Item)&gt; {</span>
+<span class="ln" data-n="80">        let a = self.iter.next()?;</span>
+<span class="ln" data-n="81">        let i = self.count;</span>
+<span class="ln" data-n="82">        self.count += 1;</span>
+<span class="ln" data-n="83">        Some((i, a))</span>
+<span class="ln" data-n="84">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">9</span>
+          <h3>Index 트레이트: container[index]는 *container.index(index)의 설탕</h3>
+          <a class="read-where" href="#src=std/core/src/ops/index.rs:49" title="소스 뷰어에서 열기"><code>std/core/src/ops/index.rs</code> 49–74 ↗</a>
+          <span class="read-syms"><a href="#sym=Index"><code>Index</code></a><a href="#sym=index"><code>index</code></a></span>
+        </div>
+        <div class="read-text"><p>파일 머리 <a href="#src=std/core/src/ops/index.rs:1">1–6행</a>의 문서가 먼저 답을 준다. <code>container[index]</code>는 사실 <code>*container.index(index)</code>의 편한 문법이라는 것이다. 트레이트는 49행 <code>#[lang = "index"]</code>, 59행 <code>pub const trait Index&lt;Idx: ?Sized&gt;</code>, 63행 <code>type Output: ?Sized;</code>, 73행 <code>fn index(&amp;self, index: Idx) -&gt; &amp;Self::Output;</code>.</p><p>반환 타입이 <em>참조자</em>라는 점이 4주차와 연결된다. 2.2의 <code>let first = &amp;history[0];</code>는 <code>Index::index</code>가 돌려준 <code>&amp;String</code>을 그대로 빌린 것이고, 인덱싱이 원소를 복사하지 않는다는 뜻이다. 67–69행의 문서 "May panic if the index is out of bounds."는 7주차의 <code>panic_points index</code>다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 49–74 · 26줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/ops/index.rs" data-from="49" data-to="74"><code><span class="ln" data-n="49">#[lang = &quot;index&quot;]</span>
+<span class="ln" data-n="50">#[diagnostic::on_unimplemented(</span>
+<span class="ln" data-n="51">    message = &quot;the type `{Self}` cannot be indexed by `{Idx}`&quot;,</span>
+<span class="ln" data-n="52">    label = &quot;`{Self}` cannot be indexed by `{Idx}`&quot;</span>
+<span class="ln" data-n="53">)]</span>
+<span class="ln" data-n="54">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="55">#[doc(alias = &quot;]&quot;)]</span>
+<span class="ln" data-n="56">#[doc(alias = &quot;[&quot;)]</span>
+<span class="ln" data-n="57">#[doc(alias = &quot;[]&quot;)]</span>
+<span class="ln" data-n="58">#[rustc_const_unstable(feature = &quot;const_index&quot;, issue = &quot;143775&quot;)]</span>
+<span class="ln" data-n="59">pub const trait Index&lt;Idx: ?Sized&gt; {</span>
+<span class="ln" data-n="60">    /// The returned type after indexing.</span>
+<span class="ln" data-n="61">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="62">    #[rustc_diagnostic_item = &quot;IndexOutput&quot;]</span>
+<span class="ln" data-n="63">    type Output: ?Sized;</span>
+<span class="ln" data-n="64"> </span>
+<span class="ln" data-n="65">    /// Performs the indexing (`container[index]`) operation.</span>
+<span class="ln" data-n="66">    ///</span>
+<span class="ln" data-n="67">    /// # Panics</span>
+<span class="ln" data-n="68">    ///</span>
+<span class="ln" data-n="69">    /// May panic if the index is out of bounds.</span>
+<span class="ln" data-n="70">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="71">    #[rustc_no_implicit_autorefs]</span>
+<span class="ln" data-n="72">    #[track_caller]</span>
+<span class="ln" data-n="73">    fn index(&amp;self, index: Idx) -&gt; &amp;Self::Output;</span>
+<span class="ln" data-n="74">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">10</span>
+          <h3>usize로 슬라이스 인덱싱: get은 Option, index는 컴파일러의 경계 검사</h3>
+          <a class="read-where" href="#src=std/core/src/slice/index.rs:211" title="소스 뷰어에서 열기"><code>std/core/src/slice/index.rs</code> 211–280 ↗</a>
+          <span class="read-syms"><a href="#sym=SliceIndex"><code>SliceIndex</code></a><a href="#sym=get"><code>get</code></a><a href="#sym=index"><code>index</code></a></span>
+        </div>
+        <div class="read-text"><p><code>impl&lt;T&gt; const SliceIndex&lt;[T]&gt; for usize</code>(214행)의 두 메서드를 비교한다. <code>get</code>(218–225행)은 <code>if self &lt; slice.len()</code>이면 <code>Some(&amp;원소)</code>, 아니면 <code>None</code>을 돌려준다. <code>index</code>(270–273행)는 주석 "use intrinsic indexing"대로 <code>&amp;(*slice)[self]</code> 한 줄이고, 경계 검사는 컴파일러가 기계어에 넣는다.</p><p>그 검사가 실패했을 때 불리는 함수가 <code>panic_bounds_check</code>다(<a href="#src=std/core/src/panicking.rs:262">core/src/panicking.rs 262–272행</a>): <code>index out of bounds: the len is {len} but the index is {index}</code>. 같은 질문을 값으로 다루는 <code>get</code>과 패닉으로 다루는 <code>[]</code>의 쌍이 7주차 실습 2.1의 주제고, 6주차의 <code>args[1]</code>과 <code>args.get(1)</code>도 이곳에서 갈린다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 211–280 · 70줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/slice/index.rs" data-from="211" data-to="280"><code><span class="ln" data-n="211">/// The methods `index` and `index_mut` panic if the index is out of bounds.</span>
+<span class="ln" data-n="212">#[stable(feature = &quot;slice_get_slice_impls&quot;, since = &quot;1.15.0&quot;)]</span>
+<span class="ln" data-n="213">#[rustc_const_unstable(feature = &quot;const_index&quot;, issue = &quot;143775&quot;)]</span>
+<span class="ln" data-n="214">unsafe impl&lt;T&gt; const SliceIndex&lt;[T]&gt; for usize {</span>
+<span class="ln" data-n="215">    type Output = T;</span>
+<span class="ln" data-n="216"> </span>
+<span class="ln" data-n="217">    #[inline]</span>
+<span class="ln" data-n="218">    fn get(self, slice: &amp;[T]) -&gt; Option&lt;&amp;T&gt; {</span>
+<span class="ln" data-n="219">        if self &lt; slice.len() {</span>
+<span class="ln" data-n="220">            // SAFETY: `self` is checked to be in bounds.</span>
+<span class="ln" data-n="221">            unsafe { Some(slice_get_unchecked(slice, self)) }</span>
+<span class="ln" data-n="222">        } else {</span>
+<span class="ln" data-n="223">            None</span>
+<span class="ln" data-n="224">        }</span>
+<span class="ln" data-n="225">    }</span>
+<span class="ln" data-n="226"> </span>
+<span class="ln" data-n="227">    #[inline]</span>
+<span class="ln" data-n="228">    fn get_mut(self, slice: &amp;mut [T]) -&gt; Option&lt;&amp;mut T&gt; {</span>
+<span class="ln" data-n="229">        if self &lt; slice.len() {</span>
+<span class="ln" data-n="230">            // SAFETY: `self` is checked to be in bounds.</span>
+<span class="ln" data-n="231">            unsafe { Some(slice_get_unchecked(slice, self)) }</span>
+<span class="ln" data-n="232">        } else {</span>
+<span class="ln" data-n="233">            None</span>
+<span class="ln" data-n="234">        }</span>
+<span class="ln" data-n="235">    }</span>
+<span class="ln" data-n="236"> </span>
+<span class="ln" data-n="237">    #[inline]</span>
+<span class="ln" data-n="238">    #[track_caller]</span>
+<span class="ln" data-n="239">    unsafe fn get_unchecked(self, slice: *const [T]) -&gt; *const T {</span>
+<span class="ln" data-n="240">        assert_unsafe_precondition!(</span>
+<span class="ln" data-n="241">            check_language_ub, // okay because of the `assume` below</span>
+<span class="ln" data-n="242">            &quot;slice::get_unchecked requires that the index is within the slice&quot;,</span>
+<span class="ln" data-n="243">            (this: usize = self, len: usize = slice.len()) =&gt; this &lt; len</span>
+<span class="ln" data-n="244">        );</span>
+<span class="ln" data-n="245">        // SAFETY: the caller guarantees that `slice` is not dangling, so it</span>
+<span class="ln" data-n="246">        // cannot be longer than `isize::MAX`. They also guarantee that</span>
+<span class="ln" data-n="247">        // `self` is in bounds of `slice` so `self` cannot overflow an `isize`,</span>
+<span class="ln" data-n="248">        // so the call to `add` is safe.</span>
+<span class="ln" data-n="249">        unsafe {</span>
+<span class="ln" data-n="250">            // Use intrinsics::assume instead of hint::assert_unchecked so that we don't check the</span>
+<span class="ln" data-n="251">            // precondition of this function twice.</span>
+<span class="ln" data-n="252">            crate::intrinsics::assume(self &lt; slice.len());</span>
+<span class="ln" data-n="253">            slice_get_unchecked(slice, self)</span>
+<span class="ln" data-n="254">        }</span>
+<span class="ln" data-n="255">    }</span>
+<span class="ln" data-n="256"> </span>
+<span class="ln" data-n="257">    #[inline]</span>
+<span class="ln" data-n="258">    #[track_caller]</span>
+<span class="ln" data-n="259">    unsafe fn get_unchecked_mut(self, slice: *mut [T]) -&gt; *mut T {</span>
+<span class="ln" data-n="260">        assert_unsafe_precondition!(</span>
+<span class="ln" data-n="261">            check_library_ub,</span>
+<span class="ln" data-n="262">            &quot;slice::get_unchecked_mut requires that the index is within the slice&quot;,</span>
+<span class="ln" data-n="263">            (this: usize = self, len: usize = slice.len()) =&gt; this &lt; len</span>
+<span class="ln" data-n="264">        );</span>
+<span class="ln" data-n="265">        // SAFETY: see comments for `get_unchecked` above.</span>
+<span class="ln" data-n="266">        unsafe { slice_get_unchecked(slice, self) }</span>
+<span class="ln" data-n="267">    }</span>
+<span class="ln" data-n="268"> </span>
+<span class="ln" data-n="269">    #[inline]</span>
+<span class="ln" data-n="270">    fn index(self, slice: &amp;[T]) -&gt; &amp;T {</span>
+<span class="ln" data-n="271">        // N.B., use intrinsic indexing</span>
+<span class="ln" data-n="272">        &amp;(*slice)[self]</span>
+<span class="ln" data-n="273">    }</span>
+<span class="ln" data-n="274"> </span>
+<span class="ln" data-n="275">    #[inline]</span>
+<span class="ln" data-n="276">    fn index_mut(self, slice: &amp;mut [T]) -&gt; &amp;mut T {</span>
+<span class="ln" data-n="277">        // N.B., use intrinsic indexing</span>
+<span class="ln" data-n="278">        &amp;mut (*slice)[self]</span>
+<span class="ln" data-n="279">    }</span>
+<span class="ln" data-n="280">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">11</span>
+          <h3>str의 인덱싱: Index&lt;I&gt; for str은 SliceIndex&lt;str&gt;을 구현하는 I만 받는다</h3>
+          <a class="read-where" href="#src=std/core/src/str/traits.rs:53" title="소스 뷰어에서 열기"><code>std/core/src/str/traits.rs</code> 53–65 ↗</a>
+          <span class="read-syms"><a href="#sym=Index"><code>Index</code></a><a href="#sym=SliceIndex"><code>SliceIndex</code></a><a href="#sym=index"><code>index</code></a></span>
+        </div>
+        <div class="read-text"><p>55–57행 <code>impl&lt;I&gt; const ops::Index&lt;I&gt; for str where I: [const] SliceIndex&lt;str&gt;</code>. <code>str</code>을 인덱싱할 수 있는 <code>I</code>는 <code>SliceIndex&lt;str&gt;</code>를 구현한 타입뿐이다. 그 목록에는 <code>Range&lt;usize&gt;</code>(158행)·<code>RangeFrom&lt;usize&gt;</code>·<code>RangeFull</code>(93행) 같은 범위만 있고 <code>usize</code>는 없다. 그래서 6주차 실습의 <code>text[0]</code>은 컴파일 오류(E0277)이고 2.4의 <code>&amp;line[..i]</code>는 된다.</p><p>62–64행 <code>fn index(&amp;self, index: I) -&gt; &amp;I::Output { index.index(self) }</code>는 일을 다시 인덱스 쪽의 <code>SliceIndex</code> 구현에 넘긴다. 다음 항목이 그 <code>Range&lt;usize&gt;</code> 구현이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 53–65 · 13줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/traits.rs" data-from="53" data-to="65"><code><span class="ln" data-n="53">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="54">#[rustc_const_unstable(feature = &quot;const_index&quot;, issue = &quot;143775&quot;)]</span>
+<span class="ln" data-n="55">impl&lt;I&gt; const ops::Index&lt;I&gt; for str</span>
+<span class="ln" data-n="56">where</span>
+<span class="ln" data-n="57">    I: [const] SliceIndex&lt;str&gt;,</span>
+<span class="ln" data-n="58">{</span>
+<span class="ln" data-n="59">    type Output = I::Output;</span>
+<span class="ln" data-n="60"> </span>
+<span class="ln" data-n="61">    #[inline]</span>
+<span class="ln" data-n="62">    fn index(&amp;self, index: I) -&gt; &amp;I::Output {</span>
+<span class="ln" data-n="63">        index.index(self)</span>
+<span class="ln" data-n="64">    }</span>
+<span class="ln" data-n="65">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">12</span>
+          <h3>&amp;line[..i]: Range&lt;usize&gt;의 get은 세 가지를 검사한다</h3>
+          <a class="read-where" href="#src=std/core/src/str/traits.rs:156" title="소스 뷰어에서 열기"><code>std/core/src/str/traits.rs</code> 156–173 ↗</a>
+          <span class="read-syms"><a href="#sym=SliceIndex"><code>SliceIndex</code></a><a href="#sym=get"><code>get</code></a><a href="#sym=is_char_boundary"><code>is_char_boundary</code></a><a href="#sym=slice_error_fail"><code>slice_error_fail</code></a></span>
+        </div>
+        <div class="read-text"><p>158행 <code>unsafe impl const SliceIndex&lt;str&gt; for ops::Range&lt;usize&gt;</code>. <code>get</code>(161–173행)의 조건은 셋이다: <code>self.start &lt;= self.end</code>, <code>slice.is_char_boundary(self.start)</code>, <code>slice.is_char_boundary(self.end)</code>. 셋 다 참이면 <code>Some</code>, 하나라도 아니면 <code>None</code>. 132–136행의 문서는 이 조건이 깨졌을 때 패닉한다고 적는다.</p><p>2.4의 <code>(&amp;line[..i], line[i + 1..].trim_start())</code>에서 <code>i</code>는 <code>find(' ')</code>가 돌려준 글자 경계이므로 늘 참이다. 반면 <code>boundary</code> 모드의 <code>&amp;value[..1]</code>은 둘째 조건이 거짓이다.</p><p><code>index</code>(<a href="#src=std/core/src/str/traits.rs:237">237–243행</a>)는 그 <code>get</code>의 결과를 펼친다: <code>Some(s) =&gt; s, None =&gt; super::slice_error_fail(slice, start, end)</code>. 값(<code>get</code>)으로 다룰지 패닉(<code>[]</code>)으로 다룰지가 여기서 갈린다. 앞 항목의 <code>usize</code>와 같은 구조다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 156–173 · 18줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/traits.rs" data-from="156" data-to="173"><code><span class="ln" data-n="156">#[stable(feature = &quot;str_checked_slicing&quot;, since = &quot;1.20.0&quot;)]</span>
+<span class="ln" data-n="157">#[rustc_const_unstable(feature = &quot;const_index&quot;, issue = &quot;143775&quot;)]</span>
+<span class="ln" data-n="158">unsafe impl const SliceIndex&lt;str&gt; for ops::Range&lt;usize&gt; {</span>
+<span class="ln" data-n="159">    type Output = str;</span>
+<span class="ln" data-n="160">    #[inline]</span>
+<span class="ln" data-n="161">    fn get(self, slice: &amp;str) -&gt; Option&lt;&amp;Self::Output&gt; {</span>
+<span class="ln" data-n="162">        if self.start &lt;= self.end</span>
+<span class="ln" data-n="163">            &amp;&amp; slice.is_char_boundary(self.start)</span>
+<span class="ln" data-n="164">            &amp;&amp; slice.is_char_boundary(self.end)</span>
+<span class="ln" data-n="165">        {</span>
+<span class="ln" data-n="166">            // SAFETY: just checked that `start` and `end` are on a char boundary,</span>
+<span class="ln" data-n="167">            // and we are passing in a safe reference, so the return value will also be one.</span>
+<span class="ln" data-n="168">            // We also checked char boundaries, so this is valid UTF-8.</span>
+<span class="ln" data-n="169">            Some(unsafe { &amp;*self.get_unchecked(slice) })</span>
+<span class="ln" data-n="170">        } else {</span>
+<span class="ln" data-n="171">            None</span>
+<span class="ln" data-n="172">        }</span>
+<span class="ln" data-n="173">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">13</span>
+          <h3>is_char_boundary: 그 바이트가 글자의 첫 바이트인가</h3>
+          <a class="read-where" href="#src=std/core/src/str/mod.rs:346" title="소스 뷰어에서 열기"><code>std/core/src/str/mod.rs</code> 346–396 ↗</a>
+          <span class="read-syms"><a href="#sym=is_char_boundary"><code>is_char_boundary</code></a><a href="#sym=is_utf8_char_boundary"><code>is_utf8_char_boundary</code></a></span>
+        </div>
+        <div class="read-text"><p>373–396행이 전부다. 378–380행: 인덱스 0은 언제나 경계. 382–392행: 인덱스가 길이와 같으면(빈 뒤쪽 조각) 참, 더 크면 거짓. 394행: <code>self.as_bytes()[index].is_utf8_char_boundary()</code> — 그 바이트가 UTF-8 글자의 시작으로 올 수 있는 바이트인지 본다. UTF-8에서 뒤따르는 바이트는 10xxxxxx 꼴이고 첫 바이트는 그 꼴이 아니므로 한 바이트만 보고 판단할 수 있다.</p><p>346–347행의 문서 "Checks that index-th byte is the first byte in a UTF-8 code point sequence or the end of the string."이 정의다. 363행의 예 <code>assert!(!s.is_char_boundary(2));</code>는 2바이트 글자 ö의 둘째 바이트다. 6주차 <code>strlen</code>의 <code>홍길동</code>(9바이트, 3글자)에서는 0·3·6·9만 참이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 346–396 · 51줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/mod.rs" data-from="346" data-to="396"><code><span class="ln" data-n="346">    /// Checks that `index`-th byte is the first byte in a UTF-8 code point</span>
+<span class="ln" data-n="347">    /// sequence or the end of the string.</span>
+<span class="ln" data-n="348">    ///</span>
+<span class="ln" data-n="349">    /// The start and end of the string (when `index == self.len()`) are</span>
+<span class="ln" data-n="350">    /// considered to be boundaries.</span>
+<span class="ln" data-n="351">    ///</span>
+<span class="ln" data-n="352">    /// Returns `false` if `index` is greater than `self.len()`.</span>
+<span class="ln" data-n="353">    ///</span>
+<span class="ln" data-n="354">    /// # Examples</span>
+<span class="ln" data-n="355">    ///</span>
+<span class="ln" data-n="356">    /// ```</span>
+<span class="ln" data-n="357">    /// let s = &quot;Löwe 老虎 Léopard&quot;;</span>
+<span class="ln" data-n="358">    /// assert!(s.is_char_boundary(0));</span>
+<span class="ln" data-n="359">    /// // start of `老`</span>
+<span class="ln" data-n="360">    /// assert!(s.is_char_boundary(6));</span>
+<span class="ln" data-n="361">    /// assert!(s.is_char_boundary(s.len()));</span>
+<span class="ln" data-n="362">    ///</span>
+<span class="ln" data-n="363">    /// // second byte of `ö`</span>
+<span class="ln" data-n="364">    /// assert!(!s.is_char_boundary(2));</span>
+<span class="ln" data-n="365">    ///</span>
+<span class="ln" data-n="366">    /// // third byte of `老`</span>
+<span class="ln" data-n="367">    /// assert!(!s.is_char_boundary(8));</span>
+<span class="ln" data-n="368">    /// ```</span>
+<span class="ln" data-n="369">    #[must_use]</span>
+<span class="ln" data-n="370">    #[stable(feature = &quot;is_char_boundary&quot;, since = &quot;1.9.0&quot;)]</span>
+<span class="ln" data-n="371">    #[rustc_const_stable(feature = &quot;const_is_char_boundary&quot;, since = &quot;1.86.0&quot;)]</span>
+<span class="ln" data-n="372">    #[inline]</span>
+<span class="ln" data-n="373">    pub const fn is_char_boundary(&amp;self, index: usize) -&gt; bool {</span>
+<span class="ln" data-n="374">        // 0 is always ok.</span>
+<span class="ln" data-n="375">        // Test for 0 explicitly so that it can optimize out the check</span>
+<span class="ln" data-n="376">        // easily and skip reading string data for that case.</span>
+<span class="ln" data-n="377">        // Note that optimizing `self.get(..index)` relies on this.</span>
+<span class="ln" data-n="378">        if index == 0 {</span>
+<span class="ln" data-n="379">            return true;</span>
+<span class="ln" data-n="380">        }</span>
+<span class="ln" data-n="381"> </span>
+<span class="ln" data-n="382">        if index &gt;= self.len() {</span>
+<span class="ln" data-n="383">            // For `true` we have two options:</span>
+<span class="ln" data-n="384">            //</span>
+<span class="ln" data-n="385">            // - index == self.len()</span>
+<span class="ln" data-n="386">            //   Empty strings are valid, so return true</span>
+<span class="ln" data-n="387">            // - index &gt; self.len()</span>
+<span class="ln" data-n="388">            //   In this case return false</span>
+<span class="ln" data-n="389">            //</span>
+<span class="ln" data-n="390">            // The check is placed exactly here, because it improves generated</span>
+<span class="ln" data-n="391">            // code on higher opt-levels. See PR #84751 for more details.</span>
+<span class="ln" data-n="392">            index == self.len()</span>
+<span class="ln" data-n="393">        } else {</span>
+<span class="ln" data-n="394">            self.as_bytes()[index].is_utf8_char_boundary()</span>
+<span class="ln" data-n="395">        }</span>
+<span class="ln" data-n="396">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">14</span>
+          <h3>find(' '): 돌려주는 숫자는 바이트 위치다</h3>
+          <a class="read-where" href="#src=std/core/src/str/mod.rs:1437" title="소스 뷰어에서 열기"><code>std/core/src/str/mod.rs</code> 1437–1483 ↗</a>
+          <span class="read-syms"><a href="#sym=find"><code>find</code></a><a href="#sym=Pattern"><code>Pattern</code></a><a href="#sym=into_searcher"><code>into_searcher</code></a><a href="#sym=next_match"><code>next_match</code></a></span>
+        </div>
+        <div class="read-text"><p>1437–1438행의 문서 "Returns the byte index of the first character of this string slice that matches the pattern." 본문(1481–1483행)은 <code>pat.into_searcher(self).next_match().map(|(i, _)| i)</code>이다. 패턴을 검색기로 바꿔 첫 일치 <code>(시작, 끝)</code>를 받고 시작만 돌려준다.</p><p>2.4의 <code>line.find(' ')</code>가 <code>Some(i)</code>를 줄 때 <code>i</code>는 글자 수가 아니라 바이트 수다. <code>"set 이름 홍길동"</code>에서 첫 공백은 3번째 바이트다. 그래서 바로 <code>&amp;line[..i]</code>에 쓸 수 있다. <code>' '</code> 같은 <code>char</code> 패턴의 구현은 <a href="#src=std/core/src/str/pattern.rs:562">pattern.rs 562–572행</a>(글자를 UTF-8 바이트로 인코딩해 둔다)과 <a href="#src=std/core/src/str/pattern.rs:434">434–474행</a>(<code>memchr</code>로 마지막 바이트를 찾은 뒤 앞의 바이트를 비교한다)에 있다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1437–1483 · 47줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/mod.rs" data-from="1437" data-to="1483"><code><span class="ln" data-n="1437">    /// Returns the byte index of the first character of this string slice that</span>
+<span class="ln" data-n="1438">    /// matches the pattern.</span>
+<span class="ln" data-n="1439">    ///</span>
+<span class="ln" data-n="1440">    /// Returns [`None`] if the pattern doesn't match.</span>
+<span class="ln" data-n="1441">    ///</span>
+<span class="ln" data-n="1442">    /// The [pattern] can be a `&amp;str`, [`char`], a slice of [`char`]s, or a</span>
+<span class="ln" data-n="1443">    /// function or closure that determines if a character matches.</span>
+<span class="ln" data-n="1444">    ///</span>
+<span class="ln" data-n="1445">    /// [`char`]: prim@char</span>
+<span class="ln" data-n="1446">    /// [pattern]: self::pattern</span>
+<span class="ln" data-n="1447">    ///</span>
+<span class="ln" data-n="1448">    /// # Examples</span>
+<span class="ln" data-n="1449">    ///</span>
+<span class="ln" data-n="1450">    /// Simple patterns:</span>
+<span class="ln" data-n="1451">    ///</span>
+<span class="ln" data-n="1452">    /// ```</span>
+<span class="ln" data-n="1453">    /// let s = &quot;Löwe 老虎 Léopard Gepardi&quot;;</span>
+<span class="ln" data-n="1454">    ///</span>
+<span class="ln" data-n="1455">    /// assert_eq!(s.find('L'), Some(0));</span>
+<span class="ln" data-n="1456">    /// assert_eq!(s.find('é'), Some(14));</span>
+<span class="ln" data-n="1457">    /// assert_eq!(s.find(&quot;pard&quot;), Some(17));</span>
+<span class="ln" data-n="1458">    /// ```</span>
+<span class="ln" data-n="1459">    ///</span>
+<span class="ln" data-n="1460">    /// More complex patterns using point-free style and closures:</span>
+<span class="ln" data-n="1461">    ///</span>
+<span class="ln" data-n="1462">    /// ```</span>
+<span class="ln" data-n="1463">    /// let s = &quot;Löwe 老虎 Léopard&quot;;</span>
+<span class="ln" data-n="1464">    ///</span>
+<span class="ln" data-n="1465">    /// assert_eq!(s.find(char::is_whitespace), Some(5));</span>
+<span class="ln" data-n="1466">    /// assert_eq!(s.find(char::is_lowercase), Some(1));</span>
+<span class="ln" data-n="1467">    /// assert_eq!(s.find(|c: char| c.is_whitespace() || c.is_lowercase()), Some(1));</span>
+<span class="ln" data-n="1468">    /// assert_eq!(s.find(|c: char| (c &lt; 'o') &amp;&amp; (c &gt; 'a')), Some(4));</span>
+<span class="ln" data-n="1469">    /// ```</span>
+<span class="ln" data-n="1470">    ///</span>
+<span class="ln" data-n="1471">    /// Not finding the pattern:</span>
+<span class="ln" data-n="1472">    ///</span>
+<span class="ln" data-n="1473">    /// ```</span>
+<span class="ln" data-n="1474">    /// let s = &quot;Löwe 老虎 Léopard&quot;;</span>
+<span class="ln" data-n="1475">    /// let x: &amp;[_] = &amp;['1', '2'];</span>
+<span class="ln" data-n="1476">    ///</span>
+<span class="ln" data-n="1477">    /// assert_eq!(s.find(x), None);</span>
+<span class="ln" data-n="1478">    /// ```</span>
+<span class="ln" data-n="1479">    #[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="1480">    #[inline]</span>
+<span class="ln" data-n="1481">    pub fn find&lt;P: Pattern&gt;(&amp;self, pat: P) -&gt; Option&lt;usize&gt; {</span>
+<span class="ln" data-n="1482">        pat.into_searcher(self).next_match().map(|(i, _)| i)</span>
+<span class="ln" data-n="1483">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">15</span>
+          <h3>패닉 메시지의 출처: slice_error_fail_rt</h3>
+          <a class="read-where" href="#src=std/core/src/str/mod.rs:82" title="소스 뷰어에서 열기"><code>std/core/src/str/mod.rs</code> 82–128 ↗</a>
+          <span class="read-syms"><a href="#sym=slice_error_fail_rt"><code>slice_error_fail_rt</code></a><a href="#sym=slice_error_fail"><code>slice_error_fail</code></a><a href="#sym=is_char_boundary"><code>is_char_boundary</code></a><a href="#sym=floor_char_boundary"><code>floor_char_boundary</code></a></span>
+        </div>
+        <div class="read-text"><p>실습 2.4의 <code>boundary</code> 모드가 출력한 문장은 <code>end byte index 1 is not a char boundary; it is inside '홍' (bytes 0..3 of string)</code>이다. 그대로 있는 곳이 118–119행이다. 113행 <code>if !s.is_char_boundary(end)</code>에서 114–116행으로 그 글자의 범위를 찾고 117행으로 글자를 꺼낸다. 102–110행은 시작 인덱스가 경계가 아닌 경우, 87–99행은 범위를 벗어나거나 거꾸로인 경우다.</p><p>82행의 <code>#[track_caller]</code> 덕분에 패닉 위치는 이 파일이 아니라 <code>s4_slices.rs:22:30</code>으로 찍힌다. 앞 항목의 <code>get</code>이 <code>None</code>을 돌려주고 <code>index</code>가 이 함수를 부르는 순서였다. 슬라이스가 "언제나 유효한 UTF-8"이라는 약속을 지키는 방법이 잘못된 값을 만들지 않고 패닉하는 것이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 82–128 · 47줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/mod.rs" data-from="82" data-to="128"><code><span class="ln" data-n="82">#[track_caller]</span>
+<span class="ln" data-n="83">fn slice_error_fail_rt(s: &amp;str, begin: usize, end: usize) -&gt; ! {</span>
+<span class="ln" data-n="84">    let len = s.len();</span>
+<span class="ln" data-n="85"> </span>
+<span class="ln" data-n="86">    // 1. begin is OOB.</span>
+<span class="ln" data-n="87">    if begin &gt; len {</span>
+<span class="ln" data-n="88">        panic!(&quot;start byte index {begin} is out of bounds for string of length {len}&quot;);</span>
+<span class="ln" data-n="89">    }</span>
+<span class="ln" data-n="90"> </span>
+<span class="ln" data-n="91">    // 2. end is OOB.</span>
+<span class="ln" data-n="92">    if end &gt; len {</span>
+<span class="ln" data-n="93">        panic!(&quot;end byte index {end} is out of bounds for string of length {len}&quot;);</span>
+<span class="ln" data-n="94">    }</span>
+<span class="ln" data-n="95"> </span>
+<span class="ln" data-n="96">    // 3. range is backwards.</span>
+<span class="ln" data-n="97">    if begin &gt; end {</span>
+<span class="ln" data-n="98">        panic!(&quot;byte range starts at {begin} but ends at {end}&quot;);</span>
+<span class="ln" data-n="99">    }</span>
+<span class="ln" data-n="100"> </span>
+<span class="ln" data-n="101">    // 4. begin is inside a character.</span>
+<span class="ln" data-n="102">    if !s.is_char_boundary(begin) {</span>
+<span class="ln" data-n="103">        let floor = s.floor_char_boundary(begin);</span>
+<span class="ln" data-n="104">        let ceil = s.ceil_char_boundary(begin);</span>
+<span class="ln" data-n="105">        let range = floor..ceil;</span>
+<span class="ln" data-n="106">        let ch = s[floor..ceil].chars().next().unwrap();</span>
+<span class="ln" data-n="107">        panic!(</span>
+<span class="ln" data-n="108">            &quot;start byte index {begin} is not a char boundary; it is inside {ch:?} (bytes {range:?} of string)&quot;</span>
+<span class="ln" data-n="109">        )</span>
+<span class="ln" data-n="110">    }</span>
+<span class="ln" data-n="111"> </span>
+<span class="ln" data-n="112">    // 5. end is inside a character.</span>
+<span class="ln" data-n="113">    if !s.is_char_boundary(end) {</span>
+<span class="ln" data-n="114">        let floor = s.floor_char_boundary(end);</span>
+<span class="ln" data-n="115">        let ceil = s.ceil_char_boundary(end);</span>
+<span class="ln" data-n="116">        let range = floor..ceil;</span>
+<span class="ln" data-n="117">        let ch = s[floor..ceil].chars().next().unwrap();</span>
+<span class="ln" data-n="118">        panic!(</span>
+<span class="ln" data-n="119">            &quot;end byte index {end} is not a char boundary; it is inside {ch:?} (bytes {range:?} of string)&quot;</span>
+<span class="ln" data-n="120">        )</span>
+<span class="ln" data-n="121">    }</span>
+<span class="ln" data-n="122"> </span>
+<span class="ln" data-n="123">    // 6. end is OOB and range is inclusive (end == len).</span>
+<span class="ln" data-n="124">    // This test cannot be combined with 2. above because for cases like</span>
+<span class="ln" data-n="125">    // `&quot;abcαβγ&quot;[4..9]` the error is that 4 is inside 'α', not that 9 is OOB.</span>
+<span class="ln" data-n="126">    debug_assert_eq!(end, len);</span>
+<span class="ln" data-n="127">    panic!(&quot;end byte index {end} is out of bounds for string of length {len}&quot;);</span>
+<span class="ln" data-n="128">}</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">16</span>
+          <h3>split_once: 표준 라이브러리가 같은 일을 하는 방법</h3>
+          <a class="read-where" href="#src=std/core/src/str/mod.rs:1957" title="소스 뷰어에서 열기"><code>std/core/src/str/mod.rs</code> 1957–1974 ↗</a>
+          <span class="read-syms"><a href="#sym=split_once"><code>split_once</code></a><a href="#sym=next_match"><code>next_match</code></a><a href="#sym=get_unchecked"><code>get_unchecked</code></a></span>
+        </div>
+        <div class="read-text"><p>실습 2.4의 <code>split_command</code>는 <code>find</code>로 위치를 찾아 두 조각으로 자른다. 표준 라이브러리의 <code>split_once</code>(1970–1974행)가 같은 논리를 네 줄로 적는다. 검색기로 첫 일치 <code>(start, end)</code>를 얻고, <code>?</code>로 없으면 <code>None</code>을 돌려주고, 있으면 <code>self.get_unchecked(..start)</code>와 <code>get_unchecked(end..)</code>로 앞뒤 조각을 돌려준다. 반환 타입 <code>Option&lt;(&amp;'_ str, &amp;'_ str)&gt;</code>다. 두 조각 모두 원본에서 빌린 것이다.</p><p>1963–1966행의 예에서 <code>"cfg=foo=bar".split_once('=')</code>가 <code>Some(("cfg", "foo=bar"))</code>인 것은 첫 일치에서만 자르기 때문이다. 7주차 <code>load</code>의 <code>line.split_once('\t')</code>이 이 함수를 쓴다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 1957–1974 · 18줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/str/mod.rs" data-from="1957" data-to="1974"><code><span class="ln" data-n="1957">    /// Splits the string on the first occurrence of the specified delimiter and</span>
+<span class="ln" data-n="1958">    /// returns prefix before delimiter and suffix after delimiter.</span>
+<span class="ln" data-n="1959">    ///</span>
+<span class="ln" data-n="1960">    /// # Examples</span>
+<span class="ln" data-n="1961">    ///</span>
+<span class="ln" data-n="1962">    /// ```</span>
+<span class="ln" data-n="1963">    /// assert_eq!(&quot;cfg&quot;.split_once('='), None);</span>
+<span class="ln" data-n="1964">    /// assert_eq!(&quot;cfg=&quot;.split_once('='), Some((&quot;cfg&quot;, &quot;&quot;)));</span>
+<span class="ln" data-n="1965">    /// assert_eq!(&quot;cfg=foo&quot;.split_once('='), Some((&quot;cfg&quot;, &quot;foo&quot;)));</span>
+<span class="ln" data-n="1966">    /// assert_eq!(&quot;cfg=foo=bar&quot;.split_once('='), Some((&quot;cfg&quot;, &quot;foo=bar&quot;)));</span>
+<span class="ln" data-n="1967">    /// ```</span>
+<span class="ln" data-n="1968">    #[stable(feature = &quot;str_split_once&quot;, since = &quot;1.52.0&quot;)]</span>
+<span class="ln" data-n="1969">    #[inline]</span>
+<span class="ln" data-n="1970">    pub fn split_once&lt;P: Pattern&gt;(&amp;self, delimiter: P) -&gt; Option&lt;(&amp;'_ str, &amp;'_ str)&gt; {</span>
+<span class="ln" data-n="1971">        let (start, end) = delimiter.into_searcher(self).next_match()?;</span>
+<span class="ln" data-n="1972">        // SAFETY: `Searcher` is known to return valid indices.</span>
+<span class="ln" data-n="1973">        unsafe { Some((self.get_unchecked(..start), self.get_unchecked(end..))) }</span>
+<span class="ln" data-n="1974">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">17</span>
+          <h3>E0502이 막는 일: push가 버퍼를 다른 곳으로 옮긴다</h3>
+          <a class="read-where" href="#src=std/alloc/src/raw_vec/mod.rs:497" title="소스 뷰어에서 열기"><code>std/alloc/src/raw_vec/mod.rs</code> 497–533 ↗</a>
+          <span class="read-syms"><a href="#sym=grow_amortized"><code>grow_amortized</code></a><a href="#sym=finish_grow"><code>finish_grow</code></a><a href="#sym=set_ptr_and_cap"><code>set_ptr_and_cap</code></a></span>
+        </div>
+        <div class="read-text"><p>실습 2.2의 오류 파일 <code>e0502_push_while_borrowed.rs</code>는 <code>let first = &amp;history[0];</code> 뒤에 <code>history.push(…)</code>를 부른다. 그때 일어나는 일이 3주차(<a href="../w03/index.html#analysis-w03">3주차 소스 분석</a>)의 이 함수다. 용량이 꽉 차면 522행이 새 용량을 정하고 528행이 <code>finish_grow</code>를 부른다. <a href="#src=std/alloc/src/raw_vec/mod.rs:550">550–559행</a>에서 할당자에게 더 큰 메모리를 요청하고, 자리에서 늘려 주지 못하면 새 메모리를 잡아 원소를 옮기고 옛 버퍼는 해제된다. <code>first</code>는 그 옛 버퍼를 가리키고 있었다.</p><p>컴파일러는 이 순서를 E0502로 거부한다. 그 덕분에 <code>Index::index</code>가 돌려주는 참조자가 살아 있는 동안 가리키는 메모리가 사라지지 않는다고 보장할 수 있고, 1·2번 항목의 "참조자는 유효한 값을 가리킨다"는 가정이 성립한다. 실습 코드의 순서(<code>println!</code>으로 <code>first</code>를 다 쓴 뒤 <code>record</code>)에서는 대여가 끝난 뒤이므로 허용된다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 497–533 · 37줄</summary>
+          <pre class="code excerpt" data-src="std/alloc/src/raw_vec/mod.rs" data-from="497" data-to="533"><code><span class="ln" data-n="497">    /// # Safety</span>
+<span class="ln" data-n="498">    /// - `elem_layout` must be valid for `self`, i.e. it must be the same `elem_layout` used to</span>
+<span class="ln" data-n="499">    ///   initially construct `self`</span>
+<span class="ln" data-n="500">    /// - `elem_layout`'s size must be a multiple of its alignment</span>
+<span class="ln" data-n="501">    /// - The sum of `len` and `additional` must be greater than the current capacity</span>
+<span class="ln" data-n="502">    unsafe fn grow_amortized(</span>
+<span class="ln" data-n="503">        &amp;mut self,</span>
+<span class="ln" data-n="504">        len: usize,</span>
+<span class="ln" data-n="505">        additional: usize,</span>
+<span class="ln" data-n="506">        elem_layout: Layout,</span>
+<span class="ln" data-n="507">    ) -&gt; Result&lt;(), TryReserveError&gt; {</span>
+<span class="ln" data-n="508">        // This is ensured by the calling contexts.</span>
+<span class="ln" data-n="509">        debug_assert!(additional &gt; 0);</span>
+<span class="ln" data-n="510"> </span>
+<span class="ln" data-n="511">        if elem_layout.size() == 0 {</span>
+<span class="ln" data-n="512">            // Since we return a capacity of `usize::MAX` when `elem_size` is</span>
+<span class="ln" data-n="513">            // 0, getting to here necessarily means the `RawVec` is overfull.</span>
+<span class="ln" data-n="514">            return Err(CapacityOverflow.into());</span>
+<span class="ln" data-n="515">        }</span>
+<span class="ln" data-n="516"> </span>
+<span class="ln" data-n="517">        // Nothing we can really do about these checks, sadly.</span>
+<span class="ln" data-n="518">        let required_cap = len.checked_add(additional).ok_or(CapacityOverflow)?;</span>
+<span class="ln" data-n="519"> </span>
+<span class="ln" data-n="520">        // This guarantees exponential growth. The doubling cannot overflow</span>
+<span class="ln" data-n="521">        // because `cap &lt;= isize::MAX` and the type of `cap` is `usize`.</span>
+<span class="ln" data-n="522">        let cap = cmp::max(self.cap.as_inner() * 2, required_cap);</span>
+<span class="ln" data-n="523">        let cap = cmp::max(min_non_zero_cap(elem_layout.size()), cap);</span>
+<span class="ln" data-n="524"> </span>
+<span class="ln" data-n="525">        // SAFETY:</span>
+<span class="ln" data-n="526">        // - cap &gt;= len + additional</span>
+<span class="ln" data-n="527">        // - other preconditions passed to caller</span>
+<span class="ln" data-n="528">        let ptr = unsafe { self.finish_grow(cap, elem_layout)? };</span>
+<span class="ln" data-n="529"> </span>
+<span class="ln" data-n="530">        // SAFETY: `finish_grow` would have failed if `cap &gt; isize::MAX`</span>
+<span class="ln" data-n="531">        unsafe { self.set_ptr_and_cap(ptr, cap) };</span>
+<span class="ln" data-n="532">        Ok(())</span>
+<span class="ln" data-n="533">    }</span></code></pre>
+        </details>
+      </article>
+      <article class="read">
+        <div class="read-head">
+          <span class="read-n">18</span>
+          <h3>str 원시 타입: &amp;str은 포인터와 길이, 그리고 항상 유효한 UTF-8</h3>
+          <a class="read-where" href="#src=std/core/src/primitive_docs.rs:947" title="소스 뷰어에서 열기"><code>std/core/src/primitive_docs.rs</code> 947–1018 ↗</a>
+        </div>
+        <div class="read-text"><p>952–954행: <code>str</code>은 보통 빌린 모양 <code>&amp;str</code>로 만나고, 문자열 리터럴의 타입 <code>&amp;'static str</code>이기도 하다. 973–976행: <code>&amp;str</code>은 두 부분, 포인터와 길이로 이루어진다. 6주차에 <code>len()</code>이 세는 것이 이 길이, 곧 바이트 수다.</p><p>1010–1016행이 이번 주 읽기의 결론이다. "Rust libraries may assume that string slices are always valid UTF-8." <code>trim</code>·<code>find</code>·슬라이싱이 참조자만 주고받을 수 있는 것은 모든 <code>&amp;str</code>이 이 약속을 지킨다고 믿기 때문이고, 앞의 두 항목(경계 검사, 패닉)이 그 약속을 지키는 방법이다.</p></div>
+        <details class="read-excerpt" open>
+          <summary>원본 발췌 947–1018 · 72줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/primitive_docs.rs" data-from="947" data-to="1018"><code><span class="ln" data-n="947">#[rustc_doc_primitive = &quot;str&quot;]</span>
+<span class="ln" data-n="948">/// String slices.</span>
+<span class="ln" data-n="949">///</span>
+<span class="ln" data-n="950">/// *[See also the `std::str` module](crate::str).*</span>
+<span class="ln" data-n="951">///</span>
+<span class="ln" data-n="952">/// The `str` type, also called a 'string slice', is the most primitive string</span>
+<span class="ln" data-n="953">/// type. It is usually seen in its borrowed form, `&amp;str`. It is also the type</span>
+<span class="ln" data-n="954">/// of string literals, `&amp;'static str`.</span>
+<span class="ln" data-n="955">///</span>
+<span class="ln" data-n="956">/// # Basic Usage</span>
+<span class="ln" data-n="957">///</span>
+<span class="ln" data-n="958">/// String literals are string slices:</span>
+<span class="ln" data-n="959">///</span>
+<span class="ln" data-n="960">/// ```</span>
+<span class="ln" data-n="961">/// let hello_world = &quot;Hello, World!&quot;;</span>
+<span class="ln" data-n="962">/// ```</span>
+<span class="ln" data-n="963">///</span>
+<span class="ln" data-n="964">/// Here we have declared a string slice initialized with a string literal.</span>
+<span class="ln" data-n="965">/// String literals have a static lifetime, which means the string `hello_world`</span>
+<span class="ln" data-n="966">/// is guaranteed to be valid for the duration of the entire program.</span>
+<span class="ln" data-n="967">/// We can explicitly specify `hello_world`'s lifetime as well:</span>
+<span class="ln" data-n="968">///</span>
+<span class="ln" data-n="969">/// ```</span>
+<span class="ln" data-n="970">/// let hello_world: &amp;'static str = &quot;Hello, world!&quot;;</span>
+<span class="ln" data-n="971">/// ```</span>
+<span class="ln" data-n="972">///</span>
+<span class="ln" data-n="973">/// # Representation</span>
+<span class="ln" data-n="974">///</span>
+<span class="ln" data-n="975">/// A `&amp;str` is made up of two components: a pointer to some bytes, and a</span>
+<span class="ln" data-n="976">/// length. You can look at these with the [`as_ptr`] and [`len`] methods:</span>
+<span class="ln" data-n="977">///</span>
+<span class="ln" data-n="978">/// ```</span>
+<span class="ln" data-n="979">/// use std::slice;</span>
+<span class="ln" data-n="980">/// use std::str;</span>
+<span class="ln" data-n="981">///</span>
+<span class="ln" data-n="982">/// let story = &quot;Once upon a time...&quot;;</span>
+<span class="ln" data-n="983">///</span>
+<span class="ln" data-n="984">/// let ptr = story.as_ptr();</span>
+<span class="ln" data-n="985">/// let len = story.len();</span>
+<span class="ln" data-n="986">///</span>
+<span class="ln" data-n="987">/// // story has nineteen bytes</span>
+<span class="ln" data-n="988">/// assert_eq!(19, len);</span>
+<span class="ln" data-n="989">///</span>
+<span class="ln" data-n="990">/// // We can re-build a str out of ptr and len. This is all unsafe because</span>
+<span class="ln" data-n="991">/// // we are responsible for making sure the two components are valid:</span>
+<span class="ln" data-n="992">/// let s = unsafe {</span>
+<span class="ln" data-n="993">///     // First, we build a &amp;[u8]...</span>
+<span class="ln" data-n="994">///     let slice = slice::from_raw_parts(ptr, len);</span>
+<span class="ln" data-n="995">///</span>
+<span class="ln" data-n="996">///     // ... and then convert that slice into a string slice</span>
+<span class="ln" data-n="997">///     str::from_utf8(slice)</span>
+<span class="ln" data-n="998">/// };</span>
+<span class="ln" data-n="999">///</span>
+<span class="ln" data-n="1000">/// assert_eq!(s, Ok(story));</span>
+<span class="ln" data-n="1001">/// ```</span>
+<span class="ln" data-n="1002">///</span>
+<span class="ln" data-n="1003">/// [`as_ptr`]: str::as_ptr</span>
+<span class="ln" data-n="1004">/// [`len`]: str::len</span>
+<span class="ln" data-n="1005">///</span>
+<span class="ln" data-n="1006">/// Note: This example shows the internals of `&amp;str`. `unsafe` should not be</span>
+<span class="ln" data-n="1007">/// used to get a string slice under normal circumstances. Use `as_str`</span>
+<span class="ln" data-n="1008">/// instead.</span>
+<span class="ln" data-n="1009">///</span>
+<span class="ln" data-n="1010">/// # Invariant</span>
+<span class="ln" data-n="1011">///</span>
+<span class="ln" data-n="1012">/// Rust libraries may assume that string slices are always valid UTF-8.</span>
+<span class="ln" data-n="1013">///</span>
+<span class="ln" data-n="1014">/// Constructing a non-UTF-8 string slice is not immediate undefined behavior, but any function</span>
+<span class="ln" data-n="1015">/// called on a string slice may assume that it is valid UTF-8, which means that a non-UTF-8 string</span>
+<span class="ln" data-n="1016">/// slice can lead to undefined behavior down the road.</span>
+<span class="ln" data-n="1017">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="1018">mod prim_str {}</span></code></pre>
+        </details>
+      </article>
+    </section>
     <article class="notes" id="notes-w04">
       <h2 class="notes-title">4주차 Session 2 · 빌려 쓰기</h2>
-
 <h2>이론과 실습의 연결</h2>
 <table>
 <thead><tr><th>이론</th><th>실습</th><th>예제</th></tr></thead>
@@ -306,9 +1109,26 @@
   <li>인덱스는 <strong>바이트</strong> 단위이고 글자 경계에서만 자를 수 있습니다. 한글 한 글자는 3바이트입니다.</li>
   <li>실전에서는 <code>split_whitespace</code>, <code>split_once</code>, <code>find</code>처럼 경계를 알아서 찾아 주는 메서드를 씁니다.</li>
 </ul>
-
     </article>
   </div>
+  <div id="code-modal" hidden>
+    <div class="code-win" role="dialog" aria-modal="true" aria-label="소스 뷰어">
+      <div class="term-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span id="code-title">src/</span>
+        <span id="code-meta"></span>
+        <button id="code-close" class="ghost-btn" type="button" aria-label="닫기">✕ 닫기</button>
+      </div>
+      <div class="code-main">
+        <div id="code-scroll"><pre id="code-body"></pre></div>
+        <aside id="sym-panel" hidden>
+          <header><b id="sym-name"></b><button id="sym-close" class="ghost-btn" type="button" aria-label="닫기">✕</button></header>
+          <div id="sym-body"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
   <script src="../js/lab.js"></script>
+  <script src="../js/codeview.js"></script>
 </body>
 </html>

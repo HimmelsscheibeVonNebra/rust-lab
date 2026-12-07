@@ -1,0 +1,168 @@
+{
+  "class": "w07",
+  "title": {
+    "ko": "7주차 소스 분석 — Result, ?, 패닉과 백트레이스, Error, 파일 입출력"
+  },
+  "intro": {
+    "ko": "<p>7주차는 <code>panic!</code>하던 자리를 <code>Result</code>로 바꾸고 <code>?</code>로 오류를 위로 넘기며, 파일 입출력과 <code>KvError</code>를 더한다. 소스에서 읽을 것은 셋이다. (1) <code>Result</code>·<code>expect</code>·<code>?</code> — <code>?</code>가 오류를 <code>From</code>으로 바꾸는 한 줄. (2) 패닉의 두 얼굴: 범위 밖 인덱스의 문장이 나오는 함수와, 2.1의 짧은 백트레이스가 비어 보이는 까닭. (3) <code>Error</code> 트레이트의 <code>source</code>와 <code>fs::read_to_string</code>·<code>fs::write</code> — 표준 라이브러리 안에서도 <code>?</code>를 쓴다.</p><p>2.1의 <code>RUST_BACKTRACE=1</code> 단계에서 프레임이 하나도 찍히지 않는 것은 이 이미지의 <code>libstd</code>가 동적 라이브러리로 링크되고 배포판 패키지가 심볼 표를 떼어 냈기 때문이다(아래 5·6번). <code>RUST_BACKTRACE=full</code> 단계로 전체를 볼 수 있다.</p>"
+  },
+  "reading": [
+    {
+      "title": {
+        "ko": "Result는 Ok(T)와 Err(E) 두 변형짜리 열거형이다"
+      },
+      "text": {
+        "ko": "<p>2.2에서 <code>parse</code>가 돌려주는 <code>Result&lt;Command, KvError&gt;</code>는 557행의 열거형이다. 561행 <code>Ok(T)</code>, 566행 <code>Err(E)</code>. 5주차의 <code>Option</code>(<code>None</code>/<code>Some(T)</code>)에서 \"없음\"에 이유까지 실을 수 있게 한 것이다.</p><p>6주차까지는 <code>Command::Unknown(String)</code>처럼 실패도 <code>Command</code> 열거형의 변형으로 들고 있었다. 성공의 타입(<code>Command</code>)과 실패의 타입(<code>KvError</code>)을 갈라놓으면, 명령을 실행하는 <code>match</code>에서 실패 경우를 전부 들고 다닐 필요가 없다 — 실패는 2.3의 <code>?</code>로 한 길로 모인다.</p>"
+      },
+      "file": "std/core/src/result.rs",
+      "lines": "557-567",
+      "symbols": [
+        "Result"
+      ]
+    },
+    {
+      "title": {
+        "ko": "expect와 unwrap: Err면 unwrap_failed 한 줄로 패닉"
+      },
+      "text": {
+        "ko": "<p>2.1의 <code>\"one\".parse().expect(\"not a number\")</code>는 1179행 <code>expect</code>로 온다. 1185행 <code>Err(e) =&gt; unwrap_failed(msg, &amp;e)</code>, 그 함수의 본문은 1866–1868행 <code>panic!(\"{msg}: {error:?}\")</code> 한 줄이다. 게스트에서 본 <code>not a number: ParseIntError { kind: InvalidDigit }</code>는 여러분이 준 메시지와 오류값의 <code>Debug</code> 출력을 콜론으로 이은 문장이다.</p><p>메시지 없는 <code>unwrap</code>은 1227행이고, 1233행에서 <code>\"called `Result::unwrap()` on an `Err` value\"</code>를 넘긴다. 1181행의 제약 <code>E: fmt::Debug</code>가 필요한 이유가 바로 <code>{error:?}</code>이다 — 오류를 찍을 수 있어야 패닉 메시지를 만들 수 있다.</p>"
+      },
+      "file": "std/core/src/result.rs",
+      "lines": "1179-1187",
+      "symbols": [
+        "expect",
+        "unwrap",
+        "unwrap_failed"
+      ]
+    },
+    {
+      "title": {
+        "ko": "? 의 정체: FromResidual — Err(From::from(e))"
+      },
+      "text": {
+        "ko": "<p><code>?</code>는 <code>match</code>의 줄임이다. <code>Expr?</code>는 <code>Expr::branch()</code>가 실패(<code>Break</code>)를 돌려주면 <code>return FromResidual::from_residual(…)</code>로 풀린다(<code>Try</code> 트레이트, <code>std/core/src/ops/try_trait.rs</code> 133행). <code>Result</code>를 위한 그 변환이 2182–2192행이다.</p><p>핵심은 2189행 <code>Err(From::from(e))</code> 이 한 줄이다. 2.4에서 <code>impl From&lt;io::Error&gt; for KvError</code>를 쓰면, <code>io::Result&lt;()&gt;</code>를 돌려주는 호출 뒤에 붙인 <code>?</code>가 <code>io::Error</code>를 <code>KvError::Io</code>로 바꿔 주는 것이 이 줄 덕분이다. 2182행의 제약 <code>F: From&lt;E&gt;</code>를 만족하는 구현이 없으면 그 자리에서 컴파일이 되지 않는다 — 2.4의 <code>From</code> 구현이 그 제약을 채운 것이다.</p>"
+      },
+      "file": "std/core/src/result.rs",
+      "lines": "2182-2192",
+      "symbols": [
+        "FromResidual",
+        "from_residual",
+        "Try",
+        "From"
+      ]
+    },
+    {
+      "title": {
+        "ko": "words[2]: index out of bounds 문장이 나오는 함수"
+      },
+      "text": {
+        "ko": "<p>2.1의 <code>words[2]</code>가 내는 <code>index out of bounds: the len is 2 but the index is 2</code>는 271행 그대로다. 265행 <code>#[lang = \"panic_bounds_check\"]</code> — 슬라이스·배열 인덱싱에 컴파일러가 넣는 범위 검사가 이 함수를 부른다. 264행 <code>#[track_caller]</code> 덕에 패닉 위치는 <code>panicking.rs</code>가 아니라 여러분 코드의 그 줄(<code>src/bin/panic_points.rs:16</code>)로 찍힌다.</p><p>같은 자리를 죽지 않게 하는 <code>words.get(2)</code>는 패닉 대신 <code>Option</code>을 돌려준다 — 5주차 2.3의 그 <code>Option</code>이다.</p>"
+      },
+      "file": "std/core/src/panicking.rs",
+      "lines": "262-272",
+      "symbols": [
+        "panic_bounds_check"
+      ]
+    },
+    {
+      "title": {
+        "ko": "짧은 백트레이스는 두 표시 프레임 사이만 찍는다 — 그래서 비어 보인다"
+      },
+      "text": {
+        "ko": "<p>짧은 백트레이스(<code>RUST_BACKTRACE=1</code>)는 프레임을 전부 찍지 않는다. 70행 <code>let mut print = …</code>이 짧은 모드에서는 <code>false</code>로 시작하고, 92행에서 심볼 이름에 <code>__rust_end_short_backtrace</code>가 들어 있는 프레임을 만나야 <code>true</code>가 된다. 96행에서 <code>__rust_begin_short_backtrace</code>를 만나면 다시 멈춘다. 즉 <code>main</code>을 감싼 두 표시 프레임 사이만 남긴다.</p><p>이 이미지에서 프레임이 하나도 없었던 이유: <code>libstd</code>가 동적 라이브러리로 링크되고 그 패키지에서 심볼 표가 빠져, 아래 6번의 <code>__rust_end_short_backtrace</code> 호출 지점의 이름을 읽을 수 없다. 그래서 92행 조건이 한 번도 참이 되지 않는다. <code>RUST_BACKTRACE=full</code>에서는 70행의 <code>print</code>가 처음부터 <code>true</code>라 프레임 23개가 모두 찍힌다.</p>"
+      },
+      "file": "std/std/src/sys/backtrace.rs",
+      "lines": "70-104",
+      "symbols": [
+        "__rust_end_short_backtrace",
+        "__rust_begin_short_backtrace"
+      ]
+    },
+    {
+      "title": {
+        "ko": "패닉 처리기가 __rust_end_short_backtrace로 자기를 감싼다"
+      },
+      "text": {
+        "ko": "<p>패닉이 <code>rust_begin_unwind</code>를 거쳐 도착하는 곳이 <code>begin_panic_handler</code>의 이 부분이다. 687행이 패닉 위치(<code>#[track_caller]</code>로 모아 둔 그 줄)를 가져오고, 689행이 <code>panic_with_hook</code>을 <code>__rust_end_short_backtrace(…)</code>로 감싼다. 이 감싸기가 5번 필터의 \"시작\" 표시다. 787행 <code>panic_with_hook</code>은 825행에서 <code>default_hook</code>(240행)을 부르고, 거기서 <code>thread 'main' panicked at …</code> 문장과 백트레이스를 찍는다.</p><p><code>RUSTFLAGS=\"-C prefer-dynamic=no\"</code> 단계에서 짧은 백트레이스가 제대로 나오는 것은 <code>std</code>가 실행 파일 안에 정적으로 들어와 이 프레임의 이름이 지워지지 않았기 때문이다. 두 표시 함수의 정의는 같은 파일 <code>std/std/src/sys/backtrace.rs</code> 162–188행이다.</p>"
+      },
+      "file": "std/std/src/panicking.rs",
+      "lines": "687-700",
+      "symbols": [
+        "panic_with_hook",
+        "default_hook"
+      ]
+    },
+    {
+      "title": {
+        "ko": "Error 트레이트: 필수 메서드는 없고 source의 기본값은 None"
+      },
+      "text": {
+        "ko": "<p>2.4의 <code>impl std::error::Error for KvError</code>가 구현하는 트레이트는 59행 <code>pub trait Error: Debug + Display</code>이다. 꼭 구현해야 하는 메서드는 없고 두 트레이트를 요구한다 — 오류는 개발자가 볼 수 있게 찍을 수 있어야 하고(<code>Debug</code>), 사용자에게 읽히는 문장을 가져야 한다(<code>Display</code>).</p><p><code>source</code>(111행)의 기본값은 113행 <code>None</code>, 즉 \"더 아래의 원인 없음\"이다. 여러분이 <code>KvError::Io(e) =&gt; Some(e)</code>로 바꾼 것은, 감싼 오류 안에 원인이 더 있다고 알려 주는 것이다. 1100행의 <code>impl Error for &amp;T</code> 덕에 <code>&amp;io::Error</code>를 <code>&amp;(dyn Error + 'static)</code> 자리로 넘길 수 있다.</p>"
+      },
+      "file": "std/core/src/error.rs",
+      "lines": "110-113",
+      "symbols": [
+        "Error",
+        "source"
+      ]
+    },
+    {
+      "title": {
+        "ko": "From: 메서드 하나짜리 트레이트와 그 위에 자동으로 생기는 Into"
+      },
+      "text": {
+        "ko": "<p><code>From</code>은 593행의 메서드 하나로 이루어진 트레이트다: <code>T</code> 하나를 받아 <code>Self</code>를 만든다. 여러분의 <code>impl From&lt;io::Error&gt; for KvError</code>는 이 메서드를 쓴 것이다. 건드리는 다른 파일은 없다 — <code>io::Error</code>를 <code>KvError</code>로 바꾸는 코드는 <code>KvError</code> 쪽에만 둔다.</p><p>768행의 <code>impl&lt;T, U&gt; Into&lt;U&gt; for T where U: From&lt;T&gt;</code>는 모든 <code>From</code>에 대해 <code>Into</code>를 자동으로 만들어 주는 포괄 구현이다. 그래서 <code>From</code>만 쓰면 되고, 3번의 <code>From::from(e)</code>도 이 구현으로 여러분 코드와 연결된다.</p>"
+      },
+      "file": "std/core/src/convert/mod.rs",
+      "lines": "588-594",
+      "symbols": [
+        "From",
+        "from",
+        "Into"
+      ]
+    },
+    {
+      "title": {
+        "ko": "ParseIntError { kind: InvalidDigit }의 원형"
+      },
+      "text": {
+        "ko": "<p>2.1의 패닉 메시지 뒤에 붙은 <code>ParseIntError { kind: InvalidDigit }</code>는 74–76행 구조체의 <code>Debug</code> 출력 그대로다 — 필드는 <code>kind</code> 하나뿐이다. 값의 타입은 93행 <code>IntErrorKind</code> 열거형이고 <code>\"one\"</code>은 107행 <code>InvalidDigit</code>이다.</p><p>필드 <code>kind</code>는 <code>pub(super)</code>, 즉 <code>num</code> 모듈 안에서만 보인다. 바깥에서는 <code>e.kind()</code> 메서드로 읽는다 — 6주차 2.2의 <code>pub</code> 규칙이 표준 라이브러리 안에도 그대로 쓰이고 있다.</p>"
+      },
+      "file": "std/core/src/num/error.rs",
+      "lines": "74-107",
+      "symbols": [
+        "ParseIntError",
+        "IntErrorKind"
+      ]
+    },
+    {
+      "title": {
+        "ko": "fs::read_to_string과 File::create: 표준 라이브러리도 ? 를 쓴다"
+      },
+      "text": {
+        "ko": "<p>2.3의 <code>load</code> 첫 줄 <code>fs::read_to_string(path)?</code>가 부르는 함수다. 385행 <code>File::open(path)?</code> — 표준 라이브러리 안에서도 <code>?</code>를 쓴다: 열기에 실패하면 그 <code>io::Error</code>가 그대로 함수의 <code>io::Result&lt;String&gt;</code>가 된다. 386–388행은 파일 크기를 미리 읽어 버퍼를 한 번에 확보하고(크기를 모르면 건너뛴다), 389행에서 본문을 읽는다.</p><p><code>save</code>의 <code>File::create(path)?</code>(같은 파일 638행)도 같은 꼴이다: 실패하면 <code>io::Error</code>. 여러분의 <code>load</code>/<code>save</code> 뒤에 붙인 <code>?</code>는 이 함수들의 <code>?</code> 위에 얹히고, 2.4의 <code>From</code> 구현이 그 <code>io::Error</code>를 <code>KvError::Io</code>로 바꾼다.</p>"
+      },
+      "symbols": [
+        "read_to_string",
+        "open",
+        "create"
+      ],
+      "file": "std/std/src/fs.rs",
+      "lines": "383-393"
+    },
+    {
+      "title": {
+        "ko": "text.lines(): &str 위에서 돌아가는 줄 반복자 — 실패가 없다"
+      },
+      "text": {
+        "ko": "<p><code>load</code>의 <code>for (i, line) in text.lines().enumerate()</code>이 쓰는 반복자다. <code>str::lines</code>(core/src/str/mod.rs 1313–1314행)는 <code>'\\n'</code>을 포함해 자른 조각에 <code>LinesMap</code>을 씌워 줄 끝의 <code>\\n</code>(과 <code>\\r\\n</code>)을 떼고, 1162행의 <code>Lines</code>는 그 반복자를 그대로 들고 있다. 1166행 <code>type Item = &amp;'a str</code> — 빌린 문자열 조각이다. 파일에서 읽는 일은 이미 <code>read_to_string</code>이 끝냈으므로 여기에는 <code>Result</code>가 없다.</p><p>2.3·2.4에서 <code>load</code>가 형식이 틀린 줄을 <code>KvError::BadLine { line }</code>로 돌려주는 것은 이 반복자가 아니라 그 아래의 <code>split_once('\\t')</code>과 <code>let else</code>다. 표준 라이브러리는 \"줄\"만 주고, 줄의 뜻은 프로그램이 정한다.</p>"
+      },
+      "file": "std/core/src/str/iter.rs",
+      "lines": "1162-1182",
+      "symbols": [
+        "Lines",
+        "lines"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "rust-lab",
+  "site": "Rust Lab",
+  "langs": ["ko"],
+  "logo": "rs",
+  "favicon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7410e'/%3E%3Ctext x='6' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23ffffff'%3Ers%3C/text%3E%3C/svg%3E",
+  "eyebrow": { "ko": "Rust 프로그래밍 · 1~7주 실습 · 브라우저 안의 가상 머신(rustc 1.97.1)" },
+  "headline": { "ko": "브라우저에서 바로 컴파일하고, 표준 라이브러리 소스를 읽는 Rust 실습" },
+  "lead": {
+    "ko": "설치할 것이 없습니다. 장 페이지를 열면 브라우저 안에서 Linux와 Rust 툴체인이 든 가상 머신이 부팅합니다. ▶ 단계로 예제를 실제로 컴파일·실행하고, 그 예제가 거치는 표준 라이브러리(<code>core</code>·<code>alloc</code>·<code>std</code>)의 원본 소스를 줄 번호와 함께 읽습니다."
+  },
+  "heroTerm": {
+    "host": "student@rust-lab",
+    "lines": [
+      { "cmd": "rustc --version", "out": ["rustc 1.97.1 (…)"] },
+      { "cmd": "cargo run --bin s2_drop", "out": ["drop c", "end of block", "drop b", "drop a", "end of main", "drop outer"] }
+    ]
+  },
+  "howto": [
+    {
+      "title": { "ko": "장 고르기" },
+      "text": { "ko": "모든 페이지 맨 위의 장 메뉴나 아래 카드를 누릅니다. 장마다 가상 머신 하나가 떠서 해당 주차의 실습 코드가 든 리눅스를 부팅합니다 (처음에 5~15초)." }
+    },
+    {
+      "title": { "ko": "예제를 고르고 ▶ 누르기" },
+      "text": { "ko": "그 장의 예제는 한 머신을 같이 씁니다. 바꾸면 디렉터리만 옮겨 갑니다. 단계마다 ▶를 누르면 명령이 터미널에 입력됩니다. 에뮬레이터라 컴파일은 수십 초 걸립니다 — 프롬프트가 돌아올 때까지 기다리세요." }
+    },
+    {
+      "title": { "ko": "표준 라이브러리 소스 읽기" },
+      "text": { "ko": "「소스 분석」 구역에서 예제가 부르는 <code>Vec</code>·<code>String</code>·<code>Option</code> 같은 것이 1.97.1 소스의 어느 줄인지 읽습니다. 발췌의 식별자를 누르면 정의·사용 위치가 열리고, <code>파일:줄 ↗</code>을 누르면 원본이 소스 뷰어에서 열립니다." }
+    }
+  ],
+  "tip": {
+    "ko": "가상 머신에는 네트워크가 없어 crates.io의 크레이트(<code>rand</code>, <code>clap</code>, <code>tokio</code> …)는 쓸 수 없습니다. 외부 크레이트가 필요한 실습과 9~15주차는 내 PC의 Docker 환경에서 합니다 — <a href=\"setup.html\">설치 안내</a>."
+  },
+  "machine": {
+    "memoryMb": 512,
+    "vgaMemoryMb": 2,
+    "display": "serial",
+    "kernel": "images/bzImage",
+    "initrd": "images/rootfs.cpio.gz",
+    "cmdline": "console=ttyS0 rdinit=/init loglevel=1",
+    "dirArg": "lab.dir={dir}",
+    "home": "/home/student",
+    "cd": "cd ~/{dir}",
+    "filesystem": {
+      "basefs": "images/9p/fs.json",
+      "baseurl": "images/9p/base/"
+    },
+    "ready": "Lab -- ",
+    "prompt": "student@rust-lab:[^\\n]*\\$ $",
+    "termBar": "student@rust-lab",
+    "bootSeconds": "5–15"
+  },
+  "hint": {
+    "ko": "편집기는 <code>nano</code>(저장 <kbd>Ctrl</kbd>+<kbd>O</kbd>, 종료 <kbd>Ctrl</kbd>+<kbd>X</kbd>)와 <code>vi</code>입니다. 올린 파일은 <code>/mnt/host</code>에 나타나고, 고친 소스나 결과 파일은 <code>cp 파일 /mnt/host/</code> 뒤 이름을 입력하고 <b>받기</b>를 누르면 내 컴퓨터에 저장됩니다. 컴파일러는 처음 실행할 때 내려받고(약 80MB, 브라우저가 캐시), 에뮬레이터 안이라 빌드 한 번에 수십 초가 걸립니다. 새로고침하거나 재부팅하면 처음 상태로 돌아갑니다."
+  },
+  "slowNote": {
+    "ko": "패키지 전체(또는 그 테스트)를 빌드하는 단계라 에뮬레이터 안에서 수십 초에서 1~2분가량 걸립니다. 프롬프트가 다시 나올 때까지 기다리세요."
+  },
+  "theme": {
+    "logoBg": "#b7410e",
+    "logoFg": "#ffffff",
+    "accent": "#b7410e",
+    "accentStrong": "#8f3107",
+    "accentSoft": "#f8e9e1",
+    "accentText": "#ffffff",
+    "mark": "#f5a44a",
+    "markInk": "#2b1600",
+    "dark-accent": "#f0895f",
+    "dark-accentStrong": "#f5a785",
+    "dark-accentSoft": "#33201a",
+    "dark-accentText": "#0d1520"
+  },
+  "source": {
+    "label": { "ko": "표준 라이브러리 소스" },
+    "title": { "ko": "Rust 1.97.1 표준 라이브러리 (core · alloc · std)" }
+  },
+  "hubMachine": false,
+  "playground": {
+    "title": { "ko": "자유 실습" },
+    "lead": {
+      "ko": "편집기로 <code>.rs</code> 파일을 만들어 <code>rustc</code>로 컴파일하거나, Cargo 프로젝트에서 작업합니다. 내 컴퓨터의 파일을 올릴 수도 있습니다."
+    },
+    "groups": [
+      {
+        "title": { "ko": "01 · 도구 확인" },
+        "summary": { "ko": "컴파일러와 Cargo를 확인하고, 파일 하나를 컴파일해 실행합니다." },
+        "steps": [
+          { "cmd": "rustc --version", "note": { "ko": "컴파일러 (처음 실행할 때 내려받습니다. 잠시 기다리세요)" } },
+          { "cmd": "cargo --version", "note": { "ko": "Cargo: 빌드 도구이자 패키지 관리자" } },
+          { "cmd": "rustc hello.rs", "note": { "ko": "hello.rs를 컴파일해 실행 파일 ./hello를 만듭니다" } },
+          { "cmd": "./hello", "note": { "ko": "터미널에 이름을 입력하고 Enter" } }
+        ]
+      },
+      {
+        "title": { "ko": "02 · Cargo 프로젝트" },
+        "summary": { "ko": "프로젝트를 만들고 빌드·실행합니다. 2주차부터의 실습은 모두 이 방식입니다." },
+        "steps": [
+          { "cmd": "cargo new --vcs none my_app", "note": { "ko": "my_app/Cargo.toml과 my_app/src/main.rs가 생깁니다" } },
+          { "cmd": "cd my_app" },
+          { "cmd": "cargo run", "note": { "ko": "빌드한 뒤 실행 (처음에는 수십 초)" } },
+          { "cmd": "nano src/main.rs", "note": { "ko": "코드를 고칩니다. 저장 Ctrl+O, 종료 Ctrl+X" } },
+          { "cmd": "cargo check", "note": { "ko": "오류만 검사: 빌드보다 훨씬 빠릅니다" } },
+          { "cmd": "cd ~" }
+        ]
+      },
+      {
+        "title": { "ko": "03 · 조금 긴 예제" },
+        "summary": { "ko": "grades.rs는 구조체·벡터·반복자·파일 쓰기를 씁니다. 소스는 아래에 있습니다." },
+        "steps": [
+          { "cmd": "rustc grades.rs" },
+          { "cmd": "./grades", "note": { "ko": "표를 출력하고 grades.csv를 씁니다" } },
+          { "cmd": "cat grades.csv", "note": { "ko": "프로그램이 쓴 파일의 내용" } }
+        ]
+      },
+      {
+        "title": { "ko": "04 · 파일 주고받기" },
+        "summary": { "ko": "내 컴퓨터의 .rs 파일을 올려 컴파일하고, 여기서 고친 파일을 다시 받습니다." },
+        "steps": [
+          { "cmd": "ls -l /mnt/host", "note": { "ko": "파일 올리기로 올린 파일이 여기에 나타납니다" } },
+          { "cmd": "cp /mnt/host/*.rs .", "note": { "ko": "홈 디렉터리로 복사한 뒤 rustc 파일.rs" } },
+          { "cmd": "cp hello.rs /mnt/host/", "note": { "ko": "받을 파일을 /mnt/host에 복사한 뒤, 위의 입력란에 이름을 적고 받기" } }
+        ]
+      }
+    ],
+    "callout": {
+      "ko": "rustc·cargo·표준 라이브러리가 들어 있습니다 (링커로 gcc). 네트워크가 없어 crates.io의 크레이트(rand·clap·tokio 등)는 여기서 추가할 수 없습니다 — 그 실습은 자기 PC에서 합니다 (<a href=\"setup.html\">설치 안내</a>)."
+    },
+    "sources": ["hello.rs", "grades.rs"]
+  }
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "cmd": "whoami; pwd",
+    "expect": ["student", "/home/student"]
+  },
+  {
+    "cmd": "rustc -V",
+    "expect": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "timeoutMs": 120000
+  },
+  {
+    "cmd": "rustc --version --verbose",
+    "expect": ["commit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452", "host: i686-unknown-linux-gnu"]
+  },
+  {
+    "cmd": "rustc --print sysroot",
+    "expect": "/mnt/9p/u/usr/lib/rust-1.97"
+  },
+  {
+    "cmd": "cargo -V",
+    "expect": "cargo 1.97.1"
+  },
+  {
+    "cmd": "gcc -dumpmachine; gcc -dumpversion",
+    "expect": ["i686-linux-gnu", "15"]
+  },
+  {
+    "cmd": "uname -m -r",
+    "expect": ["i686", "6.12"]
+  },
+  {
+    "cmd": "ls /home/student",
+    "expect": ["w01", "w07", "hello.rs", "grades.rs"]
+  },
+  {
+    "cmd": "test -d /mnt/9p/u && test -w /mnt/host && echo share-ok",
+    "expect": "share-ok"
+  },
+  {
+    "cmd": "cd /home/student && rustc hello.rs && echo Mina | ./hello",
+    "expect": "Hello, Mina!",
+    "timeoutMs": 300000
+  },
+  {
+    "cmd": "cd /tmp && printf 'fn main() { let mut v = Vec::new(); let _ = v.push_mut(1); println!(\"{:?}\", v); }\\n' > pm.rs && rustc pm.rs && ./pm",
+    "expect": "[1]",
+    "timeoutMs": 300000
+  }
+]

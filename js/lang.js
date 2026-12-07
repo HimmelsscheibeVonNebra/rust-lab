@@ -1,18 +1,24 @@
 "use strict";
 
-// Language switch shared by every page.  Pages carry both languages as
-// <span lang="en">…</span><span lang="ko">…</span>; css/style.css shows the
-// one named by <html data-lang>.  English is the default; the reader's
-// choice is remembered in this browser.  Loaded in <head> (before the body is
-// drawn) so the page never flashes the other language.
+// Language switch shared by every page (lab-kit).  Pages that have two
+// languages carry both as <span lang="en">…</span><span lang="ko">…</span>;
+// css/style.css shows the one named by <html data-lang>.  The reader's choice
+// is remembered in this browser.  Loaded in <head> (before the body is drawn)
+// so the page never flashes the other language.
+//
+//   <html lang="ko" data-lang="ko" data-langs="ko,en" data-lang-key="minix-lab-lang">
+//
+// data-langs lists the site's languages (site.json "langs"); the first is the
+// default.  A site with one language has no switch buttons.
 (function () {
-  const KEY = "python-lab-lang";
   const html = document.documentElement;
+  const KEY = html.dataset.langKey || "lab-kit-lang";
+  const langs = (html.dataset.langs || "ko").split(",").filter(Boolean);
 
   function stored() {
     try {
       const v = localStorage.getItem(KEY);
-      return v === "ko" || v === "en" ? v : null;
+      return langs.includes(v) ? v : null;
     } catch (e) {
       return null;
     }
@@ -29,13 +35,13 @@
     document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
   }
 
-  // Text in the current language, for scripts: lab.lang.t({ en, ko }).
+  // Text in the current language, for scripts: labLang.t({ ko, en }).
   window.labLang = {
-    get: () => html.dataset.lang || "en",
-    t: (texts) => texts[html.dataset.lang] || texts.en,
+    get: () => html.dataset.lang || langs[0] || "ko",
+    t: (texts) => texts[html.dataset.lang] || texts.ko || texts.en,
   };
 
-  apply(stored() || "en");
+  apply(stored() || html.dataset.lang || langs[0] || "ko");
 
   document.addEventListener("DOMContentLoaded", () => {
     apply(html.dataset.lang);
@@ -52,8 +58,8 @@
   });
 })();
 
-// The chapter menu in the top bar (<details class="toc">): close it on a
-// click outside, on Escape, and after choosing a chapter on the same page.
+// The dropdowns in the top bar (<details class="toc">): close on a click
+// outside, on Escape, and after choosing an entry on the same page.
 (function () {
   document.addEventListener("click", (ev) => {
     document.querySelectorAll("details.toc[open]").forEach((d) => {

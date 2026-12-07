@@ -1,0 +1,70 @@
+{
+  "class": "w05",
+  "title": { "ko": "5주차 소스 분석 — Option, Debug, Vec, String" },
+  "intro": { "ko": "<p>5주차 실습은 구조체(<code>Entry</code>, <code>Store</code>), <code>impl</code> 블록, <code>Option</code>, 열거형과 <code>match</code>이다. 이 중 표준 라이브러리 소스에서 직접 읽을 수 있는 것은 넷이다. (1) <code>Option</code>은 변형 두 개짜리 열거형이고 <code>unwrap</code>·<code>unwrap_or</code>는 그 위의 <code>match</code> 몇 줄이다. (2) <code>#[derive(Debug)]</code>의 출력은 <code>Debug</code> 포맷터가 만들고, <code>{:#?}</code>의 차이는 플래그 하나다. (3) <code>Vec::push</code>와 <code>len</code>. (4) <code>String</code>이 <code>str</code>과 같은지 어떻게 비교하고 <code>{}</code>로 어떻게 찍히는가.</p><p>구조체 필드, <code>impl</code> 블록, <code>self</code>·<code>&amp;self</code>·<code>&amp;mut self</code>, 그리고 <code>match</code>가 경우를 빠짐없이 봤는지 검사하는 것(<code>errors/e0004_match.rs</code>의 E0004)은 컴파일러가 만드는 규칙이라 표준 라이브러리 소스에는 없다.</p>" },
+  "reading": [
+    {
+      "title": { "ko": "Option은 변형 두 개짜리 열거형이다: None, Some(T)" },
+      "text": { "ko": "<p>실습 <a href=\"#ex=s3_get_del\">2.3</a>의 <code>get</code>이 돌려주는 값의 타입은 597행의 열거형이다. 변형은 둘이다: 601행 <code>None</code>(값 없음), 605행 <code>Some(T)</code>(값 있음). 2.4에서 만드는 <code>Command</code> 열거형과 같은 모양이고, 변형마다 값을 하나 더 들 수 있다는 점까지 같다.</p><p>599행·603행의 <code>#[lang = \"None\"]</code>, <code>#[lang = \"Some\"]</code>은 컴파일러가 이 변형을 특별히 알아보는 표시다. 2.3의 <code>if let Some(value) = store.get(\"lang\")</code>이 대조하는 이름이 바로 이것이다.</p>" },
+      "file": "std/core/src/option.rs",
+      "lines": "597-606",
+      "symbols": ["Option"]
+    },
+    {
+      "title": { "ko": "unwrap: match 하나가 전부 — None이면 unwrap_failed" },
+      "text": { "ko": "<p><code>unwrap</code>의 본문은 다섯 줄이다. 1012행 <code>Some(val) =&gt; val</code>은 값을 꺼내 돌려주고, 1013행 <code>None =&gt; unwrap_failed()</code>은 2247행의 함수로 가서 2248행 <code>panic(\"called `Option::unwrap()` on a `None` value\")</code>을 부른다. 7주차 2.1에서 보게 될 그 문장이 여기서 나온다.</p><p>즉 <code>unwrap</code>은 \"없으면 죽인다\"를 선택한 편의 메서드일 뿐 언어의 특별한 기능이 아니다. 2.3에서 <code>None</code>일 때 다른 일을 하도록 여러분이 쓴 <code>match</code>와 뼈대가 같다.</p>" },
+      "file": "std/core/src/option.rs",
+      "lines": "1010-1015",
+      "symbols": ["unwrap", "unwrap_failed"]
+    },
+    {
+      "title": { "ko": "unwrap_or: None이면 넘겨받은 기본값" },
+      "text": { "ko": "<p>2.3의 마지막 줄 <code>store.get(\"lang\").unwrap_or(\"unknown\")</code>이 쓰는 메서드다. 1039–1042행의 <code>match</code> 하나: <code>Some(x)</code>면 그 값, <code>None</code>이면 1041행에서 인자로 받은 <code>default</code>를 돌려준다. 패닉이 없다 — 값이 없다는 사실을 \"다른 값으로 바꿔\" 처리한 것이다.</p><p>1037행 <code>T: [const] Destruct</code>는 이 함수가 <code>const fn</code>이라서 붙은 제약이다: <code>match</code>로 흘러간 쪽의 값을 이 함수 안에서 버릴 수 있어야 한다는 뜻이다.</p>" },
+      "file": "std/core/src/option.rs",
+      "lines": "1035-1043",
+      "symbols": ["unwrap_or"]
+    },
+    {
+      "title": { "ko": "#[derive(Debug)]가 부르는 것: debug_struct(이름).field(…).finish()" },
+      "text": { "ko": "<p>2.1의 <code>#[derive(Debug)]</code>는 <code>Entry</code>를 위한 <code>impl Debug for Entry</code>를 컴파일러가 대신 만들어 주는 것이다. 그 본문은 2448행 <code>debug_struct</code>로 구조체 이름을 등록하고, 필드마다 <code>.field(…)</code>를 부르고, 마지막에 <code>.finish()</code>를 부른다. <code>{:?}</code>로 찍힌 <code>Entry { key: …, value: … }</code> 모양은 여러분의 코드가 아니라 이 포맷터가 정한다.</p><p>트레이트 자체는 같은 파일 1053행 <code>pub trait Debug</code>이고, 구현할 메서드는 <code>fmt(&amp;self, f: &amp;mut Formatter)</code> 하나다.</p>" },
+      "file": "std/core/src/fmt/mod.rs",
+      "lines": "2448-2450",
+      "symbols": ["debug_struct", "Debug"]
+    },
+    {
+      "title": { "ko": "{:#?}가 여러 줄로 찍히는 이유: alternate() 플래그 하나" },
+      "text": { "ko": "<p>2.1에서 <code>{:?}</code>와 <code>{:#?}</code>의 출력이 다른 이유는 253–254행 <code>is_pretty</code> 한 곳에 있다. 포맷 문자열의 <code>#</code>는 <code>Formatter</code>의 <code>alternate()</code> 플래그(fmt/mod.rs 2372행)를 켠다. 247행은 닫는 중괄호 앞에 공백을 넣을지(<code> }</code>) 바로 붙일지(<code>}</code>)를 이 플래그로 고른다. 필드를 찍는 쪽에서도 같은 플래그로 줄 바꿈과 들여쓰기를 넣는다.</p><p>값이 달라진 것이 아니라 이 플래그 하나가 달라진 것이다. 여러분이 <code>impl fmt::Display</code>를 직접 쓰는 7주차 2.4에서도 <code>f.alternate()</code>를 읽어 같은 짓을 할 수 있다.</p>" },
+      "file": "std/core/src/fmt/builders.rs",
+      "lines": "244-255",
+      "symbols": ["finish", "alternate"]
+    },
+    {
+      "title": { "ko": "Vec::push와 len: 저장소의 속" },
+      "text": { "ko": "<p>2.2의 <code>set</code>은 새 <code>Entry</code>를 <code>Vec</code>에 넣는다. <code>push</code>는 1004행에서 <code>push_mut</code>에 그대로 넘기고, 자리를 늘리고 값을 쓰는 일은 <code>push_mut</code> 쪽이 한다. 길이는 <code>len</code>(같은 파일 3053행)이 <code>self.len</code> 필드 하나를 돌려주므로, 2.2의 <code>store.len()</code>도 결국 이 필드를 읽는 셈이다.</p><p>같은 키로 두 번 <code>set</code>했을 때 항목 수가 늘지 않고 덮어써지는 것은 <code>Vec</code>의 기능이 아니라 여러분의 <code>set</code>이 먼저 찾아 보기 때문이다 — 6주차에 <code>HashMap</code>으로 바꾸면 그 찾기가 메서드 하나로 줄어든다.</p>" },
+      "file": "std/alloc/src/vec/mod.rs",
+      "lines": "1003-1005",
+      "symbols": ["push", "push_mut", "len"]
+    },
+    {
+      "title": { "ko": "String == \"quit\": impl_eq! 매크로가 비교를 만든다" },
+      "text": { "ko": "<p>2.4의 입력 조각은 <code>&amp;str</code>이고 저장된 값은 <code>String</code>이다. 타입이 다른 둘을 <code>==</code>로 비교할 수 있는 것은 2702–2703행의 <code>impl_eq!</code> 호출 덕분이다(<code>String</code> 대 <code>str</code>, <code>String</code> 대 <code>&amp;str</code>). 매크로 본문(2674–2700행)은 두 방향의 <code>PartialEq</code>를 만들고, 2680행에서 둘 다 <code>&amp;self[..]</code>, <code>&amp;other[..]</code>로 슬라이스를 내려 글자 내용을 비교한다.</p><p>문자열 비교의 나열을 열거형 <code>Command</code>의 <code>match</code>로 바꾸면 이 비교는 입력을 분석하는 함수 한 곳에만 남는다 — 그래서 나중에 명령을 더할 때 고칠 자리가 하나다.</p>" },
+      "file": "std/alloc/src/string.rs",
+      "lines": "2674-2703",
+      "symbols": ["PartialEq", "String"]
+    },
+    {
+      "title": { "ko": "String의 Display: 하는 일은 str에게 넘기기" },
+      "text": { "ko": "<p><code>println!(\"{}\", value)</code>에서 <code>String</code>이 찍히는 까닭은 2722행 <code>impl fmt::Display for String</code>이다. 본문 2725행은 <code>&amp;**self</code>, 즉 가리키는 <code>str</code> 슬라이스의 <code>Display</code>에 일을 넘긴다(같은 트레이트의 <code>impl Display for str</code>, fmt/mod.rs 2965행). <code>String</code>은 힙에 든 버퍼일 뿐 글자를 그리는 법은 <code>str</code>과 같다.</p><p>7주차 2.4의 <code>impl fmt::Display for KvError</code>가 하는 일도 이 트레이트의 <code>fmt</code> 하나를 여러분이 직접 쓰는 것이다.</p>" },
+      "file": "std/alloc/src/string.rs",
+      "lines": "2722-2727",
+      "symbols": ["Display", "String"]
+    },
+    {
+      "title": { "ko": "to_string(): Display를 가진 무엇이나 String이 된다" },
+      "text": { "ko": "<p><code>&amp;str</code> 조각을 <code>String</code>으로 만드는 <code>to_string()</code>은 2904행 <code>impl&lt;T: fmt::Display + ?Sized&gt; ToString for T</code>이다. 제약이 <code>Display</code> 하나다 — <code>{}</code>로 찍을 수 있는 타입은 그 출력을 그대로 <code>String</code>으로 돌려받는다. 그래서 <code>&amp;str</code>뿐 아니라 숫자에도 <code>to_string()</code>을 쓸 수 있다.</p><p>바꿔 말하면 여러분의 <code>Entry</code>에 <code>to_string()</code>이 없는 이유는 <code>Display</code>를 구현하지 않았기 때문이다(<code>Debug</code>만 있다).</p>" },
+      "file": "std/alloc/src/string.rs",
+      "lines": "2904-2909",
+      "symbols": ["ToString", "to_string"]
+    }
+  ]
+}
