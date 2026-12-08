@@ -510,7 +510,7 @@
   </section>
     <section class="analysis" id="analysis-w07">
       <h2>7주차 소스 분석 — Result, ?, 패닉과 백트레이스, Error, 파일 입출력</h2>
-      <div class="analysis-intro"><p>7주차는 <code>panic!</code>하던 자리를 <code>Result</code>로 바꾸고 <code>?</code>로 오류를 위로 넘기며, 파일 입출력과 <code>KvError</code>를 더한다. 소스에서 읽을 것은 셋이다. (1) <code>Result</code>·<code>expect</code>·<code>?</code> — <code>?</code>가 오류를 <code>From</code>으로 바꾸는 한 줄. (2) 패닉의 두 얼굴: 범위 밖 인덱스의 문장이 나오는 함수와, 2.1의 짧은 백트레이스가 비어 보이는 까닭. (3) <code>Error</code> 트레이트의 <code>source</code>와 <code>fs::read_to_string</code>·<code>fs::write</code> — 표준 라이브러리 안에서도 <code>?</code>를 쓴다.</p><p>2.1의 <code>RUST_BACKTRACE=1</code> 단계에서 프레임이 하나도 찍히지 않는 것은 이 이미지의 <code>libstd</code>가 동적 라이브러리로 링크되고 배포판 패키지가 심볼 표를 떼어 냈기 때문이다(아래 5·6번). <code>RUST_BACKTRACE=full</code> 단계로 전체를 볼 수 있다.</p></div>
+      <div class="analysis-intro"><p>7주차는 <code>panic!</code>하던 자리를 <code>Result</code>로 바꾸고 <code>?</code>로 오류를 위로 넘기며, 파일 입출력과 <code>KvError</code>를 더한다. 소스에서 읽을 것은 셋이다. (1) <code>Result</code>·<code>expect</code>·<code>?</code> — <code>?</code>가 오류를 <code>From</code>으로 바꾸는 한 줄. (2) 패닉의 두 얼굴: 범위 밖 인덱스의 문장이 나오는 함수와, 2.1의 짧은 백트레이스가 비어 보이는 까닭. (3) <code>Error</code> 트레이트의 <code>source</code>와 <code>fs::read_to_string</code>·<code>File::create</code> — 표준 라이브러리 안에서도 <code>?</code>를 쓴다.</p><p>2.1의 <code>RUST_BACKTRACE=1</code> 단계에서 프레임이 하나도 찍히지 않는 것은 이 이미지의 <code>libstd</code>가 동적 라이브러리로 링크되고 배포판 패키지가 심볼 표를 떼어 냈기 때문이다(아래 5·6번). <code>RUST_BACKTRACE=full</code> 단계로 전체를 볼 수 있다.</p></div>
       <article class="read">
         <div class="read-head">
           <span class="read-n">1</span>
@@ -539,7 +539,7 @@
           <span class="read-n">2</span>
           <h3>expect와 unwrap: Err면 unwrap_failed 한 줄로 패닉</h3>
           <a class="read-where" href="#src=std/core/src/result.rs:1179" title="소스 뷰어에서 열기"><code>std/core/src/result.rs</code> 1179–1187 ↗</a>
-          <span class="read-syms"><a href="#sym=expect"><code>expect</code></a><a href="#sym=unwrap"><code>unwrap</code></a><a href="#sym=unwrap_failed"><code>unwrap_failed</code></a></span>
+          <span class="read-syms"><a href="#sym=expect"><code>expect</code></a><a href="#sym=unwrap_failed"><code>unwrap_failed</code></a></span>
         </div>
         <div class="read-text"><p>2.1의 <code>"one".parse().expect("not a number")</code>는 1179행 <code>expect</code>로 온다. 1185행 <code>Err(e) =&gt; unwrap_failed(msg, &amp;e)</code>, 그 함수의 본문은 1866–1868행 <code>panic!("{msg}: {error:?}")</code> 한 줄이다. 게스트에서 본 <code>not a number: ParseIntError { kind: InvalidDigit }</code>는 여러분이 준 메시지와 오류값의 <code>Debug</code> 출력을 콜론으로 이은 문장이다.</p><p>메시지 없는 <code>unwrap</code>은 1227행이고, 1233행에서 <code>"called `Result::unwrap()` on an `Err` value"</code>를 넘긴다. 1181행의 제약 <code>E: fmt::Debug</code>가 필요한 이유가 바로 <code>{error:?}</code>이다 — 오류를 찍을 수 있어야 패닉 메시지를 만들 수 있다.</p></div>
         <details class="read-excerpt" open>
@@ -560,9 +560,9 @@
           <span class="read-n">3</span>
           <h3>? 의 정체: FromResidual — Err(From::from(e))</h3>
           <a class="read-where" href="#src=std/core/src/result.rs:2182" title="소스 뷰어에서 열기"><code>std/core/src/result.rs</code> 2182–2192 ↗</a>
-          <span class="read-syms"><a href="#sym=FromResidual"><code>FromResidual</code></a><a href="#sym=from_residual"><code>from_residual</code></a><a href="#sym=Try"><code>Try</code></a><a href="#sym=From"><code>From</code></a></span>
+          <span class="read-syms"><a href="#sym=FromResidual"><code>FromResidual</code></a><a href="#sym=from_residual"><code>from_residual</code></a><a href="#sym=From"><code>From</code></a></span>
         </div>
-        <div class="read-text"><p><code>?</code>는 <code>match</code>의 줄임이다. <code>Expr?</code>는 <code>Expr::branch()</code>가 실패(<code>Break</code>)를 돌려주면 <code>return FromResidual::from_residual(…)</code>로 풀린다(<code>Try</code> 트레이트, <code>std/core/src/ops/try_trait.rs</code> 133행). <code>Result</code>를 위한 그 변환이 2182–2192행이다.</p><p>핵심은 2189행 <code>Err(From::from(e))</code> 이 한 줄이다. 2.4에서 <code>impl From&lt;io::Error&gt; for KvError</code>를 쓰면, <code>io::Result&lt;()&gt;</code>를 돌려주는 호출 뒤에 붙인 <code>?</code>가 <code>io::Error</code>를 <code>KvError::Io</code>로 바꿔 주는 것이 이 줄 덕분이다. 2182행의 제약 <code>F: From&lt;E&gt;</code>를 만족하는 구현이 없으면 그 자리에서 컴파일이 되지 않는다 — 2.4의 <code>From</code> 구현이 그 제약을 채운 것이다.</p></div>
+        <div class="read-text"><p><code>?</code>는 <code>match</code>의 줄임이다. <code>Expr?</code>는 <code>Try::branch(Expr)</code>가 실패(<code>Break</code>)를 돌려주면 <code>return FromResidual::from_residual(…)</code>로 풀린다(<code>Try</code> 트레이트, <code>std/core/src/ops/try_trait.rs</code> 133행). <code>Result</code>를 위한 그 변환이 2182–2192행이다.</p><p>핵심은 2189행 <code>Err(From::from(e))</code> 이 한 줄이다. 2.4에서 <code>impl From&lt;io::Error&gt; for KvError</code>를 쓰면, <code>io::Result&lt;()&gt;</code>를 돌려주는 호출 뒤에 붙인 <code>?</code>가 <code>io::Error</code>를 <code>KvError::Io</code>로 바꿔 주는 것이 이 줄 덕분이다. 2182행의 제약 <code>F: From&lt;E&gt;</code>를 만족하는 구현이 없으면 그 자리에서 컴파일이 되지 않는다 — 2.4의 <code>From</code> 구현이 그 제약을 채운 것이다.</p></div>
         <details class="read-excerpt" open>
           <summary>원본 발췌 2182–2192 · 11줄</summary>
           <pre class="code excerpt" data-src="std/core/src/result.rs" data-from="2182" data-to="2192"><code><span class="ln" data-n="2182">impl&lt;T, E, F: [const] From&lt;E&gt;&gt; const ops::FromResidual&lt;Result&lt;convert::Infallible, E&gt;&gt;</span>
@@ -652,13 +652,13 @@
         <div class="read-head">
           <span class="read-n">6</span>
           <h3>패닉 처리기가 __rust_end_short_backtrace로 자기를 감싼다</h3>
-          <a class="read-where" href="#src=std/std/src/panicking.rs:687" title="소스 뷰어에서 열기"><code>std/std/src/panicking.rs</code> 687–700 ↗</a>
-          <span class="read-syms"><a href="#sym=panic_with_hook"><code>panic_with_hook</code></a><a href="#sym=default_hook"><code>default_hook</code></a></span>
+          <a class="read-where" href="#src=std/std/src/panicking.rs:687" title="소스 뷰어에서 열기"><code>std/std/src/panicking.rs</code> 687–706 ↗</a>
+          <span class="read-syms"><a href="#sym=panic_with_hook"><code>panic_with_hook</code></a><a href="#sym=__rust_end_short_backtrace"><code>__rust_end_short_backtrace</code></a></span>
         </div>
-        <div class="read-text"><p>패닉이 <code>rust_begin_unwind</code>를 거쳐 도착하는 곳이 <code>begin_panic_handler</code>의 이 부분이다. 687행이 패닉 위치(<code>#[track_caller]</code>로 모아 둔 그 줄)를 가져오고, 689행이 <code>panic_with_hook</code>을 <code>__rust_end_short_backtrace(…)</code>로 감싼다. 이 감싸기가 5번 필터의 "시작" 표시다. 787행 <code>panic_with_hook</code>은 825행에서 <code>default_hook</code>(240행)을 부르고, 거기서 <code>thread 'main' panicked at …</code> 문장과 백트레이스를 찍는다.</p><p><code>RUSTFLAGS="-C prefer-dynamic=no"</code> 단계에서 짧은 백트레이스가 제대로 나오는 것은 <code>std</code>가 실행 파일 안에 정적으로 들어와 이 프레임의 이름이 지워지지 않았기 때문이다. 두 표시 함수의 정의는 같은 파일 <code>std/std/src/sys/backtrace.rs</code> 162–188행이다.</p></div>
+        <div class="read-text"><p>패닉이 <code>panic_fmt</code>(<code>panic_impl</code>)를 거쳐 도착하는 곳이 622행 <code>panic_handler</code>의 이 부분이다. 687행이 패닉 위치(<code>#[track_caller]</code>로 모아 둔 그 줄)를 가져오고, 689행이 <code>panic_with_hook</code>을 <code>__rust_end_short_backtrace(…)</code>로 감싼다. 이 감싸기가 5번 필터의 "시작" 표시다. 787행 <code>panic_with_hook</code>은 825행에서 <code>default_hook</code>(240행)을 부르고, 거기서 <code>thread '{name}' ({tid}) panicked at …</code> 문장과 백트레이스를 찍는다.</p><p><code>RUSTFLAGS="-C prefer-dynamic=no"</code> 단계에서 짧은 백트레이스가 제대로 나오는 것은 <code>std</code>가 실행 파일 안에 정적으로 들어와 이 프레임의 이름이 지워지지 않았기 때문이다. 두 표시 함수의 정의는 <code>std/std/src/sys/backtrace.rs</code> 162–188행이다.</p></div>
         <details class="read-excerpt" open>
-          <summary>원본 발췌 687–700 · 14줄</summary>
-          <pre class="code excerpt" data-src="std/std/src/panicking.rs" data-from="687" data-to="700"><code><span class="ln" data-n="687">    let loc = info.location().unwrap(); // The current implementation always returns Some</span>
+          <summary>원본 발췌 687–706 · 20줄</summary>
+          <pre class="code excerpt" data-src="std/std/src/panicking.rs" data-from="687" data-to="706"><code><span class="ln" data-n="687">    let loc = info.location().unwrap(); // The current implementation always returns Some</span>
 <span class="ln" data-n="688">    let msg = info.message();</span>
 <span class="ln" data-n="689">    crate::sys::backtrace::__rust_end_short_backtrace(move || {</span>
 <span class="ln" data-n="690">        if let Some(s) = msg.as_str() {</span>
@@ -671,7 +671,13 @@
 <span class="ln" data-n="697">        } else {</span>
 <span class="ln" data-n="698">            panic_with_hook(</span>
 <span class="ln" data-n="699">                &amp;mut FormatStringPayload { inner: &amp;msg, string: None },</span>
-<span class="ln" data-n="700">                loc,</span></code></pre>
+<span class="ln" data-n="700">                loc,</span>
+<span class="ln" data-n="701">                info.can_unwind(),</span>
+<span class="ln" data-n="702">                info.force_no_backtrace(),</span>
+<span class="ln" data-n="703">            );</span>
+<span class="ln" data-n="704">        }</span>
+<span class="ln" data-n="705">    })</span>
+<span class="ln" data-n="706">}</span></code></pre>
         </details>
       </article>
       <article class="read">
@@ -681,7 +687,7 @@
           <a class="read-where" href="#src=std/core/src/error.rs:110" title="소스 뷰어에서 열기"><code>std/core/src/error.rs</code> 110–113 ↗</a>
           <span class="read-syms"><a href="#sym=Error"><code>Error</code></a><a href="#sym=source"><code>source</code></a></span>
         </div>
-        <div class="read-text"><p>2.4의 <code>impl std::error::Error for KvError</code>가 구현하는 트레이트는 59행 <code>pub trait Error: Debug + Display</code>이다. 꼭 구현해야 하는 메서드는 없고 두 트레이트를 요구한다 — 오류는 개발자가 볼 수 있게 찍을 수 있어야 하고(<code>Debug</code>), 사용자에게 읽히는 문장을 가져야 한다(<code>Display</code>).</p><p><code>source</code>(111행)의 기본값은 113행 <code>None</code>, 즉 "더 아래의 원인 없음"이다. 여러분이 <code>KvError::Io(e) =&gt; Some(e)</code>로 바꾼 것은, 감싼 오류 안에 원인이 더 있다고 알려 주는 것이다. 1100행의 <code>impl Error for &amp;T</code> 덕에 <code>&amp;io::Error</code>를 <code>&amp;(dyn Error + 'static)</code> 자리로 넘길 수 있다.</p></div>
+        <div class="read-text"><p>2.4의 <code>impl std::error::Error for KvError</code>가 구현하는 트레이트는 59행 <code>pub trait Error: Debug + Display</code>이다. 꼭 구현해야 하는 메서드는 없고 두 트레이트를 요구한다 — 오류는 개발자가 볼 수 있게 찍을 수 있어야 하고(<code>Debug</code>), 사용자에게 읽히는 문장을 가져야 한다(<code>Display</code>).</p><p><code>source</code>(111행)의 기본값은 112행 <code>None</code>, 즉 "더 아래의 원인 없음"이다. 여러분이 <code>KvError::Io(e) =&gt; Some(e)</code>로 바꾼 것은, 감싼 오류 안에 원인이 더 있다고 알려 주는 것이다. <code>io::Error</code> 자신이 <code>Error</code>를 구현하므로(<code>std/std/src/io/error.rs</code> 738행) <code>&amp;io::Error</code>를 <code>&amp;(dyn Error + 'static)</code> 자리로 넘길 수 있다.</p></div>
         <details class="read-excerpt" open>
           <summary>원본 발췌 110–113 · 4줄</summary>
           <pre class="code excerpt" data-src="std/core/src/error.rs" data-from="110" data-to="113"><code><span class="ln" data-n="110">    #[stable(feature = &quot;error_source&quot;, since = &quot;1.30.0&quot;)]</span>
@@ -695,9 +701,9 @@
           <span class="read-n">8</span>
           <h3>From: 메서드 하나짜리 트레이트와 그 위에 자동으로 생기는 Into</h3>
           <a class="read-where" href="#src=std/core/src/convert/mod.rs:588" title="소스 뷰어에서 열기"><code>std/core/src/convert/mod.rs</code> 588–594 ↗</a>
-          <span class="read-syms"><a href="#sym=From"><code>From</code></a><a href="#sym=from"><code>from</code></a><a href="#sym=Into"><code>Into</code></a></span>
+          <span class="read-syms"><a href="#sym=From"><code>From</code></a><a href="#sym=from"><code>from</code></a></span>
         </div>
-        <div class="read-text"><p><code>From</code>은 593행의 메서드 하나로 이루어진 트레이트다: <code>T</code> 하나를 받아 <code>Self</code>를 만든다. 여러분의 <code>impl From&lt;io::Error&gt; for KvError</code>는 이 메서드를 쓴 것이다. 건드리는 다른 파일은 없다 — <code>io::Error</code>를 <code>KvError</code>로 바꾸는 코드는 <code>KvError</code> 쪽에만 둔다.</p><p>768행의 <code>impl&lt;T, U&gt; Into&lt;U&gt; for T where U: From&lt;T&gt;</code>는 모든 <code>From</code>에 대해 <code>Into</code>를 자동으로 만들어 주는 포괄 구현이다. 그래서 <code>From</code>만 쓰면 되고, 3번의 <code>From::from(e)</code>도 이 구현으로 여러분 코드와 연결된다.</p></div>
+        <div class="read-text"><p><code>From</code>은 593행의 메서드 하나로 이루어진 트레이트다: <code>T</code> 하나를 받아 <code>Self</code>를 만든다. 여러분의 <code>impl From&lt;io::Error&gt; for KvError</code>는 이 메서드를 쓴 것이다. 건드리는 다른 파일은 없다 — <code>io::Error</code>를 <code>KvError</code>로 바꾸는 코드는 <code>KvError</code> 쪽에만 둔다.</p><p>768행의 <code>impl&lt;T, U&gt; Into&lt;U&gt; for T where U: From&lt;T&gt;</code>는 모든 <code>From</code>에 대해 <code>Into</code>를 자동으로 만들어 주는 포괄 구현이다. 그래서 <code>From</code>만 쓰면 되고, 3번의 <code>From::from(e)</code>도 그 <code>From</code> 구현으로 여러분 코드와 연결된다.</p></div>
         <details class="read-excerpt" open>
           <summary>원본 발췌 588–594 · 7줄</summary>
           <pre class="code excerpt" data-src="std/core/src/convert/mod.rs" data-from="588" data-to="594"><code><span class="ln" data-n="588">pub const trait From&lt;T&gt;: Sized {</span>
@@ -713,13 +719,15 @@
         <div class="read-head">
           <span class="read-n">9</span>
           <h3>ParseIntError { kind: InvalidDigit }의 원형</h3>
-          <a class="read-where" href="#src=std/core/src/num/error.rs:74" title="소스 뷰어에서 열기"><code>std/core/src/num/error.rs</code> 74–107 ↗</a>
+          <a class="read-where" href="#src=std/core/src/num/error.rs:72" title="소스 뷰어에서 열기"><code>std/core/src/num/error.rs</code> 72–129 ↗</a>
           <span class="read-syms"><a href="#sym=ParseIntError"><code>ParseIntError</code></a><a href="#sym=IntErrorKind"><code>IntErrorKind</code></a></span>
         </div>
         <div class="read-text"><p>2.1의 패닉 메시지 뒤에 붙은 <code>ParseIntError { kind: InvalidDigit }</code>는 74–76행 구조체의 <code>Debug</code> 출력 그대로다 — 필드는 <code>kind</code> 하나뿐이다. 값의 타입은 93행 <code>IntErrorKind</code> 열거형이고 <code>"one"</code>은 107행 <code>InvalidDigit</code>이다.</p><p>필드 <code>kind</code>는 <code>pub(super)</code>, 즉 <code>num</code> 모듈 안에서만 보인다. 바깥에서는 <code>e.kind()</code> 메서드로 읽는다 — 6주차 2.2의 <code>pub</code> 규칙이 표준 라이브러리 안에도 그대로 쓰이고 있다.</p></div>
         <details class="read-excerpt" open>
-          <summary>원본 발췌 74–107 · 34줄</summary>
-          <pre class="code excerpt" data-src="std/core/src/num/error.rs" data-from="74" data-to="107"><code><span class="ln" data-n="74">pub struct ParseIntError {</span>
+          <summary>원본 발췌 72–129 · 58줄</summary>
+          <pre class="code excerpt" data-src="std/core/src/num/error.rs" data-from="72" data-to="129"><code><span class="ln" data-n="72">#[derive(Debug, Clone, PartialEq, Eq)]</span>
+<span class="ln" data-n="73">#[stable(feature = &quot;rust1&quot;, since = &quot;1.0.0&quot;)]</span>
+<span class="ln" data-n="74">pub struct ParseIntError {</span>
 <span class="ln" data-n="75">    pub(super) kind: IntErrorKind,</span>
 <span class="ln" data-n="76">}</span>
 <span class="ln" data-n="77"> </span>
@@ -752,7 +760,29 @@
 <span class="ln" data-n="104">    /// This variant is also constructed when a `+` or `-` is misplaced within a string</span>
 <span class="ln" data-n="105">    /// either on its own or in the middle of a number.</span>
 <span class="ln" data-n="106">    #[stable(feature = &quot;int_error_matching&quot;, since = &quot;1.55.0&quot;)]</span>
-<span class="ln" data-n="107">    InvalidDigit,</span></code></pre>
+<span class="ln" data-n="107">    InvalidDigit,</span>
+<span class="ln" data-n="108">    /// Integer is too large to store in target integer type.</span>
+<span class="ln" data-n="109">    #[stable(feature = &quot;int_error_matching&quot;, since = &quot;1.55.0&quot;)]</span>
+<span class="ln" data-n="110">    PosOverflow,</span>
+<span class="ln" data-n="111">    /// Integer is too small to store in target integer type.</span>
+<span class="ln" data-n="112">    #[stable(feature = &quot;int_error_matching&quot;, since = &quot;1.55.0&quot;)]</span>
+<span class="ln" data-n="113">    NegOverflow,</span>
+<span class="ln" data-n="114">    /// Value was Zero</span>
+<span class="ln" data-n="115">    ///</span>
+<span class="ln" data-n="116">    /// This variant will be emitted when the parsing string or the converting integer</span>
+<span class="ln" data-n="117">    /// has a value of zero, which would be illegal for non-zero types.</span>
+<span class="ln" data-n="118">    #[stable(feature = &quot;int_error_matching&quot;, since = &quot;1.55.0&quot;)]</span>
+<span class="ln" data-n="119">    Zero,</span>
+<span class="ln" data-n="120">    /// Value is not a power of two.</span>
+<span class="ln" data-n="121">    ///</span>
+<span class="ln" data-n="122">    /// This variant will be emitted when converting an integer that is not a power of</span>
+<span class="ln" data-n="123">    /// two. This is required in some cases such as constructing an [`Alignment`].</span>
+<span class="ln" data-n="124">    ///</span>
+<span class="ln" data-n="125">    /// [`Alignment`]: core::mem::Alignment &quot;mem::Alignment&quot;</span>
+<span class="ln" data-n="126">    #[unstable(feature = &quot;try_from_int_error_kind&quot;, issue = &quot;153978&quot;)]</span>
+<span class="ln" data-n="127">    // Also, #[unstable(feature = &quot;ptr_alignment_type&quot;, issue = &quot;102070&quot;)]</span>
+<span class="ln" data-n="128">    NotAPowerOfTwo,</span>
+<span class="ln" data-n="129">}</span></code></pre>
         </details>
       </article>
       <article class="read">
@@ -760,7 +790,7 @@
           <span class="read-n">10</span>
           <h3>fs::read_to_string과 File::create: 표준 라이브러리도 ? 를 쓴다</h3>
           <a class="read-where" href="#src=std/std/src/fs.rs:383" title="소스 뷰어에서 열기"><code>std/std/src/fs.rs</code> 383–393 ↗</a>
-          <span class="read-syms"><a href="#sym=read_to_string"><code>read_to_string</code></a><a href="#sym=open"><code>open</code></a><a href="#sym=create"><code>create</code></a></span>
+          <span class="read-syms"><a href="#sym=read_to_string"><code>read_to_string</code></a><a href="#sym=open"><code>open</code></a></span>
         </div>
         <div class="read-text"><p>2.3의 <code>load</code> 첫 줄 <code>fs::read_to_string(path)?</code>가 부르는 함수다. 385행 <code>File::open(path)?</code> — 표준 라이브러리 안에서도 <code>?</code>를 쓴다: 열기에 실패하면 그 <code>io::Error</code>가 그대로 함수의 <code>io::Result&lt;String&gt;</code>가 된다. 386–388행은 파일 크기를 미리 읽어 버퍼를 한 번에 확보하고(크기를 모르면 건너뛴다), 389행에서 본문을 읽는다.</p><p><code>save</code>의 <code>File::create(path)?</code>(같은 파일 638행)도 같은 꼴이다: 실패하면 <code>io::Error</code>. 여러분의 <code>load</code>/<code>save</code> 뒤에 붙인 <code>?</code>는 이 함수들의 <code>?</code> 위에 얹히고, 2.4의 <code>From</code> 구현이 그 <code>io::Error</code>를 <code>KvError::Io</code>로 바꾼다.</p></div>
         <details class="read-excerpt" open>
@@ -783,7 +813,7 @@
           <span class="read-n">11</span>
           <h3>text.lines(): &amp;str 위에서 돌아가는 줄 반복자 — 실패가 없다</h3>
           <a class="read-where" href="#src=std/core/src/str/iter.rs:1162" title="소스 뷰어에서 열기"><code>std/core/src/str/iter.rs</code> 1162–1182 ↗</a>
-          <span class="read-syms"><a href="#sym=Lines"><code>Lines</code></a><a href="#sym=lines"><code>lines</code></a></span>
+          <span class="read-syms"><a href="#sym=Lines"><code>Lines</code></a></span>
         </div>
         <div class="read-text"><p><code>load</code>의 <code>for (i, line) in text.lines().enumerate()</code>이 쓰는 반복자다. <code>str::lines</code>(core/src/str/mod.rs 1313–1314행)는 <code>'\n'</code>을 포함해 자른 조각에 <code>LinesMap</code>을 씌워 줄 끝의 <code>\n</code>(과 <code>\r\n</code>)을 떼고, 1162행의 <code>Lines</code>는 그 반복자를 그대로 들고 있다. 1166행 <code>type Item = &amp;'a str</code> — 빌린 문자열 조각이다. 파일에서 읽는 일은 이미 <code>read_to_string</code>이 끝냈으므로 여기에는 <code>Result</code>가 없다.</p><p>2.3·2.4에서 <code>load</code>가 형식이 틀린 줄을 <code>KvError::BadLine { line }</code>로 돌려주는 것은 이 반복자가 아니라 그 아래의 <code>split_once('\t')</code>과 <code>let else</code>다. 표준 라이브러리는 "줄"만 주고, 줄의 뜻은 프로그램이 정한다.</p></div>
         <details class="read-excerpt" open>
