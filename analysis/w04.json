@@ -8,13 +8,13 @@
       "text": { "ko": "<p><code>&amp;T</code>와 <code>&amp;mut T</code>의 공식 설명이다. 1506행 \"A reference represents a borrow of some owned value.\" 1510–1511행은 포인터를 아는 사람을 위한 설명이다: 참조자는 \"정렬되어 있고, 널이 아니며, 유효한 T 값을 가리킨다고 가정되는 포인터\"일 뿐이다. 실습 <a href=\"#ex=s1_borrow_read\">2.1</a>의 <code>let a = &amp;history; let b = &amp;history;</code>는 포인터 두 개이고, 소유권은 그대로 <code>main</code>에 남는다. 마지막 줄이 <code>history.len()</code>을 출력할 수 있는 까닭이다.</p><p>1524–1529행이 수명이다. \"References have a lifetime attached to them, which represents the scope for which the borrow is valid.\" <code>'static</code>은 프로그램 전체이고, 문자열 리터럴이 <code>'static</code>인 까닭은 글자가 실행 파일 안에 박혀 있기 때문이라고 적는다. 2.3의 <code>let mut best = \"\";</code>가 그 리터럴이다.</p>" },
       "file": "std/core/src/primitive_docs.rs",
       "lines": "1500-1532",
-      "symbols": ["Copy", "Deref", "PartialEq"]
+      "symbols": []
     },
     {
       "title": { "ko": "&T는 Copy, &mut T는 Copy가 아니다 — \"&mut 하나\" 규칙의 출처" },
       "text": { "ko": "<p>1560–1566행: 모든 <code>&amp;T</code>가 구현하는 트레이트 목록에 <code>Copy</code>와 <code>Clone</code>이 있다. 참조자를 복사해도 같은 값을 가리키는 포인터가 하나 늘 뿐이라는 뜻이다. 그래서 2.1에서 <code>a</code>와 <code>b</code>를 동시에 넘기고, <code>print_history(a)</code> 뒤에도 <code>a</code>를 쓸 수 있다.</p><p>1571–1572행이 핵심이다. \"<code>&amp;mut T</code> references get all of the above except <code>Copy</code> and <code>Clone</code> (to prevent creating multiple simultaneous mutable borrows).\" 가변 참조자를 복사할 수 있으면 가변 대여가 둘 이상 생기므로, 아예 복사를 못 하게 한 것이다. 2.2의 <code>record(&amp;mut history, …)</code>가 한 번에 하나인 까닭이 이 괄호 안에 있다.</p><p>1626–1629행은 메서드 호출의 역할을 적는다: deref 변환 때문에 트레이트 메서드는 참조자에도 값처럼 동작한다.</p>" },
       "file": "std/core/src/primitive_docs.rs",
-      "lines": "1558-1579",
+      "lines": "1558-1629",
       "symbols": ["Copy", "Clone", "DerefMut"]
     },
     {
@@ -82,21 +82,21 @@
     },
     {
       "title": { "ko": "&line[..i]: Range<usize>의 get은 세 가지를 검사한다" },
-      "text": { "ko": "<p>158행 <code>unsafe impl const SliceIndex&lt;str&gt; for ops::Range&lt;usize&gt;</code>. <code>get</code>(161–173행)의 조건은 셋이다: <code>self.start &lt;= self.end</code>, <code>slice.is_char_boundary(self.start)</code>, <code>slice.is_char_boundary(self.end)</code>. 셋 다 참이면 <code>Some</code>, 하나라도 아니면 <code>None</code>. 132–136행의 문서는 이 조건이 깨졌을 때 패닉한다고 적는다.</p><p>2.4의 <code>(&amp;line[..i], line[i + 1..].trim_start())</code>에서 <code>i</code>는 <code>find(' ')</code>가 돌려준 글자 경계이므로 늘 참이다. 반면 <code>boundary</code> 모드의 <code>&amp;value[..1]</code>은 둘째 조건이 거짓이다.</p><p><code>index</code>(<a href=\"#src=std/core/src/str/traits.rs:237\">237–243행</a>)는 그 <code>get</code>의 결과를 펼친다: <code>Some(s) =&gt; s, None =&gt; super::slice_error_fail(slice, start, end)</code>. 값(<code>get</code>)으로 다룰지 패닉(<code>[]</code>)으로 다룰지가 여기서 갈린다. 앞 항목의 <code>usize</code>와 같은 구조다.</p>" },
+      "text": { "ko": "<p>158행 <code>unsafe impl const SliceIndex&lt;str&gt; for ops::Range&lt;usize&gt;</code>. <code>get</code>(161–173행)의 조건은 셋이다: <code>self.start &lt;= self.end</code>, <code>slice.is_char_boundary(self.start)</code>, <code>slice.is_char_boundary(self.end)</code>. 셋 다 참이면 <code>Some</code>, 하나라도 아니면 <code>None</code>. 132–136행의 문서는 이 조건이 깨졌을 때 패닉한다고 적는다.</p><p>2.4의 <code>(&amp;line[..i], line[i + 1..].trim_start())</code>에서 <code>i</code>는 <code>find(' ')</code>가 돌려준 글자 경계이므로 늘 참이다. 반면 <code>boundary</code> 모드의 <code>&amp;value[..1]</code>은 셋째 조건이 거짓이다.</p><p><code>index</code>(<a href=\"#src=std/core/src/str/traits.rs:237\">237–243행</a>)는 그 <code>get</code>의 결과를 펼친다: <code>Some(s) =&gt; s, None =&gt; super::slice_error_fail(slice, start, end)</code>. 값(<code>get</code>)으로 다룰지 패닉(<code>[]</code>)으로 다룰지가 여기서 갈린다. 앞 항목의 <code>usize</code>와 같은 구조다.</p>" },
       "file": "std/core/src/str/traits.rs",
       "lines": "156-173",
-      "symbols": ["SliceIndex", "get", "is_char_boundary", "slice_error_fail"]
+      "symbols": ["SliceIndex", "get", "is_char_boundary"]
     },
     {
       "title": { "ko": "is_char_boundary: 그 바이트가 글자의 첫 바이트인가" },
-      "text": { "ko": "<p>373–396행이 전부다. 378–380행: 인덱스 0은 언제나 경계. 382–392행: 인덱스가 길이와 같으면(빈 뒤쪽 조각) 참, 더 크면 거짓. 394행: <code>self.as_bytes()[index].is_utf8_char_boundary()</code> — 그 바이트가 UTF-8 글자의 시작으로 올 수 있는 바이트인지 본다. UTF-8에서 뒤따르는 바이트는 10xxxxxx 꼴이고 첫 바이트는 그 꼴이 아니므로 한 바이트만 보고 판단할 수 있다.</p><p>346–347행의 문서 \"Checks that index-th byte is the first byte in a UTF-8 code point sequence or the end of the string.\"이 정의다. 363행의 예 <code>assert!(!s.is_char_boundary(2));</code>는 2바이트 글자 ö의 둘째 바이트다. 6주차 <code>strlen</code>의 <code>홍길동</code>(9바이트, 3글자)에서는 0·3·6·9만 참이다.</p>" },
+      "text": { "ko": "<p>373–396행이 전부다. 378–380행: 인덱스 0은 언제나 경계. 382–392행: 인덱스가 길이와 같으면(빈 뒤쪽 조각) 참, 더 크면 거짓. 394행: <code>self.as_bytes()[index].is_utf8_char_boundary()</code> — 그 바이트가 UTF-8 글자의 시작으로 올 수 있는 바이트인지 본다. UTF-8에서 뒤따르는 바이트는 10xxxxxx 꼴이고 첫 바이트는 그 꼴이 아니므로 한 바이트만 보고 판단할 수 있다.</p><p>346–347행의 문서 \"Checks that index-th byte is the first byte in a UTF-8 code point sequence or the end of the string.\"이 정의다. 364행의 예 <code>assert!(!s.is_char_boundary(2));</code>는 2바이트 글자 ö의 둘째 바이트다. 6주차 <code>strlen</code>의 <code>홍길동</code>(9바이트, 3글자)에서는 0·3·6·9만 참이다.</p>" },
       "file": "std/core/src/str/mod.rs",
       "lines": "346-396",
       "symbols": ["is_char_boundary", "is_utf8_char_boundary"]
     },
     {
       "title": { "ko": "find(' '): 돌려주는 숫자는 바이트 위치다" },
-      "text": { "ko": "<p>1437–1438행의 문서 \"Returns the byte index of the first character of this string slice that matches the pattern.\" 본문(1481–1483행)은 <code>pat.into_searcher(self).next_match().map(|(i, _)| i)</code>이다. 패턴을 검색기로 바꿔 첫 일치 <code>(시작, 끝)</code>를 받고 시작만 돌려준다.</p><p>2.4의 <code>line.find(' ')</code>가 <code>Some(i)</code>를 줄 때 <code>i</code>는 글자 수가 아니라 바이트 수다. <code>\"set 이름 홍길동\"</code>에서 첫 공백은 3번째 바이트다. 그래서 바로 <code>&amp;line[..i]</code>에 쓸 수 있다. <code>' '</code> 같은 <code>char</code> 패턴의 구현은 <a href=\"#src=std/core/src/str/pattern.rs:562\">pattern.rs 562–572행</a>(글자를 UTF-8 바이트로 인코딩해 둔다)과 <a href=\"#src=std/core/src/str/pattern.rs:434\">434–474행</a>(<code>memchr</code>로 마지막 바이트를 찾은 뒤 앞의 바이트를 비교한다)에 있다.</p>" },
+      "text": { "ko": "<p>1437–1438행의 문서 \"Returns the byte index of the first character of this string slice that matches the pattern.\" 본문(1481–1483행)은 <code>pat.into_searcher(self).next_match().map(|(i, _)| i)</code>이다. 패턴을 검색기로 바꿔 첫 일치 <code>(시작, 끝)</code>를 받고 시작만 돌려준다.</p><p>2.4의 <code>line.find(' ')</code>가 <code>Some(i)</code>를 줄 때 <code>i</code>는 글자 수가 아니라 바이트 수다. <code>\"set 이름 홍길동\"</code>에서 첫 공백의 바이트 위치는 3이다. 그래서 바로 <code>&amp;line[..i]</code>에 쓸 수 있다. <code>' '</code> 같은 <code>char</code> 패턴의 구현은 <a href=\"#src=std/core/src/str/pattern.rs:562\">pattern.rs 562–572행</a>(글자를 UTF-8 바이트로 인코딩해 둔다)과 <a href=\"#src=std/core/src/str/pattern.rs:434\">434–474행</a>(<code>memchr</code>로 마지막 바이트를 찾은 뒤 앞의 바이트를 비교한다)에 있다.</p>" },
       "file": "std/core/src/str/mod.rs",
       "lines": "1437-1483",
       "symbols": ["find", "Pattern", "into_searcher", "next_match"]
@@ -105,7 +105,7 @@
       "title": { "ko": "패닉 메시지의 출처: slice_error_fail_rt" },
       "text": { "ko": "<p>실습 2.4의 <code>boundary</code> 모드가 출력한 문장은 <code>end byte index 1 is not a char boundary; it is inside '홍' (bytes 0..3 of string)</code>이다. 그대로 있는 곳이 118–119행이다. 113행 <code>if !s.is_char_boundary(end)</code>에서 114–116행으로 그 글자의 범위를 찾고 117행으로 글자를 꺼낸다. 102–110행은 시작 인덱스가 경계가 아닌 경우, 87–99행은 범위를 벗어나거나 거꾸로인 경우다.</p><p>82행의 <code>#[track_caller]</code> 덕분에 패닉 위치는 이 파일이 아니라 <code>s4_slices.rs:22:30</code>으로 찍힌다. 앞 항목의 <code>get</code>이 <code>None</code>을 돌려주고 <code>index</code>가 이 함수를 부르는 순서였다. 슬라이스가 \"언제나 유효한 UTF-8\"이라는 약속을 지키는 방법이 잘못된 값을 만들지 않고 패닉하는 것이다.</p>" },
       "file": "std/core/src/str/mod.rs",
-      "lines": "82-128",
+      "lines": "63-128",
       "symbols": ["slice_error_fail_rt", "slice_error_fail", "is_char_boundary", "floor_char_boundary"]
     },
     {
